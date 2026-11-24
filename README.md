@@ -1,0 +1,50 @@
+# NAVI — warsztat „Odzyskaj uwagę”
+
+Interaktywny warsztat po polsku o odzyskiwaniu uwagi i rozsądnym oddawaniu powtarzalnych zadań AI. Projekt korzysta z Flask oraz zwykłego HTML, CSS i JavaScript. Uczestnik może przejść warsztat bez zakładania konta; odpowiedzi pozostają w pamięci jego przeglądarki.
+
+## Co zawiera
+
+- Ekran startowy z celem warsztatu i kontekstem 135 odpowiedzi z komentarzy.
+- Aukcję uwagi: uczestnik zaznacza stałe zobowiązania, rozdziela po 10 żetonów na wybór i typowy tydzień, a następnie widzi różnicę.
+- Pytanie adwokata diabła, pole na decyzję i timer 90 sekund.
+- Cztery ćwiczenia planistyczne: list z grudnia 2027, WOOP, Antyplan i Pojedynek planistów. Każde ma instrukcję, prompt do skopiowania i pytanie refleksyjne.
+- Dwa przykłady przekazania zadania: Sztab AI do spraw prywatnych i Zespół AI do biznesu.
+- Finałowe zobowiązanie na siedem dni oraz pobierana karta z notatkami.
+- Panel administratora pod `/admin`: edycja treści i promptów, import/eksport kopii JSON, przywracanie tekstu początkowego.
+
+## Uruchomienie lokalne
+
+Wymagany Python 3.10 lub nowszy.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Ustaw hasło i sekret sesji, a następnie uruchom aplikację:
+
+```bash
+export ADMIN_PASSWORD='ustaw-wlasne-haslo'
+export SESSION_SECRET='dlugi-losowy-sekret-sesji'
+python app.py
+```
+
+Otwórz `http://127.0.0.1:5000`. Panel edycji jest pod `http://127.0.0.1:5000/admin`. Bez ustawienia `ADMIN_PASSWORD` panel jest wyłączony. W środowisku lokalnym zapisane zmiany trafiają do `data/workshop.local.json`.
+
+## Ustawienia hostingu Vercel
+
+Dodaj zmienne środowiskowe:
+
+- `ADMIN_PASSWORD` — silne hasło do panelu.
+- `SESSION_SECRET` — długi, losowy sekret do podpisywania sesji.
+- `KV_REST_API_URL` i `KV_REST_API_TOKEN` — dane Upstash Redis zapewniające trwały zapis treści.
+
+Obsługiwane są też nazwy `UPSTASH_REDIS_REST_URL` i `UPSTASH_REDIS_REST_TOKEN`. Bez Upstash strona publiczna wyświetli domyślną treść, ale panel nie zapisze zmian trwale. Zmienne wpisz w ustawieniach hostingu, nie w plikach repozytorium.
+
+## Prywatność i granice działania
+
+- Odpowiedzi uczestnika są zapisywane w `localStorage` jego przeglądarki. Nie są wysyłane do serwera warsztatu.
+- Warsztat nie łączy się automatycznie z usługą AI. Kopiuje prompty, które uczestnik może wkleić do wybranego asystenta.
+- Uczestnik nie powinien wklejać prywatnego kalendarza, danych klientów ani informacji poufnych.
+- Statystyki 43, 40 i po 30 wskazań są treścią przekazaną przez autora warsztatu.
