@@ -105,11 +105,13 @@ def load_content():
 
 def _merge_validate(default, value, path=""):
     if isinstance(default, dict):
-        if not isinstance(value, dict) or set(value) != set(default):
+        if not isinstance(value, dict) or set(value) - set(default):
             raise ValueError(f"Nieprawidłowa struktura treści: {path or 'root'}")
         result = {}
         for key, default_value in default.items():
-            incoming = value[key]
+            # Fill newly introduced fields from defaults so saved Redis content
+            # remains readable after an admin adds a workshop section or tool.
+            incoming = value.get(key, default_value)
             if key == "id" and incoming != default_value:
                 raise ValueError("Identyfikatorów ćwiczeń i kategorii nie można zmieniać.")
             result[key] = _merge_validate(default_value, incoming, f"{path}.{key}" if path else key)
@@ -118,6 +120,15 @@ def _merge_validate(default, value, path=""):
         if not isinstance(value, list):
             raise ValueError(f"Nieprawidłowa lista: {path}")
         if default and isinstance(default[0], dict):
+            default_ids = {item.get("id"): item for item in default if isinstance(item, dict) and item.get("id")}
+            value_ids = {item.get("id"): item for item in value if isinstance(item, dict) and item.get("id")}
+            if len(default_ids) == len(default) and len(value_ids) == len(value):
+                if set(value_ids) - set(default_ids):
+                    raise ValueError(f"Nieznany element listy: {path}")
+                return [
+                    _merge_validate(item, value_ids.get(item["id"], item), f"{path}[{item['id']}]")
+                    for item in default
+                ]
             if len(value) != len(default):
                 raise ValueError(f"Nie zmieniaj liczby elementów listy: {path}")
             return [_merge_validate(d, v, f"{path}[{i}]") for i, (d, v) in enumerate(zip(default, value))]

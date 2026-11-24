@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 8721)
+Total output lines: 721
+
 {
   "brand": "NAVI / WARSZTAT",
   "hero": {
@@ -14,11 +17,26 @@
     "title": "Co najbardziej chcesz oddać AI?",
     "description": "Zagłosuj na jedno powtarzalne zadanie. Wyniki grupy pokażą, od czego warto zacząć warsztat.",
     "options": [
-      {"id":"planowanie","label":"Planowanie, kalendarz i przypomnienia"},
-      {"id":"tresci","label":"Tworzenie treści"},
-      {"id":"poczta","label":"Poczta i typowe wiadomości"},
-      {"id":"dokumenty","label":"Dokumenty i podsumowania"},
-      {"id":"inne","label":"Inne powtarzalne zadanie"}
+      {
+        "id": "planowanie",
+        "label": "Planowanie, kalendarz i przypomnienia"
+      },
+      {
+        "id": "tresci",
+        "label": "Tworzenie treści"
+      },
+      {
+        "id": "poczta",
+        "label": "Poczta i typowe wiadomości"
+      },
+      {
+        "id": "dokumenty",
+        "label": "Dokumenty i podsumowania"
+      },
+      {
+        "id": "inne",
+        "label": "Inne powtarzalne zadanie"
+      }
     ],
     "voteButton": "Oddaj głos",
     "votedMessage": "Dziękujemy. Twój głos został dodany.",
@@ -31,11 +49,26 @@
     "questionsTitle": "Pięć pytań przy każdym zadaniu",
     "questionsIntro": "Najpierw porządkujemy problem. Dopiero potem dobieramy rozwiązanie i narzędzia.",
     "questions": [
-      {"id":"resultat","text":"Jaki konkretny rezultat chcemy uzyskać?"},
-      {"id":"osoba","text":"Kogo dotyczy problem i co dziś mu przeszkadza?"},
-      {"id":"wiedza","text":"Co już wiemy o obecnej sytuacji?"},
-      {"id":"przeszkoda","text":"Co jest główną przeszkodą?"},
-      {"id":"krok","text":"Jaki najmniejszy krok sprawdzi nasze założenia w praktyce?"}
+      {
+        "id": "resultat",
+        "text": "Jaki konkretny rezultat chcemy uzyskać?"
+      },
+      {
+        "id": "osoba",
+        "text": "Kogo dotyczy problem i co dziś mu przeszkadza?"
+      },
+      {
+        "id": "wiedza",
+        "text": "Co już wiemy o obecnej sytuacji?"
+      },
+      {
+        "id": "przeszkoda",
+        "text": "Co jest główną przeszkodą?"
+      },
+      {
+        "id": "krok",
+        "text": "Jaki najmniejszy krok sprawdzi nasze założenia w praktyce?"
+      }
     ],
     "firstStepTitle": "Od czego zacząć teraz",
     "firstStep": "Wybierzmy jeden realny przypadek — własny albo cudzy — w którym ktoś jest przeciążony, działa w chaosie lub ma problem z decyzją. Pomóżmy uporządkować sytuację, wdrożyć jedną małą zmianę i zapisać, co się poprawiło. Tak rozwijamy metodę na podstawie rezultatów, zanim ustalimy jej idealną nazwę.",
@@ -62,34 +95,251 @@
     "deleteConfirm": "Usunąć ten wpis? Tego działania nie można cofnąć.",
     "groups": [
       {
-        "id":"contact","label":"Pierwszy kontakt","description":"Szybkie ramowanie sytuacji, zanim zaczniesz działać.",
-        "tools":[
-          {"id":"5w2h","label":"5W2H","description":"Nazwij co, dlaczego, kto, gdzie, kiedy, jak i jakim kosztem.","summary":"Siedem pytań, które zamieniają mglisty temat w konkretny opis.","when":"Gdy problem jest niejasny albo brakuje wspólnego obrazu sytuacji.","steps":["Opisz, co się dzieje.","Doprecyzuj powód, osoby, miejsce i czas.","Zapisz sposób działania oraz koszt lub wpływ."],"example":"Chcemy uprościć planowanie tygodnia: kto go używa, co utrudnia planowanie, kiedy problem się pojawia i jak sprawdzimy zmianę?","fields":[{"id":"what","label":"Co się dzieje?","placeholder":"Opisz sytuację lub zadanie"},{"id":"why","label":"Dlaczego to ważne?","placeholder":"Jaki jest powód lub skutek?"},{"id":"who","label":"Kogo dotyczy?","placeholder":"Osoby lub role, bez danych identyfikujących"},{"id":"where","label":"Gdzie to się dzieje?","placeholder":"Proces, kanał lub miejsce"},{"id":"when","label":"Kiedy i jak często?","placeholder":"Moment, częstotliwość, termin"},{"id":"how","label":"Jak można podejść do sprawy?","placeholder":"Pierwszy sposób działania"},{"id":"howMuch","label":"Jaki jest koszt, skala lub wpływ?","placeholder":"Czas, wysiłek, pieniądze albo konsekwencje"}]},
-          {"id":"ishikawa","label":"Ishikawa","description":"Poszukaj przyczyn źródłowych, a nie tylko pierwszego objawu.","summary":"Mapa możliwych przyczyn, która pomaga sprawdzić, skąd bierze się powtarzający problem.","when":"Gdy problem wraca albo zespół ma różne hipotezy o jego przyczynach.","steps":["Zapisz problem jako konkretny skutek.","Wypisz możliwe przyczyny w kilku obszarach.","Wybierz te, które da się sprawdzić faktami."],"example":"Planowanie ciągle się przeciąga: sprawdź jasność priorytetów, liczbę zadań, narzędzia, zależności i sposób podejmowania decyzji.","fields":[{"id":"problem","label":"Jaki problem lub skutek analizujesz?","placeholder":"Opisz obserwowalny problem"},{"id":"people","label":"Ludzie i kompetencje","placeholder":"Możliwe przyczyny"},{"id":"process","label":"Proces i zasady pracy","placeholder":"Możliwe przyczyny"},{"id":"tools","label":"Narzędzia i technologia","placeholder":"Możliwe przyczyny"},{"id":"environment","label":"Otoczenie i warunki","placeholder":"Możliwe przyczyny"},{"id":"management","label":"Informacja i zarządzanie","placeholder":"Możliwe przyczyny"},{"id":"check","label":"Co sprawdzę jako pierwsze?","placeholder":"Hipoteza do zweryfikowania"}]},
-          {"id":"raci","label":"RACI","description":"Ustal, kto wykonuje, akceptuje, konsultuje i otrzymuje informację.","summary":"Macierz odpowiedzialności pomaga ograniczyć dublowanie pracy i niejasne decyzje.","when":"Gdy zadania rozmywają się między osobami albo decyzje stoją w miejscu.","steps":["Wypisz kluczowe zadania lub decyzje.","Przypisz role R, A, C i I.","Sprawdź, czy każde zadanie ma jedną osobę akceptującą."],"example":"Publikacja materiału | wykonuje: redakcja | akceptuje: właściciel treści | konsultuje: ekspert | informowani: zespół sprzedaży.","fields":[{"id":"activities","label":"Zadania i odpowiedzialności","placeholder":"Jeden wiersz na zadanie: zadanie | wykonuje (R) | akceptuje (A) | konsultuje (C) | informuje się (I)"},{"id":"check","label":"Co wymaga doprecyzowania?","placeholder":"Brakująca rola, decyzja lub odpowiedzialność"}]},
-          {"id":"eisenhower","label":"Macierz Eisenhowera","description":"Rozdziel pilne od ważnego i odzyskaj miejsce na priorytety.","summary":"Cztery pola pomagają zdecydować: zrobić, zaplanować, przekazać czy zrezygnować.","when":"Gdy lista zadań rośnie, a wszystko wydaje się równie pilne.","steps":["Wypisz zadania, które zajmują Ci uwagę.","Oceń każde pod kątem pilności i ważności.","Zaplanuj ważne zadania, a resztę uprość, przekaż lub usuń."],"example":"Pilne i ważne: odpowiedzieć na awarię. Ważne, niepilne: przygotować spokojny plan tygodnia. Niepilne i nieważne: ograniczyć zbędne sprawdzanie powiadomień.","fields":[{"id":"doNow","label":"Pilne i ważne — zrób","placeholder":"Pozycja w każdym wierszu"},{"id":"schedule","label":"Ważne, niepilne — zaplanuj","placeholder":"Pozycja w każdym wierszu"},{"id":"delegate","label":"Pilne, mniej ważne — przekaż lub uprość","placeholder":"Pozycja w każdym wierszu"},{"id":"eliminate","label":"Niepilne i nieważne — ogranicz lub usuń","placeholder":"Pozycja w każdym wierszu"}]},
-          {"id":"ooda","label":"Pętla OODA","description":"Obserwuj, zorientuj się, zdecyduj i działaj w krótkich cyklach.","summary":"Szybka pętla decyzyjna dla sytuacji, które się zmieniają.","when":"Gdy czekanie na pełną pewność blokuje mały, odwracalny ruch.","steps":["Zbierz aktualne sygnały.","Zinterpretuj je w kontekście celu i ograniczeń.","Podejmij decyzję, działaj i obserwuj rezultat."],"example":"Testujesz nowy sposób planowania: obserwuj, gdzie powstaje chaos, oceń przyczynę, wybierz małą zmianę i sprawdź tydzień później.","fields":[{"id":"observe","label":"Obserwuj — co wiesz?","placeholder":"Fakty i sygnały"},{"id":"orient","label":"Zorientuj się — jak to rozumiesz?","placeholder":"Kontekst, ograniczenia, możliwe wyjaśnienia"},{"id":"decide","label":"Zdecyduj — jaki wybór podejmujesz?","placeholder":"Jedna decyzja"},{"id":"act","label":"Działaj — jaki jest następny ruch?","placeholder":"Mały krok i moment sprawdzenia"}]}
+        "id": "contact",
+        "label": "Pierwszy kontakt",
+        "description": "Szybkie ramowanie sytuacji, zanim zaczniesz działać.",
+        "tools": [
+          {
+            "id": "5w2h",
+            "label": "5W2H",
+            "description": "Nazwij co, dlaczego, kto, gdzie, kiedy, jak i jakim kosztem.",
+            "summary": "Siedem pytań, które zamieniają mglisty temat w konkretny opis.",
+            "when": "Gdy problem jest niejasny albo brakuje wspólnego obrazu sytuacji.",
+            "steps": [
+              "Opisz, co się dzieje.",
+              "Doprecyzuj powód, osoby, miejsce i czas.",
+              "Zapisz sposób działania oraz koszt lub wpływ."
+            ],
+            "example": "Chcemy uprościć planowanie tygodnia: kto go używa, co utrudnia planowanie, kiedy problem się pojawia i jak sprawdzimy zmianę?",
+            "fields": [
+              {
+                "id": "what",
+                "label": "Co się dzieje?",
+                "placeholder": "Opisz sytuację lub zadanie"
+              },
+              {
+                "id": "why",
+                "label": "Dlaczego to ważne?",
+                "placeholder": "Jaki jest powód lub skutek?"
+              },
+              {
+                "id": "who",
+                "label": "Kogo dotyczy?",
+                "placeholder": "Osoby lub role, bez danych identyfikujących"
+              },
+              {
+                "id": "where",
+                "label": "Gdzie to się dzieje?",
+                "placeholder": "Proces, kanał lub miejsce"
+              },
+              {
+                "id": "when",
+                "label": "Kiedy i jak często?",
+                "placeholder": "Moment, częstotliwość, termin"
+              },
+              {
+                "id": "how",
+                "label": "Jak można podejść do sprawy?",
+                "placeholder": "Pierwszy sposób działania"
+              },
+              {
+                "id": "howMuch",
+                "label": "Jaki jest koszt, skala lub wpływ?",
+                "placeholder": "Czas, wysiłek, pieniądze albo konsekwencje"
+              }
+            ]
+          },
+          {
+            "id": "ishikawa",
+            "label": "Ishikawa",
+            "description": "Poszukaj przyczyn źródłowych, a nie tylko pierwszego objawu.",
+            "summary": "Mapa możliwych przyczyn, która pomaga sprawdzić, skąd bierze się powtarzający problem.",
+            "when": "Gdy problem wraca albo zespół ma różne hipotezy o jego przyczynach.",
+            "steps": [
+              "Zapisz problem jako konkretny skutek.",
+              "Wypisz możliwe przyczyny w kilku obszarach.",
+              "Wybierz te, które da się sprawdzić faktami."
+            ],
+            "example": "Planowanie ciągle się przeciąga: sprawdź jasność priorytetów, liczbę zadań, narzędzia, zależności i sposób podejmowania decyzji.",
+            "fields": [
+              {
+                "id": "problem",
+                "label": "Jaki problem lub skutek analizujesz?",
+                "placeholder": "Opisz obserwowalny problem"
+              },
+              {
+                "id": "people",
+                "label": "Ludzie i kompetencje",
+                "placeholder": "Możliwe przyczyny"
+              },
+              {
+                "id": "process",
+                "label": "Proces i zasady pracy",
+                "placeholder": "Możliwe przyczyny"
+              },
+              {
+                "id": "tools",
+                "label": "Narzędzia i technologia",
+                "placeholder": "Możliwe przyczyny"
+              },
+              {
+                "id": "environment",
+                "label": "Otoczenie i warunki",
+                "placeholder": "Możliwe przyczyny"
+              },
+              {
+                "id": "management",
+                "label": "Informacja i zarządzanie",
+                "placeholder": "Możliwe przyczyny"
+              },
+              {
+                "id": "check",
+                "label": "Co sprawdzę jako pierwsze?",
+                "placeholder": "Hipoteza do zweryfikowania"
+              }
+            ]
+          },
+          {
+            "id": "raci",
+            "label": "RACI",
+            "description": "Ustal, kto wykonuje, akceptuje, konsultuje i otrzymuje informację.",
+            "summary": "Macierz odpowiedzialności pomaga ograniczyć dublowanie pracy i niejasne decyzje.",
+            "when": "Gdy zadania rozmywają się między osobami albo decyzje stoją w miejscu.",
+            "steps": [
+              "Wypisz kluczowe zadania lub decyzje.",
+              "Przypisz role R, A, C i I.",
+              "Sprawdź, czy każde zadanie ma jedną osobę akceptującą."
+            ],
+            "example": "Publikacja materiału | wykonuje: redakcja | akceptuje: właściciel treści | konsultuje: ekspert | informowani: zespół sprzedaży.",
+            "fields": [
+              {
+                "id": "activities",
+                "label": "Zadania i odpowiedzialności",
+                "placeholder": "Jeden wiersz na zadanie: zadanie | wykonuje (R) | akceptuje (A) | konsultuje (C) | informuje się (I)"
+              },
+              {
+                "id": "check",
+                "label": "Co wymaga doprecyzowania?",
+                "placeholder": "Brakująca rola, decyzja lub odpowiedzialność"
+              }
+            ]
+          },
+          {
+            "id": "eisenhower",
+            "label": "Macierz Eisenhowera",
+            "description": "Rozdziel pilne od ważnego i odzyskaj miejsce na priorytety.",
+            "summary": "Cztery pola pomagają zdecydować: zrobić, zaplanować, przekazać czy zrezygnować.",
+            "when": "Gdy lista zadań rośnie, a wszystko wydaje się równie pilne.",
+            "steps": [
+              "Wypisz zadania, które zajmują Ci uwagę.",
+              "Oceń każde pod kątem pilności i ważności.",
+              "Zaplanuj ważne zadania, a resztę uprość, przekaż lub usuń."
+            ],
+            "example": "Pilne i ważne: odpowiedzieć na awarię. Ważne, niepilne: przygotować spokojny plan tygodnia. Niepilne i nieważne: ograniczyć zbędne sprawdzanie powiadomień.",
+            "fields": [
+              {
+                "id": "doNow",
+                "label": "Pilne i ważne — zrób",
+                "placeholder": "Pozycja w każdym wierszu"
+              },
+              {
+                "id": "schedule",
+                "label": "Ważne, niepilne — zaplanuj",
+                "placeholder": "Pozycja w każdym wierszu"
+              },
+              {
+                "id": "delegate",
+                "label": "Pilne, mniej ważne — przekaż lub uprość",
+                "placeholder": "Pozycja w każdym wierszu"
+              },
+              {
+                "id": "eliminate",
+                "label": "Niepilne i nieważne — ogranicz lub usuń",
+                "placeholder": "Pozycja w każdym wierszu"
+              }
+            ]
+          },
+          {
+            "id": "ooda",
+            "label": "Pętla OODA",
+            "description": "Obserwuj, zorientuj się, zdecyduj i działaj w krótkich cyklach.",
+            "summary": "Szybka pętla decyzyjna dla sytuacji, które się zmieniają.",
+            "when": "Gdy czekanie na pełną pewność blokuje mały, odwracalny ruch.",
+            "steps": [
+              "Zbierz aktualne sygnały.",
+              "Zinterpretuj je w kontekście celu i ograniczeń.",
+              "Podejmij dec…2721 tokens truncated…    {
+                "id": "results",
+                "label": "Kluczowe rezultaty — po czym poznasz postęp?",
+                "placeholder": "Rezultat i miernik, jeden w każdym wierszu"
+              },
+              {
+                "id": "review",
+                "label": "Kiedy sprawdzisz postęp?",
+                "placeholder": "Termin przeglądu i następna decyzja"
+              }
+            ]
+          }
         ]
       },
       {
-        "id":"process","label":"Procesy i usprawnienia","description":"Zobacz przepływ pracy i testuj zmianę małym kosztem.",
-        "tools":[
-          {"id":"sipoc","label":"SIPOC","description":"Pokaż proces z lotu ptaka: wejścia, kroki, wyjścia i odbiorców.","summary":"Prosta mapa pomaga ustalić granice procesu przed jego zmianą lub automatyzacją.","when":"Przed automatyzacją albo gdy nie wiadomo, gdzie proces się zaczyna i kończy.","steps":["Nazwij proces i jego granice.","Wypisz dostawców i potrzebne wejścia.","Opisz główne kroki, wyniki i odbiorców."],"example":"Cotygodniowy raport: źródła danych → zebranie liczb → podsumowanie → decyzje zespołu.","fields":[{"id":"suppliers","label":"Dostawcy informacji lub zasobów","placeholder":"Kto lub co dostarcza dane?"},{"id":"inputs","label":"Wejścia","placeholder":"Dane, materiały, zgłoszenia"},{"id":"process","label":"Główne kroki procesu","placeholder":"Jeden krok w każdym wierszu"},{"id":"outputs","label":"Wyjścia","placeholder":"Co powstaje na końcu?"},{"id":"customers","label":"Odbiorcy","placeholder":"Kto korzysta z wyniku?"}]},
-          {"id":"pdca","label":"Cykl PDCA","description":"Planuj, wykonaj, sprawdź i zdecyduj, co poprawić.","summary":"Krótki cykl zamienia pomysł na kontrolowany eksperyment i wnioski.","when":"Gdy chcesz sprawdzić zmianę bez przebudowywania całego procesu.","steps":["Ustal hipotezę i prostą miarę.","Przetestuj zmianę na małej skali.","Sprawdź wynik i zdecyduj, co utrwalić albo poprawić."],"example":"Przez tydzień używaj jednego szablonu do planowania. Porównaj czas planowania i liczbę niedokończonych priorytetów.","fields":[{"id":"plan","label":"Planuj — co sprawdzamy?","placeholder":"Hipoteza, zakres i miara"},{"id":"do","label":"Wykonaj — jaki test robimy?","placeholder":"Małe działanie i termin"},{"id":"check","label":"Sprawdź — co się wydarzyło?","placeholder":"Wynik i obserwacje"},{"id":"act","label":"Ulepsz — co robimy dalej?","placeholder":"Utrwal, popraw lub zakończ"}]}
-        ]
-      },
-      {
-        "id":"decisions","label":"Ryzyko i decyzje","description":"Dobierz sposób działania do poziomu ryzyka i przewidywalności.",
-        "tools":[
-          {"id":"premortem","label":"Pre-mortem","description":"Wyobraź sobie, że plan się nie powiódł, i przygotuj się wcześniej.","summary":"Ćwiczenie odsłania ryzyka, zanim zamienią się w problemy.","when":"Przed większą decyzją, wdrożeniem albo projektem z istotnymi konsekwencjami.","steps":["Wyobraź sobie realistyczny scenariusz niepowodzenia.","Wypisz kilka możliwych przyczyn.","Wybierz ryzyko i działanie zapobiegawcze."],"example":"Eksperyment z nowym procesem nie zadziałał, bo nikt nie miał czasu go użyć. Zapobiegawczo ogranicz zakres i ustal właściciela testu.","fields":[{"id":"failure","label":"Wyobraź sobie, że plan się nie udał. Co się stało?","placeholder":"Krótki, konkretny scenariusz"},{"id":"causes","label":"Co mogło do tego doprowadzić?","placeholder":"Przyczyny — jedna w każdym wierszu"},{"id":"risk","label":"Które ryzyko jest najważniejsze?","placeholder":"Wybierz jedno"},{"id":"mitigation","label":"Jak zmniejszysz to ryzyko?","placeholder":"Działanie zapobiegawcze lub sygnał ostrzegawczy"}]},
-          {"id":"cynefin","label":"Cynefin","description":"Rozpoznaj, czy sytuacja jest jasna, skomplikowana, złożona czy chaotyczna.","summary":"Pomaga dobrać działanie do rodzaju sytuacji zamiast stosować jedną metodę do wszystkiego.","when":"Gdy nie wiesz, czy użyć procedury, ekspertyzy, eksperymentu czy natychmiastowej reakcji.","steps":["Opisz sytuację bez oceniania.","Zaznacz, jak przewidywalne są przyczyny i skutki.","Dobierz reakcję: procedura, analiza, eksperyment albo stabilizacja."],"example":"Powtarzalny błąd w formularzu może wymagać poprawki procedury; nowa potrzeba klientów może wymagać kilku małych testów.","fields":[{"id":"situation","label":"Jaka jest sytuacja?","placeholder":"Co się dzieje?"},{"id":"domain","label":"Jaki to typ sytuacji?","placeholder":"Jasna / skomplikowana / złożona / chaotyczna"},{"id":"why","label":"Co przemawia za tym rozpoznaniem?","placeholder":"Co jest przewidywalne, a co nie?"},{"id":"approach","label":"Jaki sposób działania pasuje?","placeholder":"Procedura, konsultacja ekspercka, eksperyment lub szybka stabilizacja"}]}
-        ]
-      },
-      {
-        "id":"goals","label":"Cele i rozwój","description":"Ustal, co chcesz zmienić i po czym poznasz postęp.",
-        "tools":[
-          {"id":"dilts","label":"Poziomy zmiany","description":"Sprawdź, czy przeszkoda leży w warunkach, działaniu, umiejętnościach czy przekonaniach.","summary":"Pomaga poszukać miejsca, na którym warto pracować, zamiast zmieniać wszystko naraz.","when":"Gdy próbujesz rozwiązać problem kolejną listą zadań, a zmiana nadal nie następuje.","steps":["Opisz warunki i obecne działania.","Zastanów się, jakich umiejętności lub przekonań dotyczy przeszkoda.","Wybierz jeden poziom i mały krok, który możesz sprawdzić."],"example":"Odkładasz publikację: sprawdź dostępny czas, proces przygotowania, umiejętność, obawę przed oceną i znaczenie celu.","fields":[{"id":"environment","label":"Warunki i otoczenie","placeholder":"Co w otoczeniu pomaga lub przeszkadza?"},{"id":"behavior","label":"Obecne działania","placeholder":"Co robisz lub czego unikasz?"},{"id":"capabilities","label":"Umiejętności i zasoby","placeholder":"Czego potrzebujesz się nauczyć lub użyć?"},{"id":"beliefs","label":"Założenia i przekonania","placeholder":"Co zakładasz o sytuacji?"},{"id":"identity","label":"Rola i sposób, w jaki o sobie myślisz","placeholder":"Jak widzisz swoją rolę w tej sytuacji?"},{"id":"purpose","label":"Cel i znaczenie","placeholder":"Po co chcesz wprowadzić zmianę?"}]},
-          {"id":"okr","label":"OKR","description":"Połącz konkretny cel z mierzalnymi oznakami postępu.","summary":"Pomaga zamienić ogólny kierunek na cel i rezultaty, które można regularnie sprawdzać.","when":"Gdy wiesz, co jest ważne, ale trudno ocenić, czy robisz postęp.","steps":["Zapisz jeden zrozumiały cel.","Dodaj mierzalne rezultaty, które pokażą zmianę.","Ustal termin przeglądu i decyzję, którą podejmiesz po sprawdzeniu."],"example":"Cel: uprościć planowanie. Rezultat: skrócić przygotowanie tygodnia z 60 do 30 minut i wykonać dwa priorytety tygodniowo.","fields":[{"id":"objective","label":"Cel — co chcesz zmienić?","placeholder":"Jeden konkretny kierunek"},{"id":"results","label":"Kluczowe rezultaty — po czym poznasz postęp?","placeholder":"Rezultat i miernik, jeden w każdym wierszu"},{"id":"review","label":"Kiedy sprawdzisz postęp?","placeholder":"Termin przeglądu i następna decyzja"}]}
+        "id": "home",
+        "label": "Dom i przestrzeń",
+        "description": "Podejmuj spokojne decyzje o rzeczach i organizuj przestrzeń wokół tego, jak naprawdę z niej korzystasz.",
+        "tools": [
+          {
+            "id": "declutter",
+            "label": "Odgruzowanie bez zgadywania",
+            "description": "Przejdź przez prostą decyzję: zostawić, oddać, sprzedać, naprawić czy bezpiecznie zutylizować.",
+            "summary": "Oceniasz rzecz przez pryzmat użycia, funkcji, stanu i miejsca, które zajmuje.",
+            "when": "Gdy porządki zatrzymują się na „może się przyda” albo trudno zdecydować, co powinno zostać.",
+            "steps": [
+              "Pracuj na jednej małej strefie lub kategorii. Ustal limit czasu i nie kupuj organizerów przed zmniejszeniem liczby rzeczy.",
+              "Zapytaj: czy używam tego teraz lub mam konkretny termin użycia? Czy rzecz spełnia potrzebną funkcję i jest sprawna?",
+              "Sprawdź duplikaty, koszt naprawy i to, czy rzecz ma swoje miejsce blisko miejsca użycia.",
+              "Wybierz: zostaje, bo ma funkcję i miejsce; oddaję lub sprzedaję, jeśli jest sprawna i komuś posłuży; naprawiam z terminem; recyklinguję albo wyrzucam zgodnie z zasadami.",
+              "Rzeczy niepewne włóż do jednego, ograniczonego pojemnika z datą przeglądu za 30 dni. Jeśli do tego czasu nie pojawi się konkretny powód, podejmij decyzję ponownie.",
+              "Nie decyduj za innych o ich osobistych rzeczach. Dokumenty, leki, baterie, elektronikę i odpady niebezpieczne odkładaj do osobnej, bezpiecznej ścieżki."
+            ],
+            "example": "W kuchni zostały trzy podobne urządzenia. Zostawiasz to, którego faktycznie używasz i które ma wygodne miejsce. Sprawne, nieużywane urządzenie oferujesz konkretnej osobie albo oddajesz; nie trzymasz go bezterminowo „na wszelki wypadek”.",
+            "fields": [
+              {
+                "id": "zone",
+                "label": "Jaka mała strefa lub kategoria jest dziś w planie?",
+                "placeholder": "Np. jedna półka w kuchni, szuflada z kablami, ubrania zimowe"
+              },
+              {
+                "id": "item",
+                "label": "O jakiej rzeczy decydujesz?",
+                "placeholder": "Jedna rzecz albo mała, podobna grupa"
+              },
+              {
+                "id": "use",
+                "label": "Kiedy ostatnio jej użyto i jaki jest konkretny następny termin użycia?",
+                "placeholder": "Fakty zamiast „może kiedyś”"
+              },
+              {
+                "id": "function",
+                "label": "Czy spełnia potrzebną funkcję, jest sprawna i czy mam już podobną rzecz?",
+                "placeholder": "Funkcja, stan, duplikaty"
+              },
+              {
+                "id": "space",
+                "label": "Czy ma wygodne miejsce tam, gdzie jest używana?",
+                "placeholder": "Co musiałoby się zmienić, by jej używanie było łatwiejsze?"
+              },
+              {
+                "id": "decision",
+                "label": "Decyzja i uzasadnienie",
+                "placeholder": "Zostaje / oddaję / sprzedaję / naprawiam do daty… / recyklinguję / sprawdzę ponownie…"
+              },
+              {
+                "id": "nextAction",
+                "label": "Jaki ruch wykonam teraz i do kiedy?",
+                "placeholder": "Np. odłożyć do pudełka na darowizny i przekazać do soboty"
+              }
+            ]
+          }
         ]
       }
     ]
@@ -98,16 +348,46 @@
     "title": "Aukcja uwagi",
     "intro": "Najpierw zaznacz, co w najbliższym czasie jest nieprzesuwalne. Nie wpisuj godzin ani nazwisk. Wystarczą ogólne kategorie. Potem rozdziel 10 żetonów między to, na co chcesz przeznaczać uwagę.",
     "fixedTitle": "Co jest teraz nie do przesunięcia?",
-    "fixedOptions": ["Sen i podstawowe potrzeby", "Praca z ustalonym grafikiem", "Opieka i bliscy", "Zdrowie i umówione sprawy", "Inne stałe zobowiązania"],
+    "fixedOptions": [
+      "Sen i podstawowe potrzeby",
+      "Praca z ustalonym grafikiem",
+      "Opieka i bliscy",
+      "Zdrowie i umówione sprawy",
+      "Inne stałe zobowiązania"
+    ],
     "desiredTitle": "Na co chcesz przeznaczać uwagę?",
     "currentTitle": "Na co zwykle idzie uwaga w typowym tygodniu?",
     "categories": [
-      {"id":"relacje","label":"Relacje i obecność","hint":"Bliscy, rozmowy, wspólny czas"},
-      {"id":"zdrowie","label":"Zdrowie i energia","hint":"Ruch, regeneracja, dbanie o siebie"},
-      {"id":"odpoczynek","label":"Odpoczynek","hint":"Czas bez celu i bez nadrabiania"},
-      {"id":"praca","label":"Ważna praca","hint":"Zadania, które naprawdę przesuwają sprawy"},
-      {"id":"obowiazki","label":"Codzienne obowiązki","hint":"Dom, zakupy, administracja"},
-      {"id":"rozwoj","label":"Nauka i twórczość","hint":"Rozwój, własne pomysły, ciekawość"}
+      {
+        "id": "relacje",
+        "label": "Relacje i obecność",
+        "hint": "Bliscy, rozmowy, wspólny czas"
+      },
+      {
+        "id": "zdrowie",
+        "label": "Zdrowie i energia",
+        "hint": "Ruch, regeneracja, dbanie o siebie"
+      },
+      {
+        "id": "odpoczynek",
+        "label": "Odpoczynek",
+        "hint": "Czas bez celu i bez nadrabiania"
+      },
+      {
+        "id": "praca",
+        "label": "Ważna praca",
+        "hint": "Zadania, które naprawdę przesuwają sprawy"
+      },
+      {
+        "id": "obowiazki",
+        "label": "Codzienne obowiązki",
+        "hint": "Dom, zakupy, administracja"
+      },
+      {
+        "id": "rozwoj",
+        "label": "Nauka i twórczość",
+        "hint": "Rozwój, własne pomysły, ciekawość"
+      }
     ],
     "devilTitle": "Adwokat diabła",
     "devilIntro": "Wybierz największą różnicę między tym, czego chcesz, a tym, jak wygląda tydzień. Pytanie ma pomóc sprawdzić plan, nie go zawstydzać.",
@@ -121,36 +401,36 @@
     "intro": "Cztery krótkie ćwiczenia. Otwórz jedno, skopiuj prompt do swojego AI, a potem odpowiedz na pytanie po ćwiczeniu.",
     "items": [
       {
-        "id":"letter",
-        "title":"List z grudnia 2027",
-        "summary":"Zobacz swój tydzień z przyszłości, w której uwaga częściej trafiała tam, gdzie chciałeś.",
-        "instruction":"Napisz krótki list z grudnia 2027 do siebie z dziś. Opisz zwykły tydzień, w którym masz więcej miejsca na ważne sprawy. Nie twórz idealnego życia — wskaż konkretne małe zmiany.",
-        "prompt":"Pomóż mi napisać list z grudnia 2027 do siebie z dziś. Zadaj mi po jednym pytaniu o to, na co chcę mieć więcej uwagi, co przestałem robić automatycznie i co oddałem AI. Nie zakładaj, że mam więcej wolnego czasu. Na końcu wyciągnij jedną małą zmianę, którą mogę zacząć w tym tygodniu.",
-        "question":"Który fragment tego przyszłego tygodnia najbardziej chcesz poczuć już teraz?"
+        "id": "letter",
+        "title": "List z grudnia 2027",
+        "summary": "Zobacz swój tydzień z przyszłości, w której uwaga częściej trafiała tam, gdzie chciałeś.",
+        "instruction": "Napisz krótki list z grudnia 2027 do siebie z dziś. Opisz zwykły tydzień, w którym masz więcej miejsca na ważne sprawy. Nie twórz idealnego życia — wskaż konkretne małe zmiany.",
+        "prompt": "Pomóż mi napisać list z grudnia 2027 do siebie z dziś. Zadaj mi po jednym pytaniu o to, na co chcę mieć więcej uwagi, co przestałem robić automatycznie i co oddałem AI. Nie zakładaj, że mam więcej wolnego czasu. Na końcu wyciągnij jedną małą zmianę, którą mogę zacząć w tym tygodniu.",
+        "question": "Który fragment tego przyszłego tygodnia najbardziej chcesz poczuć już teraz?"
       },
       {
-        "id":"woop",
-        "title":"WOOP: życzenie, wynik, przeszkoda, plan",
-        "summary":"Przejdź od dobrego zamiaru do planu na przeszkodę, która zwykle wygrywa.",
-        "instruction":"Wybierz jedną zmianę, na którą masz wpływ. Określ życzenie, najlepszy wynik, wewnętrzną przeszkodę i plan w formule: jeśli pojawi się przeszkoda, wtedy zrobię…",
-        "prompt":"Przeprowadź mnie przez WOOP dla tej zmiany: [wpisz zmianę]. Pytaj kolejno o życzenie, najlepszy wynik, moją wewnętrzną przeszkodę i plan jeśli–wtedy. Pomóż mi wybrać przeszkodę, na którą mam wpływ. Zakończ jednym wykonalnym krokiem na ten tydzień.",
-        "question":"Jaka przeszkoda najczęściej zabiera Ci uwagę, choć możesz na nią wpłynąć?"
+        "id": "woop",
+        "title": "WOOP: życzenie, wynik, przeszkoda, plan",
+        "summary": "Przejdź od dobrego zamiaru do planu na przeszkodę, która zwykle wygrywa.",
+        "instruction": "Wybierz jedną zmianę, na którą masz wpływ. Określ życzenie, najlepszy wynik, wewnętrzną przeszkodę i plan w formule: jeśli pojawi się przeszkoda, wtedy zrobię…",
+        "prompt": "Przeprowadź mnie przez WOOP dla tej zmiany: [wpisz zmianę]. Pytaj kolejno o życzenie, najlepszy wynik, moją wewnętrzną przeszkodę i plan jeśli–wtedy. Pomóż mi wybrać przeszkodę, na którą mam wpływ. Zakończ jednym wykonalnym krokiem na ten tydzień.",
+        "question": "Jaka przeszkoda najczęściej zabiera Ci uwagę, choć możesz na nią wpłynąć?"
       },
       {
-        "id":"antyplan",
-        "title":"Antyplan: czego nie będę już dokładać",
-        "summary":"Odzyskiwanie uwagi czasem zaczyna się od listy rzeczy, których nie trzeba robić.",
-        "instruction":"Wypisz trzy rzeczy, które regularnie wypełniają tydzień, ale nie prowadzą do ważnego efektu. Wybierz jedną do ograniczenia, uproszczenia albo odpuszczenia.",
-        "prompt":"Pomóż mi stworzyć antyplan na najbliższy tydzień. Najpierw zapytaj, co robię z przyzwyczajenia, co można uprościć i czego nie muszę robić sam. Nie proponuj dodawania nowych nawyków ani aplikacji. Na końcu wskaż jedną rzecz do ograniczenia i podaj najłagodniejszy pierwszy krok.",
-        "question":"Co możesz przestać robić bez szkody dla tego, co naprawdę ważne?"
+        "id": "antyplan",
+        "title": "Antyplan: czego nie będę już dokładać",
+        "summary": "Odzyskiwanie uwagi czasem zaczyna się od listy rzeczy, których nie trzeba robić.",
+        "instruction": "Wypisz trzy rzeczy, które regularnie wypełniają tydzień, ale nie prowadzą do ważnego efektu. Wybierz jedną do ograniczenia, uproszczenia albo odpuszczenia.",
+        "prompt": "Pomóż mi stworzyć antyplan na najbliższy tydzień. Najpierw zapytaj, co robię z przyzwyczajenia, co można uprościć i czego nie muszę robić sam. Nie proponuj dodawania nowych nawyków ani aplikacji. Na końcu wskaż jedną rzecz do ograniczenia i podaj najłagodniejszy pierwszy krok.",
+        "question": "Co możesz przestać robić bez szkody dla tego, co naprawdę ważne?"
       },
       {
-        "id":"pojedynak",
-        "title":"Pojedynek planistów",
-        "summary":"Jeden planuje optymistycznie, drugi sprawdza go pod kątem realnego tygodnia.",
-        "instruction":"Poproś AI o dwa spojrzenia: planistę, który układa prosty plan, i sceptyka, który sprawdza przeciążenie, zależności i rezerwę. Wybierz plan, który da się wykonać w zwykły dzień.",
-        "prompt":"Działaj jako dwóch planistów. Planista A ułoży prosty plan dla mojego celu: [cel]. Planista B ma go zakwestionować: sprawdzić czas, energię, zależności, obowiązki stałe i margines na niespodzianki. Nie zakładaj idealnego tygodnia. Potem uzgodnijcie wersję minimalną, którą da się wykonać nawet w trudniejszym dniu.",
-        "question":"Który element planu jest najbardziej podatny na zderzenie z prawdziwym tygodniem?"
+        "id": "pojedynak",
+        "title": "Pojedynek planistów",
+        "summary": "Jeden planuje optymistycznie, drugi sprawdza go pod kątem realnego tygodnia.",
+        "instruction": "Poproś AI o dwa spojrzenia: planistę, który układa prosty plan, i sceptyka, który sprawdza przeciążenie, zależności i rezerwę. Wybierz plan, który da się wykonać w zwykły dzień.",
+        "prompt": "Działaj jako dwóch planistów. Planista A ułoży prosty plan dla mojego celu: [cel]. Planista B ma go zakwestionować: sprawdzić czas, energię, zależności, obowiązki stałe i margines na niespodzianki. Nie zakładaj idealnego tygodnia. Potem uzgodnijcie wersję minimalną, którą da się wykonać nawet w trudniejszym dniu.",
+        "question": "Który element planu jest najbardziej podatny na zderzenie z prawdziwym tygodniem?"
       }
     ]
   },
@@ -158,27 +438,32 @@
     "title": "Oddaj jedno powtarzalne zadanie",
     "intro": "Nie oddawaj całej odpowiedzialności. Zacznij od jednego powtarzalnego zadania, sprawdź wynik i zachowaj kontrolę tam, gdzie ma to znaczenie.",
     "personal": {
-      "title":"Sztab AI do spraw prywatnych",
-      "description":"Pomaga ułożyć tydzień wokół kilku priorytetów, stałych zobowiązań i dostępnej energii.",
-      "firstTask":"Zaplanuj najbliższy tydzień z trzech priorytetów, listy spraw do zrobienia i ogólnych bloków czasu. Nie wklejaj kalendarza ani danych innych osób.",
-      "prompt":"Pomóż mi zaplanować tydzień. Moje trzy priorytety to: [wpisz]. Stałe zobowiązania opiszę ogólnie: [np. praca rano, opieka po południu]. Zadania do zrobienia: [wpisz]. Ułóż realistyczny plan z przerwami i rezerwą. Nie umieszczaj wszystkiego na siłę. Na końcu wskaż, co mogę uprościć albo odpuścić."
+      "title": "Sztab AI do spraw prywatnych",
+      "description": "Pomaga ułożyć tydzień wokół kilku priorytetów, stałych zobowiązań i dostępnej energii.",
+      "firstTask": "Zaplanuj najbliższy tydzień z trzech priorytetów, listy spraw do zrobienia i ogólnych bloków czasu. Nie wklejaj kalendarza ani danych innych osób.",
+      "prompt": "Pomóż mi zaplanować tydzień. Moje trzy priorytety to: [wpisz]. Stałe zobowiązania opiszę ogólnie: [np. praca rano, opieka po południu]. Zadania do zrobienia: [wpisz]. Ułóż realistyczny plan z przerwami i rezerwą. Nie umieszczaj wszystkiego na siłę. Na końcu wskaż, co mogę uprościć albo odpuścić."
     },
     "business": {
-      "title":"Zespół AI do biznesu",
-      "description":"Pomaga przygotować pierwszy szkic treści, uporządkować typową wiadomość lub wyciągnąć strukturę z dokumentu.",
-      "firstTask":"Wybierz jedną powtarzalną wiadomość albo dokument. Usuń nazwiska, dane klientów i informacje poufne, a następnie poproś AI o szablon do sprawdzenia.",
-      "prompt":"Pomóż mi uprościć powtarzalne zadanie biznesowe. Zadanie: [np. odpowiedź na typowe pytanie klienta]. Przygotuj szkic szablonu z miejscami do uzupełnienia. Nie wymyślaj faktów ani zobowiązań. Na końcu dodaj krótką checklistę, co człowiek ma sprawdzić przed wysłaniem."
+      "title": "Zespół AI do biznesu",
+      "description": "Pomaga przygotować pierwszy szkic treści, uporządkować typową wiadomość lub wyciągnąć strukturę z dokumentu.",
+      "firstTask": "Wybierz jedną powtarzalną wiadomość albo dokument. Usuń nazwiska, dane klientów i informacje poufne, a następnie poproś AI o szablon do sprawdzenia.",
+      "prompt": "Pomóż mi uprościć powtarzalne zadanie biznesowe. Zadanie: [np. odpowiedź na typowe pytanie klienta]. Przygotuj szkic szablonu z miejscami do uzupełnienia. Nie wymyślaj faktów ani zobowiązań. Na końcu dodaj krótką checklistę, co człowiek ma sprawdzić przed wysłaniem."
     },
-    "checkTitle":"Co zawsze sprawdzam sam",
-    "checkItems":["Fakty, liczby i terminy", "Dane prywatne lub poufne", "Ton i konsekwencje wysłania", "Czy wynik pasuje do mojego celu"]
+    "checkTitle": "Co zawsze sprawdzam sam",
+    "checkItems": [
+      "Fakty, liczby i terminy",
+      "Dane prywatne lub poufne",
+      "Ton i konsekwencje wysłania",
+      "Czy wynik pasuje do mojego celu"
+    ]
   },
   "finale": {
-    "title":"Zamknij warsztat jednym wyborem",
-    "intro":"Zapisz konkretny eksperyment na siedem dni. Ma być mały, możliwy do sprawdzenia i pod Twoją kontrolą.",
-    "delegateLabel":"Przez tydzień oddaję AI…",
-    "verifyLabel":"Sam sprawdzam…",
-    "timeLabel":"Odzyskany czas przeznaczam na…",
-    "sentence":"Przez tydzień oddaję AI {delegate}, sam sprawdzam {verify}, a odzyskany czas przeznaczam na {time}.",
-    "close":"Nie musisz przebudowywać całego życia. Wystarczy jeden dobrze wybrany eksperyment."
+    "title": "Zamknij warsztat jednym wyborem",
+    "intro": "Zapisz konkretny eksperyment na siedem dni. Ma być mały, możliwy do sprawdzenia i pod Twoją kontrolą.",
+    "delegateLabel": "Przez tydzień oddaję AI…",
+    "verifyLabel": "Sam sprawdzam…",
+    "timeLabel": "Odzyskany czas przeznaczam na…",
+    "sentence": "Przez tydzień oddaję AI {delegate}, sam sprawdzam {verify}, a odzyskany czas przeznaczam na {time}.",
+    "close": "Nie musisz przebudowywać całego życia. Wystarczy jeden dobrze wybrany eksperyment."
   }
 }
