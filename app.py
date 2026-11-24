@@ -1,0 +1,209 @@
+import hashlib
+import hmac
+import json
+import os
+import urllib.parse
+import urllib.request
+from datetime import timedelta
+from pathlib import Path
+
+from flask import Flask, abort, jsonify, request, session
+
+
+ROOT = Path(__file__).resolve().parent
+STATIC = ROOT / "static"
+DEFAULT_CONTENT_PATH = STATIC / "content" / "default.json"
+LOCAL_CONTENT_PATH = ROOT / "data" / "workshop.local.json"
+CONTENT_KEY = "produktywnosc-ai:workshop:content:v1"
+MAX_CONTENT_BYTES = 300_000
+
+app = Flask(__name__, static_folder=str(STATIC), static_url_path="")
+app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_BYTES
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = bool(os.environ.get("VERCEL"))
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(hours=8)
+
+SESSION_SECRET = os.environ.get("SESSION_SECRET", "")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+ADMIN_ENABLED = bool(ADMIN_PASSWORD) and (bool(SESSION_SECRET) or not IS_VERCEL)
+app.secret_key = SESSION_SECRET or hashlib.sha256(b"navi-workshop-local-development-only").hexdigest()
+
+
+def _read_default():
+    with DEFAULT_CONTENT_PATH.open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _redis_config():
+    url = os.environ.get("KV_REST_API_URL") or os.environ.get("UPSTASH_REDIS_REST_URL")
+    token = os.environ.get("KV_REST_API_TOKEN") or os.environ.get("UPSTASH_REDIS_REST_TOKEN")
+    return (url, token) if url and token else None
+
+
+def _redis_command(*args):
+    url, token = _redis_config()
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(list(args), ensure_ascii=False).encode("utf-8"),
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=5) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    if payload.get("error"):
+        raise RuntimeError("Baza danych odrzuciła zapis.")
+    return payload.get("result")
+
+
+def storage_mode():
+    if _redis_config():
+        return "redis"
+    return "local" if not IS_VERCEL else "none"
+
+
+def load_content():
+    mode = storage_mode()
+    try:
+        if mode == "redis":
+            raw = _redis_command("GET", CONTENT_KEY)
+            if raw:
+                parsed = json.loads(raw)
+                return _validate_content(parsed), mode
+        elif mode == "local" and LOCAL_CONTENT_PATH.exists():
+            with LOCAL_CONTENT_PATH.open(encoding="utf-8") as f:
+                return _validate_content(json.load(f)), mode
+    except Exception:
+        app.logger.exception("Nie udało się odczytać zapisanej treści warsztatu")
+    return _read_default(), mode
+
+
+def _merge_validate(default, value, path=""):
+    if isinstance(default, dict):
+        if not isinstance(value, dict) or set(value) != set(default):
+            raise ValueError(f"Nieprawidłowa struktura treści: {path or 'root'}")
+        result = {}
+        for key, default_value in default.items():
+            incoming = value[key]
+            if key == "id" and incoming != default_value:
+                raise ValueError("Identyfikatorów ćwiczeń i kategorii nie można zmieniać.")
+            result[key] = _merge_validate(default_value, incoming, f"{path}.{key}" if path else key)
+        return result
+    if isinstance(default, list):
+        if not isinstance(value, list):
+            raise ValueError(f"Nieprawidłowa lista: {path}")
+        if default and isinstance(default[0], dict):
+            if len(value) != len(default):
+                raise ValueError(f"Nie zmieniaj liczby elementów listy: {path}")
+            return [_merge_validate(d, v, f"{path}[{i}]") for i, (d, v) in enumerate(zip(default, value))]
+        if len(value) > 80 or not all(isinstance(item, str) for item in value):
+            raise ValueError(f"Lista musi zawierać do 80 tekstów: {path}")
+        return [item[:12000] for item in value]
+    if isinstance(default, str):
+        if not isinstance(value, str):
+            raise ValueError(f"Pole musi być tekstem: {path}")
+        return value[:12000]
+    raise ValueError(f"Nieobsługiwany typ pola: {path}")
+
+
+def _validate_content(value):
+    default = _read_default()
+    validated = _merge_validate(default, value)
+    encoded = json.dumps(validated, ensure_ascii=False).encode("utf-8")
+    if len(encoded) > MAX_CONTENT_BYTES:
+        raise ValueError("Treść jest zbyt duża.")
+    return validated
+
+
+def save_content(value):
+    validated = _validate_content(value)
+    payload = json.dumps(validated, ensure_ascii=False)
+    mode = storage_mode()
+    if mode == "redis":
+        _redis_command("SET", CONTENT_KEY, payload)
+    elif mode == "local":
+        LOCAL_CONTENT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        LOCAL_CONTENT_PATH.write_text(payload, encoding="utf-8")
+    else:
+        raise RuntimeError("Na hostingu nie ma trwałego magazynu. Podłącz Upstash Redis.")
+    return validated
+
+
+def is_admin():
+    return ADMIN_ENABLED and session.get("admin") is True
+
+
+def same_origin_request():
+    origin = request.headers.get("Origin")
+    if not origin:
+        return True
+    return urllib.parse.urlsplit(origin).netloc == request.host
+
+
+@app.get("/")
+def index():
+    return app.send_static_file("index.html")
+
+
+@app.get("/admin")
+def admin_page():
+    return app.send_static_file("admin.html")
+
+
+@app.get("/api/workshop")
+def workshop_content():
+    content, mode = load_content()
+    response = jsonify({"content": content, "storage": mode})
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.get("/api/admin/status")
+def admin_status():
+    return jsonify({"enabled": ADMIN_ENABLED, "admin": is_admin(), "storage": storage_mode()})
+
+
+@app.post("/api/admin/login")
+def admin_login():
+    if not ADMIN_ENABLED:
+        return jsonify({"message": "Panel wymaga ustawienia ADMIN_PASSWORD i SESSION_SECRET."}), 403
+    if not same_origin_request():
+        abort(403)
+    submitted = str((request.get_json(silent=True) or {}).get("password", ""))
+    if hmac.compare_digest(submitted, ADMIN_PASSWORD):
+        session.clear()
+        session.permanent = True
+        session["admin"] = True
+        return jsonify({"status": "success"})
+    return jsonify({"message": "Hasło jest nieprawidłowe."}), 401
+
+
+@app.post("/api/admin/logout")
+def admin_logout():
+    session.clear()
+    return jsonify({"status": "success"})
+
+
+@app.put("/api/admin/content")
+def admin_save_content():
+    if not is_admin() or not same_origin_request():
+        abort(403)
+    payload = request.get_json(silent=True) or {}
+    try:
+        saved = save_content(payload.get("content"))
+    except ValueError as exc:
+        return jsonify({"message": str(exc)}), 400
+    except Exception as exc:
+        app.logger.exception("Nie udało się zapisać treści warsztatu")
+        return jsonify({"message": str(exc)}), 503
+    return jsonify({"status": "success", "content": saved, "storage": storage_mode()})
+
+
+@app.errorhandler(413)
+def request_too_large(_error):
+    return jsonify({"message": "Przesłany plik jest zbyt duży."}), 413
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5000")), debug=True)

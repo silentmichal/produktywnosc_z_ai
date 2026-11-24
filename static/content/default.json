@@ -1,0 +1,100 @@
+{
+  "brand": "NAVI / WARSZTAT",
+  "hero": {
+    "eyebrow": "Interaktywny warsztat o odzyskiwaniu uwagi",
+    "title": "Nie potrzebujesz więcej czasu. Potrzebujesz odzyskać uwagę.",
+    "subtitle": "Wybierz, na co chcesz mieć miejsce. Potem zdecyduj, co może przejąć AI.",
+    "duration": "Około 20 minut"
+  },
+  "insight": {
+    "title": "Zacznij od tego, co ludzie chcą odzyskać",
+    "text": "W 135 komentarzach pod lekcją najczęściej wskazywano planowanie, kalendarz i przypomnienia (43 wskazania), potem tworzenie treści (40), a dalej pocztę i dokumenty (po 30). To dobry punkt wyjścia: najpierw wybierz, na co chcesz mieć czas, a dopiero potem zdecyduj, co oddać AI."
+  },
+  "live": {
+    "title": "Aukcja uwagi",
+    "intro": "Najpierw zaznacz, co w najbliższym czasie jest nieprzesuwalne. Nie wpisuj godzin ani nazwisk. Wystarczą ogólne kategorie. Potem rozdziel 10 żetonów między to, na co chcesz przeznaczać uwagę.",
+    "fixedTitle": "Co jest teraz nie do przesunięcia?",
+    "fixedOptions": ["Sen i podstawowe potrzeby", "Praca z ustalonym grafikiem", "Opieka i bliscy", "Zdrowie i umówione sprawy", "Inne stałe zobowiązania"],
+    "desiredTitle": "Na co chcesz przeznaczać uwagę?",
+    "currentTitle": "Na co zwykle idzie uwaga w typowym tygodniu?",
+    "categories": [
+      {"id":"relacje","label":"Relacje i obecność","hint":"Bliscy, rozmowy, wspólny czas"},
+      {"id":"zdrowie","label":"Zdrowie i energia","hint":"Ruch, regeneracja, dbanie o siebie"},
+      {"id":"odpoczynek","label":"Odpoczynek","hint":"Czas bez celu i bez nadrabiania"},
+      {"id":"praca","label":"Ważna praca","hint":"Zadania, które naprawdę przesuwają sprawy"},
+      {"id":"obowiazki","label":"Codzienne obowiązki","hint":"Dom, zakupy, administracja"},
+      {"id":"rozwoj","label":"Nauka i twórczość","hint":"Rozwój, własne pomysły, ciekawość"}
+    ],
+    "devilTitle": "Adwokat diabła",
+    "devilIntro": "Wybierz największą różnicę między tym, czego chcesz, a tym, jak wygląda tydzień. Pytanie ma pomóc sprawdzić plan, nie go zawstydzać.",
+    "delegationLabel": "Jedna rzecz, którą ograniczę albo oddam AI",
+    "actionLabel": "Mój pierwszy krok, który mogę zrobić teraz",
+    "timerTitle": "90 sekund na pierwszy ruch",
+    "privacyNote": "Nie wklejaj prywatnego kalendarza. Ćwiczenie działa na ogólnych kategoriach i żetonach. Twoje odpowiedzi zostają w tej przeglądarce."
+  },
+  "exercises": {
+    "title": "Przetestuj plan",
+    "intro": "Cztery krótkie ćwiczenia. Otwórz jedno, skopiuj prompt do swojego AI, a potem odpowiedz na pytanie po ćwiczeniu.",
+    "items": [
+      {
+        "id":"letter",
+        "title":"List z grudnia 2027",
+        "summary":"Zobacz swój tydzień z przyszłości, w której uwaga częściej trafiała tam, gdzie chciałeś.",
+        "instruction":"Napisz krótki list z grudnia 2027 do siebie z dziś. Opisz zwykły tydzień, w którym masz więcej miejsca na ważne sprawy. Nie twórz idealnego życia — wskaż konkretne małe zmiany.",
+        "prompt":"Pomóż mi napisać list z grudnia 2027 do siebie z dziś. Zadaj mi po jednym pytaniu o to, na co chcę mieć więcej uwagi, co przestałem robić automatycznie i co oddałem AI. Nie zakładaj, że mam więcej wolnego czasu. Na końcu wyciągnij jedną małą zmianę, którą mogę zacząć w tym tygodniu.",
+        "question":"Który fragment tego przyszłego tygodnia najbardziej chcesz poczuć już teraz?"
+      },
+      {
+        "id":"woop",
+        "title":"WOOP: życzenie, wynik, przeszkoda, plan",
+        "summary":"Przejdź od dobrego zamiaru do planu na przeszkodę, która zwykle wygrywa.",
+        "instruction":"Wybierz jedną zmianę, na którą masz wpływ. Określ życzenie, najlepszy wynik, wewnętrzną przeszkodę i plan w formule: jeśli pojawi się przeszkoda, wtedy zrobię…",
+        "prompt":"Przeprowadź mnie przez WOOP dla tej zmiany: [wpisz zmianę]. Pytaj kolejno o życzenie, najlepszy wynik, moją wewnętrzną przeszkodę i plan jeśli–wtedy. Pomóż mi wybrać przeszkodę, na którą mam wpływ. Zakończ jednym wykonalnym krokiem na ten tydzień.",
+        "question":"Jaka przeszkoda najczęściej zabiera Ci uwagę, choć możesz na nią wpłynąć?"
+      },
+      {
+        "id":"antyplan",
+        "title":"Antyplan: czego nie będę już dokładać",
+        "summary":"Odzyskiwanie uwagi czasem zaczyna się od listy rzeczy, których nie trzeba robić.",
+        "instruction":"Wypisz trzy rzeczy, które regularnie wypełniają tydzień, ale nie prowadzą do ważnego efektu. Wybierz jedną do ograniczenia, uproszczenia albo odpuszczenia.",
+        "prompt":"Pomóż mi stworzyć antyplan na najbliższy tydzień. Najpierw zapytaj, co robię z przyzwyczajenia, co można uprościć i czego nie muszę robić sam. Nie proponuj dodawania nowych nawyków ani aplikacji. Na końcu wskaż jedną rzecz do ograniczenia i podaj najłagodniejszy pierwszy krok.",
+        "question":"Co możesz przestać robić bez szkody dla tego, co naprawdę ważne?"
+      },
+      {
+        "id":"pojedynak",
+        "title":"Pojedynek planistów",
+        "summary":"Jeden planuje optymistycznie, drugi sprawdza go pod kątem realnego tygodnia.",
+        "instruction":"Poproś AI o dwa spojrzenia: planistę, który układa prosty plan, i sceptyka, który sprawdza przeciążenie, zależności i rezerwę. Wybierz plan, który da się wykonać w zwykły dzień.",
+        "prompt":"Działaj jako dwóch planistów. Planista A ułoży prosty plan dla mojego celu: [cel]. Planista B ma go zakwestionować: sprawdzić czas, energię, zależności, obowiązki stałe i margines na niespodzianki. Nie zakładaj idealnego tygodnia. Potem uzgodnijcie wersję minimalną, którą da się wykonać nawet w trudniejszym dniu.",
+        "question":"Który element planu jest najbardziej podatny na zderzenie z prawdziwym tygodniem?"
+      }
+    ]
+  },
+  "delegation": {
+    "title": "Oddaj jedno powtarzalne zadanie",
+    "intro": "Nie oddawaj całej odpowiedzialności. Zacznij od jednego powtarzalnego zadania, sprawdź wynik i zachowaj kontrolę tam, gdzie ma to znaczenie.",
+    "personal": {
+      "title":"Sztab AI do spraw prywatnych",
+      "description":"Pomaga ułożyć tydzień wokół kilku priorytetów, stałych zobowiązań i dostępnej energii.",
+      "firstTask":"Zaplanuj najbliższy tydzień z trzech priorytetów, listy spraw do zrobienia i ogólnych bloków czasu. Nie wklejaj kalendarza ani danych innych osób.",
+      "prompt":"Pomóż mi zaplanować tydzień. Moje trzy priorytety to: [wpisz]. Stałe zobowiązania opiszę ogólnie: [np. praca rano, opieka po południu]. Zadania do zrobienia: [wpisz]. Ułóż realistyczny plan z przerwami i rezerwą. Nie umieszczaj wszystkiego na siłę. Na końcu wskaż, co mogę uprościć albo odpuścić."
+    },
+    "business": {
+      "title":"Zespół AI do biznesu",
+      "description":"Pomaga przygotować pierwszy szkic treści, uporządkować typową wiadomość lub wyciągnąć strukturę z dokumentu.",
+      "firstTask":"Wybierz jedną powtarzalną wiadomość albo dokument. Usuń nazwiska, dane klientów i informacje poufne, a następnie poproś AI o szablon do sprawdzenia.",
+      "prompt":"Pomóż mi uprościć powtarzalne zadanie biznesowe. Zadanie: [np. odpowiedź na typowe pytanie klienta]. Przygotuj szkic szablonu z miejscami do uzupełnienia. Nie wymyślaj faktów ani zobowiązań. Na końcu dodaj krótką checklistę, co człowiek ma sprawdzić przed wysłaniem."
+    },
+    "checkTitle":"Co zawsze sprawdzam sam",
+    "checkItems":["Fakty, liczby i terminy", "Dane prywatne lub poufne", "Ton i konsekwencje wysłania", "Czy wynik pasuje do mojego celu"]
+  },
+  "finale": {
+    "title":"Zamknij warsztat jednym wyborem",
+    "intro":"Zapisz konkretny eksperyment na siedem dni. Ma być mały, możliwy do sprawdzenia i pod Twoją kontrolą.",
+    "delegateLabel":"Przez tydzień oddaję AI…",
+    "verifyLabel":"Sam sprawdzam…",
+    "timeLabel":"Odzyskany czas przeznaczam na…",
+    "sentence":"Przez tydzień oddaję AI {delegate}, sam sprawdzam {verify}, a odzyskany czas przeznaczam na {time}.",
+    "close":"Nie musisz przebudowywać całego życia. Wystarczy jeden dobrze wybrany eksperyment."
+  }
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a14">
+  <meta name="description" content="Interaktywny warsztat: odzyskaj uwagę, przetestuj plan i oddaj AI jedno powtarzalne zadanie.">
+  <title>Odzyskaj uwagę — warsztat NAVI</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/workshop.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="NAVI, strona główna"><span class="wordmark-mark">N</span><span id="brand-name">NAVI / WARSZTAT</span></a>
+    <nav class="main-nav" aria-label="Nawigacja warsztatu">
+      <button class="nav-tab active" data-view-target="overview">Start</button>
+      <button class="nav-tab" data-view-target="auction">Odzyskaj uwagę</button>
+      <button class="nav-tab" data-view-target="plans">Przetestuj plan</button>
+      <button class="nav-tab" data-view-target="delegate">Oddaj zadanie</button>
+      <button class="nav-tab" data-view-target="commit">Mój eksperyment</button>
+    </nav>
+    <a class="admin-link" href="/admin">Admin</a>
+  </header>
+
+  <main class="app-shell">
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <section class="view active" id="view-overview" data-view="overview">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow"></p>
+          <h1 id="hero-title"></h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-view-target="auction">Zacznij od aukcji</button>
+            <span class="duration"><span class="duration-dot"></span><span id="hero-duration"></span></span>
+          </div>
+        </div>
+        <div class="attention-visual" aria-label="Uwaga to ograniczony zasób, którym możesz świadomie dysponować">
+          <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+          <div class="visual-core"><span>UWAGA</span><strong>10</strong><small>żetonów</small></div>
+          <span class="orbit-label label-one">wybór</span><span class="orbit-label label-two">czas</span><span class="orbit-label label-three">energia</span>
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <div class="insight-icon" aria-hidden="true">↗</div>
+        <div><p class="eyebrow">Punkt wyjścia</p><h2 id="insight-title"></h2><p id="insight-text"></p></div>
+      </div>
+
+      <div class="section-heading">
+        <p class="eyebrow">Wybierz wejście</p>
+        <h2>Nie kolejny katalog narzędzi. Jeden lepszy wybór.</h2>
+        <p>Możesz przejść warsztat krok po kroku albo zacząć od tego, co dziś najbardziej Cię blokuje.</p>
+      </div>
+      <div class="entry-grid">
+        <article class="entry-card entry-featured"><div class="entry-number">01</div><div class="entry-icon">◌</div><h3>Odzyskaj uwagę</h3><p>Aukcja, porównanie z typowym tygodniem i krótki test planu.</p><button class="text-button" data-view-target="auction">Wejdź do ćwiczenia <span>↗</span></button></article>
+        <article class="entry-card"><div class="entry-number">02</div><div class="entry-icon">⌁</div><h3>Przetestuj plan</h3><p>List z przyszłości, WOOP, antyplan i pojedynek planistów.</p><button class="text-button" data-view-target="plans">Otwórz ćwiczenia <span>↗</span></button></article>
+        <article class="entry-card"><div class="entry-number">03</div><div class="entry-icon">✳</div><h3>Oddaj jedno zadanie</h3><p>Zacznij od konkretnego użycia AI w domu albo w pracy.</p><button class="text-button" data-view-target="delegate">Zobacz pomysły <span>↗</span></button></article>
+      </div>
+      <div class="quiet-note"><span class="quiet-mark">i</span><p>Nie musisz wklejać prywatnego kalendarza. Zapisujesz jedynie ogólne odpowiedzi w tej przeglądarce.</p></div>
+    </section>
+
+    <section class="view" id="view-auction" data-view="auction" hidden>
+      <div class="view-heading"><div><p class="eyebrow">Ćwiczenie na żywo · 8–10 minut</p><h1 id="live-title"></h1><p id="live-intro"></p></div><div class="step-badge"><span>01</span><small>Uwaga</small></div></div>
+      <div class="privacy-banner"><span aria-hidden="true">◇</span><p id="privacy-note"></p></div>
+      <div class="card fixed-card"><div class="card-heading"><div><p class="eyebrow">Krok 1</p><h2 id="fixed-title"></h2></div><span class="optional-tag">Zaznacz kategorie</span></div><p class="helper-copy">Oddziel to, czego nie możesz przesunąć, od tego, co nadal możesz wybrać. Nie wpisuj szczegółów.</p><div class="chip-list" id="fixed-options"></div></div>
+      <div class="auction-grid">
+        <article class="card auction-board"><div class="card-heading"><div><p class="eyebrow">Krok 2 · Twój wybór</p><h2 id="desired-title"></h2></div><div class="token-total"><strong id="desired-total">0</strong><span>/ 10</span></div></div><p class="helper-copy">Rozdziel dziesięć żetonów. Możesz zmieniać wybór, aż suma wyniesie 10.</p><div class="allocation-list" id="desired-board"></div><div class="token-track" id="desired-track" aria-label="Rozdysponowane żetony"></div></article>
+        <article class="card auction-board"><div class="card-heading"><div><p class="eyebrow">Krok 3 · Zwykły tydzień</p><h2 id="current-title"></h2></div><div class="token-total"><strong id="current-total">0</strong><span>/ 10</span></div></div><p class="helper-copy">Jak wygląda to teraz? Oszacuj proporcje, bez odtwarzania kalendarza.</p><div class="allocation-list" id="current-board"></div><div class="token-track" id="current-track" aria-label="Żetony typowego tygodnia"></div></article>
+      </div>
+      <section class="card comparison-card" id="comparison-card"><div class="card-heading"><div><p class="eyebrow">Krok 4</p><h2>Różnica to miejsce na rozmowę</h2></div><span class="result-pill" id="allocation-status">Rozdaj 10 żetonów na obu planszach</span></div><div id="comparison-results" class="comparison-results"><p class="empty-state">Gdy obie plansze będą gotowe, zobaczysz, gdzie rozchodzą się wybory i typowy tydzień.</p></div></section>
+      <section class="card devil-card" id="devil-card"><div class="devil-top"><div class="devil-symbol">?</div><div><p class="eyebrow">Krok 5 · Sprawdź założenie</p><h2 id="devil-title"></h2><p id="devil-intro"></p></div></div><div class="challenge-question" id="challenge-question">Najpierw rozdaj 10 żetonów w obu planszach.</div><div class="prompt-box"><div class="prompt-box-heading"><span>Prompt do wybranego AI</span><button class="copy-button" data-copy="devil-prompt" disabled>Kopiuj prompt</button></div><pre id="devil-prompt">Najpierw rozdaj żetony, aby przygotować pytanie.</pre></div><label class="field-label" for="devil-answer">Co odpowiadasz na to pytanie?</label><textarea id="devil-answer" rows="3" placeholder="Zapisz kilka zdań. Nie musisz mieć idealnej odpowiedzi."></textarea></section>
+      <section class="card action-card"><div class="card-heading"><div><p class="eyebrow">Krok 6 · Zamień wybór w ruch</p><h2>Wybierz jedną rzecz do ograniczenia albo delegowania</h2></div><span class="step-badge small-badge"><span>90</span><small>sekund</small></span></div><label class="field-label" for="delegate-one" id="delegation-label"></label><input id="delegate-one" type="text" placeholder="Np. przygotowanie pierwszego szkicu cotygodniowego raportu"><label class="field-label" for="first-action" id="action-label"></label><input id="first-action" type="text" placeholder="Np. otworzę notatkę i wypiszę trzy powtarzalne kroki"><div class="timer-row"><button class="button button-primary" id="timer-start">Start 90 sekund</button><button class="button button-quiet" id="timer-reset">Reset</button><div class="timer-display" id="timer-display" aria-live="polite">01:30</div><span id="timer-message">Wpisz pierwszy krok i zacznij.</span></div><button class="button button-outline" data-view-target="commit">Zapisz eksperyment na tydzień</button></section>
+    </section>
+
+    <section class="view" id="view-plans" data-view="plans" hidden>
+      <div class="view-heading"><div><p class="eyebrow">Laboratorium planowania</p><h1 id="exercises-title"></h1><p id="exercises-intro"></p></div><div class="step-badge"><span>02</span><small>Testuj</small></div></div>
+      <div class="exercise-grid" id="exercise-grid"></div>
+      <div class="quiet-note"><span class="quiet-mark">i</span><p>Możesz poprosić AI o pytania lub kontrargumenty. To Ty wybierasz, co pasuje do Twojego życia i możliwości.</p></div>
+    </section>
+
+    <section class="view" id="view-delegate" data-view="delegate" hidden>
+      <div class="view-heading"><div><p class="eyebrow">Jeden powtarzalny proces</p><h1 id="delegation-title"></h1><p id="delegation-intro"></p></div><div class="step-badge"><span>03</span><small>Deleguj</small></div></div>
+      <div class="delegation-grid" id="delegation-grid"></div>
+      <section class="card review-card"><div><p class="eyebrow">Kontrola zostaje po Twojej stronie</p><h2 id="check-title"></h2></div><div class="check-list" id="check-items"></div></section>
+      <div class="privacy-banner"><span aria-hidden="true">◇</span><p>Do pierwszego testu użyj przykładu albo danych zanonimizowanych. Nie wklejaj danych klientów, haseł ani informacji poufnych.</p></div>
+      <button class="button button-primary" data-view-target="commit">Ułóż mój eksperyment</button>
+    </section>
+
+    <section class="view" id="view-commit" data-view="commit" hidden>
+      <div class="view-heading"><div><p class="eyebrow">Zakończenie warsztatu</p><h1 id="finale-title"></h1><p id="finale-intro"></p></div><div class="step-badge"><span>04</span><small>Wybierz</small></div></div>
+      <div class="card commitment-card">
+        <label class="field-label" for="final-delegate" id="final-delegate-label"></label><input id="final-delegate" type="text" placeholder="Jedno powtarzalne zadanie">
+        <label class="field-label" for="final-verify" id="final-verify-label"></label><input id="final-verify" type="text" placeholder="Fakty, liczby, ton lub decyzję">
+        <label class="field-label" for="final-time" id="final-time-label"></label><input id="final-time" type="text" placeholder="Na przykład: spokojny posiłek z bliskimi">
+        <div class="commitment-preview"><p class="eyebrow">Moje zdanie na ten tydzień</p><p id="final-sentence"></p></div>
+        <div class="button-row"><button class="button button-primary" id="copy-final">Kopiuj moje zdanie</button><button class="button button-outline" id="download-notes">Pobierz moją kartę</button></div>
+      </div>
+      <p class="closing-line" id="finale-close"></p>
+      <button class="button button-quiet" data-view-target="overview">Wróć na początek</button>
+    </section>
+
+    <footer class="site-footer"><span>NAVI · Odzyskaj uwagę</span><span>Twoje odpowiedzi pozostają w tej przeglądarce.</span></footer>
+  </main>
+</body>
+</html>

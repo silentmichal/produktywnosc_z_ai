@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>Admin — warsztat NAVI</title>
+  <link rel="stylesheet" href="/style.css"><script defer src="/admin.js"></script>
+</head>
+<body class="admin-body">
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="admin-shell">
+    <header class="admin-header"><a class="wordmark" href="/"><span class="wordmark-mark">N</span>NAVI / ADMIN</a><div class="admin-actions"><a class="button button-quiet" href="/">Podgląd warsztatu</a><button class="button button-quiet" id="logout" hidden>Wyloguj</button></div></header>
+    <section class="admin-intro"><p class="eyebrow">Panel redakcyjny</p><h1>Edytuj treść warsztatu</h1><p>Zmiany dotyczą tekstów, instrukcji, promptów i etykiet. Uczestnicy nie zobaczą haseł ani Twoich odpowiedzi z ćwiczeń.</p></section>
+    <div id="admin-status" class="status-banner" role="status" aria-live="polite"></div>
+    <section id="login-panel" class="card login-card" hidden><p class="eyebrow">Dostęp administratora</p><h2>Zaloguj się, aby edytować treści</h2><form id="login-form"><label for="admin-password">Hasło administratora</label><input id="admin-password" type="password" autocomplete="current-password" required><button class="button button-primary" type="submit">Otwórz panel</button></form><p class="form-error" id="login-error"></p></section>
+    <section id="editor-panel" hidden>
+      <div class="editor-toolbar"><div><strong id="dirty-label">Treść aktualna</strong><span id="storage-label"></span></div><div class="button-row"><button class="button button-outline" id="import-content">Wczytaj kopię JSON</button><input type="file" id="import-file" accept="application/json,.json" hidden><button class="button button-outline" id="export-content">Pobierz kopię JSON</button></div></div>
+      <div id="content-editor" class="content-editor"></div>
+      <div class="admin-savebar"><button class="button button-quiet" id="reset-defaults">Przywróć treść początkową</button><button class="button button-primary" id="save-content">Zapisz zmiany</button></div>
+    </section>
+  </main>
+</body>
+</html>
