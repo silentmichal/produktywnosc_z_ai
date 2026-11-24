@@ -144,7 +144,16 @@
                 "label": "Jaki jest koszt, skala lub wpływ?",
                 "placeholder": "Czas, wysiłek, pieniądze albo konsekwencje"
               }
-            ]
+            ],
+            "sampleData": {
+              "what": "Cotygodniowe planowanie zajmuje mi za dużo czasu.",
+              "why": "Poświęcam około 45 minut, a ważne sprawy i tak wypadają z planu.",
+              "who": "Osoba planująca własny tydzień pracy i spraw domowych.",
+              "where": "W notatniku i kalendarzu, bez jednego miejsca na priorytety.",
+              "when": "Zwykle w niedzielę wieczorem.",
+              "how": "Najpierw wybrać trzy priorytety, wpisać stałe zobowiązania, a potem dodać tylko realne zadania.",
+              "howMuch": "Około 45 minut tygodniowo; celem jest skrócenie planowania do 20 minut."
+            }
           },
           {
             "id": "ishikawa",
@@ -194,7 +203,16 @@
                 "label": "Co sprawdzę jako pierwsze?",
                 "placeholder": "Hipoteza do zweryfikowania"
               }
-            ]
+            ],
+            "sampleData": {
+              "problem": "Plan tygodnia jest często przeładowany i wiele ważnych zadań nie dochodzi do skutku.",
+              "people": "Trudno odmówić nowym prośbom i ocenić własną dostępną energię.",
+              "process": "Brakuje limitu priorytetów i czasu na nieprzewidziane sprawy.",
+              "tools": "Zadania są rozproszone między notatnikiem, pocztą i kalendarzem.",
+              "environment": "Tydzień zawiera stałe zobowiązania i częste przerwania.",
+              "management": "Nie ma krótkiego przeglądu, który zamyka poprzedni tydzień.",
+              "check": "Przez tydzień mierzyć liczbę zaplanowanych priorytetów i tych faktycznie zakończonych."
+            }
           },
           {
             "id": "raci",
@@ -219,7 +237,11 @@
                 "label": "Co wymaga doprecyzowania?",
                 "placeholder": "Brakująca rola, decyzja lub odpowiedzialność"
               }
-            ]
+            ],
+            "sampleData": {
+              "activities": "Przygotowanie szkicu artykułu | redaktor | właściciel treści | ekspert merytoryczny | zespół publikujący\nAkceptacja faktów i publikacja | redaktor | właściciel treści | ekspert merytoryczny | zespół publikujący",
+              "check": "Jedna osoba odpowiada za końcową akceptację; termin konsultacji eksperta trzeba ustalić przed rozpoczęciem."
+            }
           },
           {
             "id": "eisenhower",
@@ -254,7 +276,13 @@
                 "label": "Niepilne i nieważne — ogranicz lub usuń",
                 "placeholder": "Pozycja w każdym wierszu"
               }
-            ]
+            ],
+            "sampleData": {
+              "doNow": "Odpowiedzieć na pilne pytanie klienta z terminem dziś.",
+              "schedule": "Przygotować spokojny plan treści na przyszły tydzień.",
+              "delegate": "Poprosić współpracownika o zebranie materiałów do szkicu.",
+              "eliminate": "Codzienne sprawdzanie statystyk bez konkretnej decyzji do podjęcia."
+            }
           },
           {
             "id": "ooda",
@@ -289,7 +317,13 @@
                 "label": "Działaj — jaki jest następny ruch?",
                 "placeholder": "Mały krok i moment sprawdzenia"
               }
-            ]
+            ],
+            "sampleData": {
+              "observe": "W tym tygodniu trzy ważne zadania zostały przesunięte, a lista zadań urosła.",
+              "orient": "W planie jest zbyt wiele priorytetów i nie ma rezerwy na pilne sprawy.",
+              "decide": "Przez najbliższy tydzień planować trzy priorytety i zostawić jeden blok rezerwowy.",
+              "act": "W piątek sprawdzić, ile priorytetów zakończono i co przerwało plan."
+            }
           }
         ]
       },
@@ -336,7 +370,14 @@
                 "label": "Odbiorcy",
                 "placeholder": "Kto korzysta z wyniku?"
               }
-            ]
+            ],
+            "sampleData": {
+              "suppliers": "Kalendarz, lista zadań i własne priorytety.",
+              "inputs": "Stałe zobowiązania, terminy, zadania i dostępny czas.",
+              "process": "Zebrać sprawy → wybrać priorytety → umieścić stałe terminy → dodać rezerwę → sprawdzić plan.",
+              "outputs": "Krótki plan tygodnia z trzema priorytetami i wolnym blokiem na nieprzewidziane sprawy.",
+              "customers": "Osoba planująca tydzień; pośrednio także domownicy i współpracownicy."
+            }
           },
           {
             "id": "pdca",
@@ -371,7 +412,13 @@
                 "label": "Ulepsz — co robimy dalej?",
                 "placeholder": "Utrwal, popraw lub zakończ"
               }
-            ]
+            ],
+            "sampleData": {
+              "plan": "Sprawdzamy, czy limit trzech priorytetów zmniejszy liczbę niedokończonych zadań. Miernik: priorytety zakończone w tygodniu.",
+              "do": "Przez tydzień zapisywać trzy priorytety i zostawiać jeden blok rezerwowy.",
+              "check": "Wykonano dwa z trzech priorytetów; jeden pilny temat zajął blok rezerwowy. Planowanie trwało 20 minut.",
+              "act": "Zostawić limit trzech priorytetów i przetestować go jeszcze przez tydzień."
+            }
           }
         ]
       },
@@ -413,7 +460,13 @@
                 "label": "Jak zmniejszysz to ryzyko?",
                 "placeholder": "Działanie zapobiegawcze lub sygnał ostrzegawczy"
               }
-            ]
+            ],
+            "sampleData": {
+              "failure": "Po dwóch tygodniach nowy sposób planowania porzucono, bo wydawał się dodatkowym obowiązkiem.",
+              "causes": "Planowanie zajmuje zbyt dużo czasu.\nPriorytetów jest za dużo.\nNie ma prostego przypomnienia o przeglądzie.",
+              "risk": "Planowanie będzie bardziej rozbudowane niż dotychczas i nie zmieści się w zwykłym tygodniu.",
+              "mitigation": "Użyć jednego szablonu, ustawić limit 20 minut i po dwóch tygodniach zdecydować, czy kontynuować."
+            }
           },
           {
             "id": "cynefin",
@@ -448,7 +501,13 @@
                 "label": "Jaki sposób działania pasuje?",
                 "placeholder": "Procedura, konsultacja ekspercka, eksperyment lub szybka stabilizacja"
               }
-            ]
+            ],
+            "sampleData": {
+              "situation": "Cotygodniowe planowanie stale się przeciąga, ale przyczyna nie jest jeszcze jasna.",
+              "domain": "Złożona: mogą działać jednocześnie liczba zadań, przerwania i brak priorytetów.",
+              "why": "Nie znamy jeszcze jednej pewnej przyczyny; można bezpiecznie przetestować małą zmianę.",
+              "approach": "Przez tydzień ograniczyć plan do trzech priorytetów i zmierzyć czas oraz wykonanie."
+            }
           }
         ]
       },
@@ -500,7 +559,15 @@
                 "label": "Cel i znaczenie",
                 "placeholder": "Po co chcesz wprowadzić zmianę?"
               }
-            ]
+            ],
+            "sampleData": {
+              "environment": "Planowanie odbywa się wieczorem, kiedy jest mało energii i wiele rozproszeń.",
+              "behavior": "Zapisuję wszystkie zadania, zanim wybiorę to, co najważniejsze.",
+              "capabilities": "Przyda się umiejętność szacowania czasu i odróżniania priorytetu od zachcianki.",
+              "beliefs": "Zakładam, że dobry plan powinien uwzględnić wszystko.",
+              "identity": "Mogę traktować siebie jako osobę, która musi sama pamiętać o każdej sprawie.",
+              "purpose": "Chcę mieć spokojniejszy tydzień i więcej uwagi na ważne sprawy."
+            }
           },
           {
             "id": "okr",
@@ -530,7 +597,12 @@
                 "label": "Kiedy sprawdzisz postęp?",
                 "placeholder": "Termin przeglądu i następna decyzja"
               }
-            ]
+            ],
+            "sampleData": {
+              "objective": "Planować tydzień krócej i z większą szansą na wykonanie ważnych zadań.",
+              "results": "Skrócić planowanie z 45 do 20 minut.\nUkończyć co najmniej 2 z 3 tygodniowych priorytetów.\nZostawić jeden blok rezerwowy w każdym tygodniu.",
+              "review": "Po dwóch tygodniach, w piątek po południu."
+            }
           }
         ]
       },
@@ -590,7 +662,16 @@
                 "label": "Jaki ruch wykonam teraz i do kiedy?",
                 "placeholder": "Np. odłożyć do pudełka na darowizny i przekazać do soboty"
               }
-            ]
+            ],
+            "sampleData": {
+              "zone": "Jedna półka w kuchni.",
+              "item": "Dodatkowy blender, którego prawie nie używam.",
+              "use": "Ostatnio użyty ponad rok temu; nie mam zaplanowanego kolejnego użycia.",
+              "function": "Sprawny, ale mam drugi blender, który lepiej pasuje do codziennych potrzeb.",
+              "space": "Zajmuje łatwo dostępne miejsce obok sprzętów używanych codziennie.",
+              "decision": "Oddam sprawną rzecz. Zostawiam tylko ten blender, który rzeczywiście wybieram.",
+              "nextAction": "Oczyścić, zrobić jedno zdjęcie i wystawić do oddania lub sprzedaży do soboty."
+            }
           }
         ]
       }
