@@ -154,7 +154,7 @@
     const data = entry?.data || {};
     panel.innerHTML = `<div class="card-heading"><div><p class="eyebrow">${entry ? 'Edytujesz zapisany wpis' : esc(tool.groupLabel)}</p><h2>${entry ? 'Edytuj wpis' : `${esc(content.toolbox.newEntryTitle)}: ${esc(tool.label)}`}</h2></div><button type="button" class="copy-button" data-tool-cancel>zamknij</button></div>
       <p class="tool-guide-summary">${esc(tool.summary)}</p><p class="tool-guide-when"><strong>Kiedy użyć:</strong> ${esc(tool.when)}</p>
-      <div class="tool-guide-columns"><div><h3>Jak przejść przez narzędzie</h3><ol>${tool.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div><div><h3>Przykład</h3><p>${esc(tool.example)}</p></div></div>
+      <div class="tool-guide-columns"><div><h3>Jak przejść przez narzędzie</h3><ol>${tool.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div><div><div class="tool-example-heading"><h3>Przykład</h3><button type="button" class="button button-outline" data-tool-example>Pokaż przykład</button></div><p>${esc(tool.example)}</p></div></div>
       <form id="toolbox-entry-form"><label class="toolbox-entry-title-label" for="toolbox-entry-title">${esc(content.toolbox.entryTitleLabel)}</label><input id="toolbox-entry-title" name="entryTitle" required maxlength="120" value="${esc(entry?.title || '')}" placeholder="${esc(content.toolbox.entryTitlePlaceholder)}"><div class="toolbox-field-grid">${tool.fields.map(field => `<label for="tool-field-${esc(field.id)}">${esc(field.label)}<textarea id="tool-field-${esc(field.id)}" name="${esc(field.id)}" rows="3" placeholder="${esc(field.placeholder)}">${esc(data[field.id] || '')}</textarea></label>`).join('')}</div><div class="toolbox-form-actions"><button type="button" class="button button-quiet" data-tool-cancel>${esc(content.toolbox.cancelButton)}</button><button type="submit" class="button button-primary">${esc(entry ? content.toolbox.updateButton : content.toolbox.saveButton)}</button></div></form>`;
   }
 
@@ -405,6 +405,20 @@
     });
     $('#toolbox-workspace').addEventListener('click', event => {
       if (event.target.closest('[data-tool-cancel]')) { activeToolId = ''; editingToolEntryId = ''; renderToolWorkspace(); }
+      if (event.target.closest('[data-tool-example]')) {
+        const tool = findTool(activeToolId);
+        if (!tool?.sampleData) return;
+        const form = $('#toolbox-entry-form');
+        const hasAnswers = [...form.querySelectorAll('textarea')].some(field => field.value.trim());
+        if (hasAnswers && !confirm('Wczytać przykład i zastąpić obecne odpowiedzi w tym formularzu?')) return;
+        tool.fields.forEach(field => {
+          const input = form.elements.namedItem(field.id);
+          if (input) input.value = tool.sampleData[field.id] || '';
+        });
+        const title = form.elements.namedItem('entryTitle');
+        if (title && !title.value.trim()) title.value = `Przykład: ${tool.label}`;
+        showToast('Wczytano przykładowe odpowiedzi. Możesz je teraz zmienić.');
+      }
     });
     $('#toolbox-workspace').addEventListener('submit', event => {
       if (event.target.id === 'toolbox-entry-form') saveToolEntry(event);
