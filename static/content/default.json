@@ -24,6 +24,24 @@
     "votedMessage": "Dziękujemy. Twój głos został dodany.",
     "closedMessage": "Głosowanie jest teraz niedostępne. Możesz przejść dalej z warsztatem."
   },
+  "foundation": {
+    "eyebrow": "Filozofia pracy",
+    "title": "Zacznijmy od działania, które daje nam dowód",
+    "intro": "Na początku rozpoznajemy chaos, upraszczamy sposób działania i odzyskujemy sprawczość. Zdarza się, że dalsze planowanie i uczenie się dają poczucie pewności, ale odsuwają działanie. To hipoteza do sprawdzenia, nie założenie o każdej osobie. Dlatego szukamy kroku, który pokaże nam efekt w praktyce.",
+    "questionsTitle": "Pięć pytań przy każdym zadaniu",
+    "questionsIntro": "Najpierw porządkujemy problem. Dopiero potem dobieramy rozwiązanie i narzędzia.",
+    "questions": [
+      {"id":"resultat","text":"Jaki konkretny rezultat chcemy uzyskać?"},
+      {"id":"osoba","text":"Kogo dotyczy problem i co dziś mu przeszkadza?"},
+      {"id":"wiedza","text":"Co już wiemy o obecnej sytuacji?"},
+      {"id":"przeszkoda","text":"Co jest główną przeszkodą?"},
+      {"id":"krok","text":"Jaki najmniejszy krok sprawdzi nasze założenia w praktyce?"}
+    ],
+    "firstStepTitle": "Od czego zacząć teraz",
+    "firstStep": "Wybierzmy jeden realny przypadek — własny albo cudzy — w którym ktoś jest przeciążony, działa w chaosie lub ma problem z decyzją. Pomóżmy uporządkować sytuację, wdrożyć jedną małą zmianę i zapisać, co się poprawiło. Tak rozwijamy metodę na podstawie rezultatów, zanim ustalimy jej idealną nazwę.",
+    "openingTitle": "Pytanie otwierające",
+    "openingQuestion": "Co ma być łatwiejsze, szybsze albo spokojniejsze po naszej pracy — i jaki mały krok pokaże, że idziemy w dobrą stronę?"
+  },
   "live": {
     "title": "Aukcja uwagi",
     "intro": "Najpierw zaznacz, co w najbliższym czasie jest nieprzesuwalne. Nie wpisuj godzin ani nazwisk. Wystarczą ogólne kategorie. Potem rozdziel 10 żetonów między to, na co chcesz przeznaczać uwagę.",

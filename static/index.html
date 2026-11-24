@@ -17,6 +17,7 @@
     <a class="wordmark" href="/" aria-label="NAVI, strona główna"><span class="wordmark-mark">N</span><span id="brand-name">NAVI / WARSZTAT</span></a>
     <nav class="main-nav" aria-label="Nawigacja warsztatu">
       <button class="nav-tab active" data-view-target="overview">Start</button>
+      <button class="nav-tab" data-view-target="foundation">Jak zaczynamy</button>
       <button class="nav-tab" data-view-target="auction">Odzyskaj uwagę</button>
       <button class="nav-tab" data-view-target="plans">Przetestuj plan</button>
       <button class="nav-tab" data-view-target="delegate">Oddaj zadanie</button>
@@ -70,6 +71,14 @@
         <article class="entry-card"><div class="entry-number">03</div><div class="entry-icon">✳</div><h3>Oddaj jedno zadanie</h3><p>Zacznij od konkretnego użycia AI w domu albo w pracy.</p><button class="text-button" data-view-target="delegate">Zobacz pomysły <span>↗</span></button></article>
       </div>
       <div class="quiet-note"><span class="quiet-mark">i</span><p>Nie musisz wklejać prywatnego kalendarza. Zapisujesz jedynie ogólne odpowiedzi w tej przeglądarce.</p></div>
+    </section>
+
+    <section class="view" id="view-foundation" data-view="foundation" hidden>
+      <div class="view-heading"><div><p class="eyebrow" id="foundation-eyebrow"></p><h1 id="foundation-title"></h1><p id="foundation-intro"></p></div><div class="step-badge"><span>00</span><small>Start</small></div></div>
+      <section class="foundation-questions card"><div class="section-heading"><p class="eyebrow">Wspólny sposób pracy</p><h2 id="foundation-questions-title"></h2><p id="foundation-questions-intro"></p></div><ol id="foundation-question-list" class="foundation-question-list"></ol></section>
+      <section class="foundation-first-step card"><div class="foundation-section-mark" aria-hidden="true">01</div><div><p class="eyebrow" id="foundation-first-step-label"></p><p id="foundation-first-step"></p></div></section>
+      <section class="foundation-opening card"><p class="eyebrow" id="foundation-opening-title"></p><h2 id="foundation-opening-question"></h2></section>
+      <button class="button button-primary" data-view-target="auction">Przejdź do aukcji uwagi</button>
     </section>
 
     <section class="view" id="view-auction" data-view="auction" hidden>

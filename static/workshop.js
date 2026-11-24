@@ -79,6 +79,15 @@
     setText('poll-title', content.poll.title);
     setText('poll-description', content.poll.description);
     setText('poll-vote', content.poll.voteButton);
+    setText('foundation-eyebrow', content.foundation.eyebrow);
+    setText('foundation-title', content.foundation.title);
+    setText('foundation-intro', content.foundation.intro);
+    setText('foundation-questions-title', content.foundation.questionsTitle);
+    setText('foundation-questions-intro', content.foundation.questionsIntro);
+    setText('foundation-first-step-label', content.foundation.firstStepTitle);
+    setText('foundation-first-step', content.foundation.firstStep);
+    setText('foundation-opening-title', content.foundation.openingTitle);
+    setText('foundation-opening-question', content.foundation.openingQuestion);
     setText('live-title', content.live.title);
     setText('live-intro', content.live.intro);
     setText('fixed-title', content.live.fixedTitle);
@@ -107,6 +116,11 @@
     renderDelegation();
     renderFinale();
     renderPollOptions();
+    renderFoundationQuestions();
+  }
+
+  function renderFoundationQuestions() {
+    $('#foundation-question-list').innerHTML = content.foundation.questions.map((item, index) => `<li><span class="foundation-question-number">0${index + 1}</span><span>${esc(item.text)}</span></li>`).join('');
   }
 
   function getPollVoterId() {

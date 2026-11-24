@@ -108,6 +108,15 @@ h1, h2, h3, h4, .wordmark, .visual-core strong, .challenge-question,
 .text-button span { color: #000; }
 .quiet-note, .privacy-banner { color: #4d4d4d; background: #fff; border-color: #dedddb; }
 .quiet-mark, .privacy-banner > span { color: #000; }
+.foundation-questions { padding: 30px; }
+.foundation-questions .section-heading { margin-bottom: 20px; }
+.foundation-question-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.foundation-question-list li { display: grid; grid-template-columns: 34px 1fr; align-items: start; gap: 12px; padding: 16px; border: 1px solid #dedddb; border-radius: 10px; background: #f7f6f5; color: #000; font-size: 16px; }
+.foundation-question-number, .foundation-section-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: #edfc47; color: #000; font-weight: 600; }
+.foundation-first-step { display: grid; grid-template-columns: 34px 1fr; align-items: start; gap: 14px; }
+.foundation-first-step p:last-child { margin-bottom: 0; color: #4d4d4d; }
+.foundation-opening { border: 0; border-left: 4px solid #edfc47; }
+.foundation-opening h2 { max-width: 850px; margin: 0; font-size: clamp(25px, 3.3vw, 36px); line-height: 1.2; }
 
 .card { padding: 24px; }
 .auction-board { background: #fff; }
@@ -207,6 +216,8 @@ pre { color: #4d4d4d; }
   .poll-percent { grid-column: 3; grid-row: 1; }
   .poll-count { grid-column: 4; grid-row: 1; }
   .poll-actions { align-items: flex-start; flex-direction: column; }
+  .foundation-question-list { grid-template-columns: 1fr; }
+  .foundation-questions { padding: 20px; }
   .entry-card { padding: 22px; }
   .admin-savebar { background: rgba(247,246,245,.98); }
 }

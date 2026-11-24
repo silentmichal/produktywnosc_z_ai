@@ -4,7 +4,8 @@ Interaktywny warsztat po polsku o odzyskiwaniu uwagi i rozsądnym oddawaniu powt
 
 ## Co zawiera
 
-- Ekran startowy z celem warsztatu i kontekstem 135 odpowiedzi z komentarzy.
+- Ekran startowy z celem warsztatu i kontekstem opartym na opiniach uczestników.
+- Osobna zakładka „Jak zaczynamy” z filozofią pracy, pięcioma pytaniami, pierwszym krokiem i pytaniem otwierającym.
 - Anonimowe głosowanie grupowe o zadaniu, które uczestnicy chcą oddać AI. Jedna przeglądarka oddaje jeden głos; admin może wyzerować wyniki i rozpocząć kolejną rundę.
 - Aukcję uwagi: uczestnik zaznacza stałe zobowiązania, rozdziela po 10 żetonów na wybór i typowy tydzień, a następnie widzi różnicę.
 - Pytanie adwokata diabła, pole na decyzję i timer 90 sekund.
