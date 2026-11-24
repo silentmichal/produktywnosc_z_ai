@@ -65,7 +65,9 @@
     document.title = `${content.hero.title} — warsztat NAVI`;
     setText('brand-name', content.brand);
     setText('hero-eyebrow', content.hero.eyebrow);
-    setText('hero-title', content.hero.title);
+    const heroTitle = document.getElementById('hero-title');
+    const safeTitle = esc(content.hero.title);
+    heroTitle.innerHTML = safeTitle.replace(/odzyskać uwagę/gi, '<mark>$&</mark>');
     setText('hero-subtitle', content.hero.subtitle);
     setText('hero-duration', content.hero.duration);
     setText('insight-title', content.insight.title);
