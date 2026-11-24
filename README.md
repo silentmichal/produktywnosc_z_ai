@@ -5,6 +5,7 @@ Interaktywny warsztat po polsku o odzyskiwaniu uwagi i rozsądnym oddawaniu powt
 ## Co zawiera
 
 - Ekran startowy z celem warsztatu i kontekstem 135 odpowiedzi z komentarzy.
+- Anonimowe głosowanie grupowe o zadaniu, które uczestnicy chcą oddać AI. Jedna przeglądarka oddaje jeden głos; admin może wyzerować wyniki i rozpocząć kolejną rundę.
 - Aukcję uwagi: uczestnik zaznacza stałe zobowiązania, rozdziela po 10 żetonów na wybór i typowy tydzień, a następnie widzi różnicę.
 - Pytanie adwokata diabła, pole na decyzję i timer 90 sekund.
 - Cztery ćwiczenia planistyczne: list z grudnia 2027, WOOP, Antyplan i Pojedynek planistów. Każde ma instrukcję, prompt do skopiowania i pytanie refleksyjne.
@@ -44,7 +45,7 @@ Obsługiwane są też nazwy `UPSTASH_REDIS_REST_URL` i `UPSTASH_REDIS_REST_TOKEN
 
 ## Prywatność i granice działania
 
-- Odpowiedzi uczestnika są zapisywane w `localStorage` jego przeglądarki. Nie są wysyłane do serwera warsztatu.
+- Notatki z ćwiczeń są zapisywane w `localStorage` przeglądarki. Zbiorcze głosy ankiety trafiają do Upstash Redis; przechowywany jest losowy identyfikator przeglądarki, bez nazwiska, adresu e-mail ani tekstowych odpowiedzi.
 - Warsztat nie łączy się automatycznie z usługą AI. Kopiuje prompty, które uczestnik może wkleić do wybranego asystenta.
 - Uczestnik nie powinien wklejać prywatnego kalendarza, danych klientów ani informacji poufnych.
 - Statystyki 43, 40 i po 30 wskazań są treścią przekazaną przez autora warsztatu.

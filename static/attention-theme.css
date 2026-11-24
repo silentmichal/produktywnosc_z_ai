@@ -76,6 +76,20 @@ h1, h2, h3, h4, .wordmark, .visual-core strong, .challenge-question,
   color: #000; background: #fff; border: 1px solid #dedddb; border-radius: 10px; box-shadow: none;
 }
 .insight-card { border-left: 4px solid #edfc47; margin: 28px 0 64px; }
+.poll-card { margin: -38px 0 64px; }
+.poll-options { display: grid; gap: 8px; }
+.poll-option { display: grid; grid-template-columns: 20px minmax(0,1fr) minmax(70px,1.2fr) 42px 22px; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid #dedddb; border-radius: 10px; background: #fff; cursor: pointer; }
+.poll-option:has(input:checked) { border-color: #000; }
+.poll-option input { accent-color: #000; }
+.poll-option-label { color: #000; font-size: 14px; }
+.poll-bar { display: block; height: 7px; border-radius: 100px; background: #eeedeb; overflow: hidden; }
+.poll-bar > span { display: block; height: 100%; border-radius: inherit; background: #edfc47; transition: width .2s ease; }
+.poll-percent { color: #000; text-align: right; font-size: 13px; }
+.poll-count { color: #737373; text-align: right; }
+.poll-actions { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.poll-actions p { margin: 0; color: #4d4d4d; font-size: 13px; }
+.poll-actions:has(#poll-status:empty) { margin-top: 14px; }
+.poll-option-result { cursor: default; }
 .insight-icon, .entry-icon, .step-badge, .exercise-index { background: #edfc47; color: #000; border-color: transparent; }
 .insight-card .eyebrow, .exercise-content h4 { color: #4d4d4d; }
 .insight-card h2, .section-heading h2, .card h2, .entry-card h3, .view-heading h1,
@@ -187,6 +201,12 @@ pre { color: #4d4d4d; }
   .hero-copy h1 { font-size: clamp(42px, 12vw, 56px); }
   .hero-subtitle { font-size: 16px; }
   .insight-card { margin-bottom: 42px; }
+  .poll-card { margin: -22px 0 42px; }
+  .poll-option { grid-template-columns: 20px minmax(0,1fr) 38px 20px; gap: 8px; }
+  .poll-bar { grid-column: 2 / 4; grid-row: 2; }
+  .poll-percent { grid-column: 3; grid-row: 1; }
+  .poll-count { grid-column: 4; grid-row: 1; }
+  .poll-actions { align-items: flex-start; flex-direction: column; }
   .entry-card { padding: 22px; }
   .admin-savebar { background: rgba(247,246,245,.98); }
 }

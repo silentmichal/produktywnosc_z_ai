@@ -1,5 +1,6 @@
 (() => {
   const stateKey = 'navi-attention-workshop-v1';
+  const voterKey = 'navi-attention-poll-voter-v1';
   let content;
   let userState = {
     fixed: [], desired: {}, current: {}, reflections: {}, devilAnswer: '',
@@ -8,6 +9,9 @@
   let timerRemaining = 90;
   let timerHandle = null;
   let toastHandle = null;
+  let pollVoterId = '';
+  let pollData = null;
+  let pollSelection = '';
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -72,6 +76,9 @@
     setText('hero-duration', content.hero.duration);
     setText('insight-title', content.insight.title);
     setText('insight-text', content.insight.text);
+    setText('poll-title', content.poll.title);
+    setText('poll-description', content.poll.description);
+    setText('poll-vote', content.poll.voteButton);
     setText('live-title', content.live.title);
     setText('live-intro', content.live.intro);
     setText('fixed-title', content.live.fixedTitle);
@@ -99,6 +106,64 @@
     renderExercises();
     renderDelegation();
     renderFinale();
+    renderPollOptions();
+  }
+
+  function getPollVoterId() {
+    try {
+      let id = localStorage.getItem(voterKey);
+      if (!id) {
+        id = crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('-');
+        localStorage.setItem(voterKey, id);
+      }
+      return id;
+    } catch (_) { return ''; }
+  }
+
+  function renderPollOptions() {
+    const voted = Boolean(pollData?.has_voted);
+    const counts = pollData?.counts || {};
+    const total = pollData?.total || 0;
+    $('#poll-total').textContent = `${total} ${total === 1 ? 'głos' : total >= 2 && total <= 4 ? 'głosy' : 'głosów'}`;
+    $('#poll-options').innerHTML = content.poll.options.map(option => {
+      const count = Number(counts[option.id] || 0);
+      const percent = total ? Math.round(count / total * 100) : 0;
+      return `<label class="poll-option ${voted ? 'poll-option-result' : ''}">
+        <input type="radio" name="attention-poll" value="${esc(option.id)}" ${pollSelection === option.id ? 'checked' : ''} ${voted ? 'disabled' : ''}>
+        <span class="poll-option-label">${esc(option.label)}</span>
+        <span class="poll-bar"><span style="width:${percent}%"></span></span>
+        <strong class="poll-percent">${percent}%</strong><small class="poll-count">${count}</small>
+      </label>`;
+    }).join('');
+    $('#poll-vote').disabled = voted || !pollSelection || !pollVoterId || !pollData;
+    if (voted) $('#poll-status').textContent = content.poll.votedMessage;
+    $('#poll-results').textContent = pollData ? '' : content.poll.closedMessage;
+  }
+
+  async function refreshPoll() {
+    pollVoterId = getPollVoterId();
+    if (!pollVoterId) { pollData = null; renderPollOptions(); return; }
+    try {
+      const response = await fetch(`/api/poll?voter=${encodeURIComponent(pollVoterId)}`, {cache:'no-store'});
+      if (!response.ok) throw new Error('poll unavailable');
+      pollData = await response.json();
+      if (!pollData.has_voted) $('#poll-status').textContent = '';
+      renderPollOptions();
+    } catch (_) {
+      pollData = null; renderPollOptions();
+    }
+  }
+
+  async function submitPollVote() {
+    const selected = $('input[name="attention-poll"]:checked');
+    if (!selected || !pollVoterId) return;
+    const button = $('#poll-vote'); button.disabled = true;
+    try {
+      const response = await fetch('/api/poll/vote', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voter:pollVoterId,option:selected.value})});
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.message || 'Nie udało się oddać głosu.');
+      pollSelection = selected.value; pollData = payload; $('#poll-status').textContent = content.poll.votedMessage; renderPollOptions();
+    } catch (error) { $('#poll-status').textContent = error.message; button.disabled = false; }
   }
 
   function renderFixedOptions() {
@@ -245,6 +310,10 @@
   }
 
   function bindInteraction() {
+    $('#poll-options').addEventListener('change', event => {
+      if (event.target.matches('input[name="attention-poll"]')) { pollSelection = event.target.value; $('#poll-vote').disabled = !pollData || pollData.has_voted; }
+    });
+    $('#poll-vote').addEventListener('click', submitPollVote);
     $('#fixed-options').addEventListener('click', event => {
       const button = event.target.closest('[data-fixed]');
       if (!button) return;
@@ -339,6 +408,7 @@
     renderContent();
     bindInteraction();
     renderDevil();
+    await refreshPoll();
     resetTimer();
   }
 

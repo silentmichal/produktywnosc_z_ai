@@ -2,6 +2,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import urllib.parse
 import urllib.request
 from datetime import timedelta
@@ -14,7 +15,10 @@ ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
 DEFAULT_CONTENT_PATH = STATIC / "content" / "default.json"
 LOCAL_CONTENT_PATH = ROOT / "data" / "workshop.local.json"
+LOCAL_POLL_PATH = ROOT / "data" / "poll.local.json"
 CONTENT_KEY = "produktywnosc-ai:workshop:content:v1"
+POLL_COUNTS_KEY = "produktywnosc-ai:workshop:poll:counts:v1"
+POLL_VOTERS_KEY = "produktywnosc-ai:workshop:poll:voters:v1"
 MAX_CONTENT_BYTES = 300_000
 
 app = Flask(__name__, static_folder=str(STATIC), static_url_path="")
@@ -130,6 +134,67 @@ def save_content(value):
     return validated
 
 
+def _empty_poll():
+    return {"counts": {}, "voters": []}
+
+
+def _load_local_poll():
+    if not LOCAL_POLL_PATH.exists():
+        return _empty_poll()
+    try:
+        with LOCAL_POLL_PATH.open(encoding="utf-8") as f:
+            data = json.load(f)
+        return {"counts": data.get("counts", {}), "voters": data.get("voters", [])}
+    except Exception:
+        app.logger.exception("Nie udało się odczytać głosów warsztatu")
+        return _empty_poll()
+
+
+def _save_local_poll(data):
+    LOCAL_POLL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    LOCAL_POLL_PATH.write_text(json.dumps(data), encoding="utf-8")
+
+
+def poll_results(voter_id=None):
+    mode = storage_mode()
+    options = _read_default()["poll"]["options"]
+    if mode == "redis":
+        counts = _redis_command("HGETALL", POLL_COUNTS_KEY) or {}
+        if isinstance(counts, list):
+            counts = dict(zip(counts[::2], counts[1::2]))
+        total = sum(int(counts.get(option["id"], 0)) for option in options)
+        has_voted = bool(voter_id and _redis_command("SISMEMBER", POLL_VOTERS_KEY, voter_id))
+    elif mode == "local":
+        data = _load_local_poll()
+        counts = data["counts"]
+        total = sum(int(counts.get(option["id"], 0)) for option in options)
+        has_voted = bool(voter_id and voter_id in data["voters"])
+    else:
+        raise RuntimeError("Głosowanie wymaga podłączonej bazy Upstash Redis.")
+    return {"counts": {option["id"]: int(counts.get(option["id"], 0)) for option in options}, "total": total, "has_voted": has_voted}
+
+
+def cast_poll_vote(voter_id, option_id):
+    valid_ids = {option["id"] for option in _read_default()["poll"]["options"]}
+    if option_id not in valid_ids:
+        raise ValueError("Wybierz jedną z dostępnych odpowiedzi.")
+    mode = storage_mode()
+    if mode == "redis":
+        added = _redis_command("SADD", POLL_VOTERS_KEY, voter_id)
+        if int(added or 0) != 1:
+            raise ValueError("Z tej przeglądarki oddano już głos.")
+        _redis_command("HINCRBY", POLL_COUNTS_KEY, option_id, 1)
+    elif mode == "local":
+        data = _load_local_poll()
+        if voter_id in data["voters"]:
+            raise ValueError("Z tej przeglądarki oddano już głos.")
+        data["voters"].append(voter_id)
+        data["counts"][option_id] = int(data["counts"].get(option_id, 0)) + 1
+        _save_local_poll(data)
+    else:
+        raise RuntimeError("Głosowanie wymaga podłączonej bazy Upstash Redis.")
+
+
 def is_admin():
     return ADMIN_ENABLED and session.get("admin") is True
 
@@ -198,6 +263,52 @@ def admin_save_content():
         app.logger.exception("Nie udało się zapisać treści warsztatu")
         return jsonify({"message": str(exc)}), 503
     return jsonify({"status": "success", "content": saved, "storage": storage_mode()})
+
+
+@app.get("/api/poll")
+def get_poll():
+    voter_id = request.args.get("voter", "")
+    if voter_id and not re.fullmatch(r"[a-f0-9-]{20,50}", voter_id):
+        return jsonify({"message": "Nieprawidłowy identyfikator głosującego."}), 400
+    try:
+        return jsonify(poll_results(voter_id))
+    except Exception as exc:
+        return jsonify({"message": str(exc)}), 503
+
+
+@app.post("/api/poll/vote")
+def submit_poll_vote():
+    if not same_origin_request():
+        abort(403)
+    payload = request.get_json(silent=True) or {}
+    voter_id = str(payload.get("voter", ""))
+    if not re.fullmatch(r"[a-f0-9-]{20,50}", voter_id):
+        return jsonify({"message": "Nieprawidłowy identyfikator głosującego."}), 400
+    try:
+        cast_poll_vote(voter_id, str(payload.get("option", "")))
+        return jsonify(poll_results(voter_id))
+    except ValueError as exc:
+        return jsonify({"message": str(exc)}), 409
+    except Exception as exc:
+        app.logger.exception("Nie udało się zapisać głosu")
+        return jsonify({"message": str(exc)}), 503
+
+
+@app.post("/api/admin/poll/reset")
+def reset_poll():
+    if not is_admin() or not same_origin_request():
+        abort(403)
+    try:
+        mode = storage_mode()
+        if mode == "redis":
+            _redis_command("DEL", POLL_COUNTS_KEY, POLL_VOTERS_KEY)
+        elif mode == "local":
+            _save_local_poll(_empty_poll())
+        else:
+            raise RuntimeError("Głosowanie wymaga podłączonej bazy Upstash Redis.")
+        return jsonify({"status": "success"})
+    except Exception as exc:
+        return jsonify({"message": str(exc)}), 503
 
 
 @app.errorhandler(413)

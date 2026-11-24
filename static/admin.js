@@ -7,7 +7,7 @@
   let dirty = false;
 
   const labels = {
-    brand:'Nazwa warsztatu', hero:'Ekran startowy', eyebrow:'Nadtytuł', title:'Tytuł', subtitle:'Podtytuł', duration:'Czas trwania',
+    brand:'Nazwa warsztatu', hero:'Ekran startowy', eyebrow:'Nadtytuł', title:'Tytuł', subtitle:'Podtytuł', duration:'Czas trwania', poll:'Głosowanie grupy', options:'Odpowiedzi do głosowania', voteButton:'Tekst przycisku głosowania', votedMessage:'Komunikat po oddaniu głosu', closedMessage:'Komunikat, gdy głosowanie jest niedostępne',
     insight:'Dane i kontekst', text:'Treść', live:'Aukcja uwagi', intro:'Wprowadzenie', fixedTitle:'Tytuł sekcji', fixedOptions:'Stałe zobowiązania',
     desiredTitle:'Plansza: wybór', currentTitle:'Plansza: typowy tydzień', categories:'Kategorie uwagi', label:'Nazwa kategorii', hint:'Opis kategorii',
     devilTitle:'Adwokat diabła', devilIntro:'Opis ćwiczenia', delegationLabel:'Etykieta pola: ograniczę lub deleguję', actionLabel:'Etykieta pola: pierwszy krok', timerTitle:'Tytuł timera', privacyNote:'Informacja o prywatności',
@@ -84,6 +84,11 @@
       showEditor(payload.content, payload.storage); setStatus('Zmiany zapisane. Publiczny warsztat korzysta już z nowej treści.', 'ok');
     } catch (error) { setStatus(error.message, 'error'); }
     finally { button.disabled = false; }
+  });
+  $('#reset-poll').addEventListener('click', async () => {
+    if (!confirm('Wyzerować wszystkie głosy? Tego działania nie można cofnąć.')) return;
+    try { await api('/api/admin/poll/reset', {method:'POST'}); setStatus('Głosy wyzerowane. Można rozpocząć nową rundę.', 'ok'); }
+    catch (error) { setStatus(error.message, 'error'); }
   });
   $('#reset-defaults').addEventListener('click', async () => {
     if (!confirm('Wczytać treść początkową? Bieżące niezapisane zmiany zostaną zastąpione.')) return;

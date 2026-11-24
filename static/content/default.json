@@ -10,6 +10,20 @@
     "title": "Zacznij od tego, co ludzie chcą odzyskać",
     "text": "W 135 komentarzach pod lekcją najczęściej wskazywano planowanie, kalendarz i przypomnienia (43 wskazania), potem tworzenie treści (40), a dalej pocztę i dokumenty (po 30). To dobry punkt wyjścia: najpierw wybierz, na co chcesz mieć czas, a dopiero potem zdecyduj, co oddać AI."
   },
+  "poll": {
+    "title": "Co najbardziej chcesz oddać AI?",
+    "description": "Zagłosuj na jedno powtarzalne zadanie. Wyniki grupy pokażą, od czego warto zacząć warsztat.",
+    "options": [
+      {"id":"planowanie","label":"Planowanie, kalendarz i przypomnienia"},
+      {"id":"tresci","label":"Tworzenie treści"},
+      {"id":"poczta","label":"Poczta i typowe wiadomości"},
+      {"id":"dokumenty","label":"Dokumenty i podsumowania"},
+      {"id":"inne","label":"Inne powtarzalne zadanie"}
+    ],
+    "voteButton": "Oddaj głos",
+    "votedMessage": "Dziękujemy. Twój głos został dodany.",
+    "closedMessage": "Głosowanie jest teraz niedostępne. Możesz przejść dalej z warsztatem."
+  },
   "live": {
     "title": "Aukcja uwagi",
     "intro": "Najpierw zaznacz, co w najbliższym czasie jest nieprzesuwalne. Nie wpisuj godzin ani nazwisk. Wystarczą ogólne kategorie. Potem rozdziel 10 żetonów między to, na co chcesz przeznaczać uwagę.",
