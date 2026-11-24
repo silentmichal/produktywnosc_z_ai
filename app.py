@@ -9,6 +9,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from flask import Flask, abort, jsonify, request, session
+import redis
 
 
 ROOT = Path(__file__).resolve().parent
@@ -33,6 +34,7 @@ ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
 IS_VERCEL = bool(os.environ.get("VERCEL"))
 ADMIN_ENABLED = bool(ADMIN_PASSWORD) and (bool(SESSION_SECRET) or not IS_VERCEL)
 app.secret_key = SESSION_SECRET or hashlib.sha256(b"navi-workshop-local-development-only").hexdigest()
+_REDIS_CLIENT = None
 
 
 def _read_default():
@@ -43,11 +45,29 @@ def _read_default():
 def _redis_config():
     url = os.environ.get("KV_REST_API_URL") or os.environ.get("UPSTASH_REDIS_REST_URL")
     token = os.environ.get("KV_REST_API_TOKEN") or os.environ.get("UPSTASH_REDIS_REST_TOKEN")
-    return (url, token) if url and token else None
+    if url and token:
+        return {"kind": "rest", "url": url, "token": token}
+    redis_url = os.environ.get("REDIS_URL")
+    if redis_url:
+        return {"kind": "native", "url": redis_url}
+    return None
 
 
 def _redis_command(*args):
-    url, token = _redis_config()
+    global _REDIS_CLIENT
+    config = _redis_config()
+    if not config:
+        raise RuntimeError("Nie skonfigurowano trwałego magazynu Redis.")
+    if config["kind"] == "native":
+        if _REDIS_CLIENT is None:
+            _REDIS_CLIENT = redis.Redis.from_url(
+                config["url"],
+                decode_responses=True,
+                socket_connect_timeout=5,
+                socket_timeout=5,
+            )
+        return _REDIS_CLIENT.execute_command(*args)
+    url, token = config["url"], config["token"]
     req = urllib.request.Request(
         url,
         data=json.dumps(list(args), ensure_ascii=False).encode("utf-8"),
@@ -130,7 +150,7 @@ def save_content(value):
         LOCAL_CONTENT_PATH.parent.mkdir(parents=True, exist_ok=True)
         LOCAL_CONTENT_PATH.write_text(payload, encoding="utf-8")
     else:
-        raise RuntimeError("Na hostingu nie ma trwałego magazynu. Podłącz Upstash Redis.")
+        raise RuntimeError("Na hostingu nie ma trwałego magazynu. Podłącz Redis.")
     return validated
 
 
@@ -170,7 +190,7 @@ def poll_results(voter_id=None):
         total = sum(int(counts.get(option["id"], 0)) for option in options)
         has_voted = bool(voter_id and voter_id in data["voters"])
     else:
-        raise RuntimeError("Głosowanie wymaga podłączonej bazy Upstash Redis.")
+        raise RuntimeError("Głosowanie wymaga podłączonej bazy Redis.")
     return {"counts": {option["id"]: int(counts.get(option["id"], 0)) for option in options}, "total": total, "has_voted": has_voted}
 
 
@@ -192,7 +212,7 @@ def cast_poll_vote(voter_id, option_id):
         data["counts"][option_id] = int(data["counts"].get(option_id, 0)) + 1
         _save_local_poll(data)
     else:
-        raise RuntimeError("Głosowanie wymaga podłączonej bazy Upstash Redis.")
+        raise RuntimeError("Głosowanie wymaga podłączonej bazy Redis.")
 
 
 def is_admin():
@@ -305,7 +325,7 @@ def reset_poll():
         elif mode == "local":
             _save_local_poll(_empty_poll())
         else:
-            raise RuntimeError("Głosowanie wymaga podłączonej bazy Upstash Redis.")
+            raise RuntimeError("Głosowanie wymaga podłączonej bazy Redis.")
         return jsonify({"status": "success"})
     except Exception as exc:
         return jsonify({"message": str(exc)}), 503

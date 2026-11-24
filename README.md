@@ -41,13 +41,13 @@ Dodaj zmienne środowiskowe:
 
 - `ADMIN_PASSWORD` — silne hasło do panelu.
 - `SESSION_SECRET` — długi, losowy sekret do podpisywania sesji.
-- `KV_REST_API_URL` i `KV_REST_API_TOKEN` — dane Upstash Redis zapewniające trwały zapis treści.
+- `REDIS_URL` — standardowy adres połączenia Redis (np. Redis Cloud). Aplikacja używa go do zapisu treści warsztatu i wyników głosowania.
 
-Obsługiwane są też nazwy `UPSTASH_REDIS_REST_URL` i `UPSTASH_REDIS_REST_TOKEN`. Bez Upstash strona publiczna wyświetli domyślną treść, ale panel nie zapisze zmian trwale. Zmienne wpisz w ustawieniach hostingu, nie w plikach repozytorium.
+Obsługiwane są też `KV_REST_API_URL` + `KV_REST_API_TOKEN` oraz `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` dla Upstash REST. Bez skonfigurowanego Redis strona publiczna wyświetli domyślną treść, ale panel i głosowanie nie będą działać trwale. Zmienne wpisz w ustawieniach hostingu, nie w plikach repozytorium.
 
 ## Prywatność i granice działania
 
-- Notatki z ćwiczeń i wpisy z Narzędziownika są zapisywane w `localStorage` przeglądarki. Zbiorcze głosy ankiety trafiają do Upstash Redis; przechowywany jest losowy identyfikator przeglądarki, bez nazwiska, adresu e-mail ani tekstowych odpowiedzi.
+- Notatki z ćwiczeń i wpisy z Narzędziownika są zapisywane w `localStorage` przeglądarki. Zbiorcze głosy ankiety trafiają do Redis; przechowywany jest losowy identyfikator przeglądarki, bez nazwiska, adresu e-mail ani tekstowych odpowiedzi.
 - Warsztat nie łączy się automatycznie z usługą AI. Kopiuje prompty, które uczestnik może wkleić do wybranego asystenta.
 - Uczestnik nie powinien wklejać prywatnego kalendarza, danych klientów ani informacji poufnych.
 - Statystyki 43, 40 i po 30 wskazań są treścią przekazaną przez autora warsztatu.
