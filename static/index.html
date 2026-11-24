@@ -19,6 +19,7 @@
     <nav class="main-nav" aria-label="Nawigacja warsztatu">
       <button class="nav-tab active" data-view-target="overview">Start</button>
       <button class="nav-tab" data-view-target="foundation">Jak zaczynamy</button>
+      <button class="nav-tab" data-view-target="toolbox">Narzędzia</button>
       <button class="nav-tab" data-view-target="auction">Odzyskaj uwagę</button>
       <button class="nav-tab" data-view-target="plans">Przetestuj plan</button>
       <button class="nav-tab" data-view-target="delegate">Oddaj zadanie</button>
@@ -80,6 +81,18 @@
       <section class="foundation-first-step card"><div class="foundation-section-mark" aria-hidden="true">01</div><div><p class="eyebrow" id="foundation-first-step-label"></p><p id="foundation-first-step"></p></div></section>
       <section class="foundation-opening card"><p class="eyebrow" id="foundation-opening-title"></p><h2 id="foundation-opening-question"></h2></section>
       <button class="button button-primary" data-view-target="auction">Przejdź do aukcji uwagi</button>
+    </section>
+
+    <section class="view" id="view-toolbox" data-view="toolbox" hidden>
+      <div class="view-heading"><div><p class="eyebrow" id="toolbox-eyebrow"></p><h1 id="toolbox-title"></h1><p id="toolbox-intro"></p></div><div class="step-badge"><span>05</span><small>Ramy</small></div></div>
+      <div class="privacy-banner"><span aria-hidden="true">◇</span><p id="toolbox-privacy"></p></div>
+      <div id="toolbox-groups" class="toolbox-groups"></div>
+      <section id="toolbox-workspace" class="card toolbox-workspace" hidden></section>
+      <section class="card toolbox-saved">
+        <div class="card-heading"><div><p class="eyebrow">Twoje notatki</p><h2 id="toolbox-saved-title"></h2></div><label class="toolbox-filter-label" for="toolbox-filter" id="toolbox-filter-label"></label></div>
+        <select id="toolbox-filter" class="toolbox-filter"></select>
+        <div id="toolbox-entries" class="toolbox-entries"></div>
+      </section>
     </section>
 
     <section class="view" id="view-auction" data-view="auction" hidden>

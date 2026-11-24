@@ -6,6 +6,7 @@ Interaktywny warsztat po polsku o odzyskiwaniu uwagi i rozsądnym oddawaniu powt
 
 - Ekran startowy z celem warsztatu i kontekstem opartym na opiniach uczestników.
 - Osobna zakładka „Jak zaczynamy” z filozofią pracy, pięcioma pytaniami, pierwszym krokiem i pytaniem otwierającym.
+- Zakładka „Narzędzia” z narzędziownikiem w kategoriach, krótkimi instrukcjami, przykładami oraz możliwością tworzenia, edycji, filtrowania i usuwania własnych wpisów.
 - Anonimowe głosowanie grupowe o zadaniu, które uczestnicy chcą oddać AI. Jedna przeglądarka oddaje jeden głos; admin może wyzerować wyniki i rozpocząć kolejną rundę.
 - Aukcję uwagi: uczestnik zaznacza stałe zobowiązania, rozdziela po 10 żetonów na wybór i typowy tydzień, a następnie widzi różnicę.
 - Pytanie adwokata diabła, pole na decyzję i timer 90 sekund.
@@ -46,7 +47,7 @@ Obsługiwane są też nazwy `UPSTASH_REDIS_REST_URL` i `UPSTASH_REDIS_REST_TOKEN
 
 ## Prywatność i granice działania
 
-- Notatki z ćwiczeń są zapisywane w `localStorage` przeglądarki. Zbiorcze głosy ankiety trafiają do Upstash Redis; przechowywany jest losowy identyfikator przeglądarki, bez nazwiska, adresu e-mail ani tekstowych odpowiedzi.
+- Notatki z ćwiczeń i wpisy z Narzędziownika są zapisywane w `localStorage` przeglądarki. Zbiorcze głosy ankiety trafiają do Upstash Redis; przechowywany jest losowy identyfikator przeglądarki, bez nazwiska, adresu e-mail ani tekstowych odpowiedzi.
 - Warsztat nie łączy się automatycznie z usługą AI. Kopiuje prompty, które uczestnik może wkleić do wybranego asystenta.
 - Uczestnik nie powinien wklejać prywatnego kalendarza, danych klientów ani informacji poufnych.
 - Statystyki 43, 40 i po 30 wskazań są treścią przekazaną przez autora warsztatu.

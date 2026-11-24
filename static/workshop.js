@@ -4,7 +4,7 @@
   let content;
   let userState = {
     fixed: [], desired: {}, current: {}, reflections: {}, devilAnswer: '',
-    delegateOne: '', firstAction: '', finalDelegate: '', finalVerify: '', finalTime: ''
+    delegateOne: '', firstAction: '', finalDelegate: '', finalVerify: '', finalTime: '', toolEntries: []
   };
   let timerRemaining = 90;
   let timerHandle = null;
@@ -12,6 +12,9 @@
   let pollVoterId = '';
   let pollData = null;
   let pollSelection = '';
+  let activeToolId = '';
+  let editingToolEntryId = '';
+  let toolFilter = 'all';
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -88,6 +91,12 @@
     setText('foundation-first-step', content.foundation.firstStep);
     setText('foundation-opening-title', content.foundation.openingTitle);
     setText('foundation-opening-question', content.foundation.openingQuestion);
+    setText('toolbox-eyebrow', content.toolbox.eyebrow);
+    setText('toolbox-title', content.toolbox.title);
+    setText('toolbox-intro', content.toolbox.intro);
+    setText('toolbox-privacy', content.toolbox.privacyNote);
+    setText('toolbox-saved-title', content.toolbox.savedTitle);
+    setText('toolbox-filter-label', content.toolbox.filterLabel);
     setText('live-title', content.live.title);
     setText('live-intro', content.live.intro);
     setText('fixed-title', content.live.fixedTitle);
@@ -117,10 +126,76 @@
     renderFinale();
     renderPollOptions();
     renderFoundationQuestions();
+    renderToolbox();
   }
 
   function renderFoundationQuestions() {
     $('#foundation-question-list').innerHTML = content.foundation.questions.map((item, index) => `<li><span class="foundation-question-number">0${index + 1}</span><span>${esc(item.text)}</span></li>`).join('');
+  }
+
+  function allTools() { return content.toolbox.groups.flatMap(group => group.tools.map(tool => ({...tool, groupLabel:group.label}))); }
+  function findTool(id) { return allTools().find(tool => tool.id === id); }
+
+  function renderToolbox() {
+    $('#toolbox-groups').innerHTML = content.toolbox.groups.map(group => `<section class="toolbox-group"><div class="toolbox-group-heading"><h2>${esc(group.label)}</h2><p>${esc(group.description)}</p></div><div class="toolbox-tool-grid">${group.tools.map(tool => `<button type="button" class="toolbox-tool-tile" data-tool-start="${esc(tool.id)}"><span class="toolbox-tool-icon">${esc(tool.label.slice(0,1))}</span><span class="toolbox-tool-text"><strong>${esc(tool.label)}</strong><span>${esc(tool.description)}</span></span><span class="toolbox-tool-action">Otwórz</span></button>`).join('')}</div></section>`).join('');
+    const tools = allTools();
+    $('#toolbox-filter').innerHTML = `<option value="all">${esc(content.toolbox.allFilter)}</option>${tools.map(tool => `<option value="${esc(tool.id)}">${esc(tool.label)}</option>`).join('')}`;
+    $('#toolbox-filter').value = toolFilter;
+    renderToolEntries();
+    renderToolWorkspace();
+  }
+
+  function renderToolWorkspace() {
+    const panel = $('#toolbox-workspace');
+    const tool = findTool(activeToolId);
+    if (!tool) { panel.hidden = true; panel.innerHTML = ''; return; }
+    panel.hidden = false;
+    const entry = (userState.toolEntries || []).find(item => item.id === editingToolEntryId);
+    const data = entry?.data || {};
+    panel.innerHTML = `<div class="card-heading"><div><p class="eyebrow">${entry ? 'Edytujesz zapisany wpis' : esc(tool.groupLabel)}</p><h2>${entry ? 'Edytuj wpis' : `${esc(content.toolbox.newEntryTitle)}: ${esc(tool.label)}`}</h2></div><button type="button" class="copy-button" data-tool-cancel>zamknij</button></div>
+      <p class="tool-guide-summary">${esc(tool.summary)}</p><p class="tool-guide-when"><strong>Kiedy użyć:</strong> ${esc(tool.when)}</p>
+      <div class="tool-guide-columns"><div><h3>Jak przejść przez narzędzie</h3><ol>${tool.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div><div><h3>Przykład</h3><p>${esc(tool.example)}</p></div></div>
+      <form id="toolbox-entry-form"><label class="toolbox-entry-title-label" for="toolbox-entry-title">${esc(content.toolbox.entryTitleLabel)}</label><input id="toolbox-entry-title" name="entryTitle" required maxlength="120" value="${esc(entry?.title || '')}" placeholder="${esc(content.toolbox.entryTitlePlaceholder)}"><div class="toolbox-field-grid">${tool.fields.map(field => `<label for="tool-field-${esc(field.id)}">${esc(field.label)}<textarea id="tool-field-${esc(field.id)}" name="${esc(field.id)}" rows="3" placeholder="${esc(field.placeholder)}">${esc(data[field.id] || '')}</textarea></label>`).join('')}</div><div class="toolbox-form-actions"><button type="button" class="button button-quiet" data-tool-cancel>${esc(content.toolbox.cancelButton)}</button><button type="submit" class="button button-primary">${esc(entry ? content.toolbox.updateButton : content.toolbox.saveButton)}</button></div></form>`;
+  }
+
+  function renderToolEntries() {
+    const target = $('#toolbox-entries');
+    const entries = (userState.toolEntries || []).filter(entry => toolFilter === 'all' || entry.toolId === toolFilter).sort((a,b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+    if (!entries.length) { target.innerHTML = `<p class="empty-state">${esc(content.toolbox.emptyMessage)}</p>`; return; }
+    target.innerHTML = entries.map(entry => {
+      const tool = findTool(entry.toolId);
+      if (!tool) return '';
+      const fields = tool.fields.filter(field => String(entry.data?.[field.id] || '').trim()).map(field => `<div><strong>${esc(field.label)}</strong><p>${esc(entry.data[field.id])}</p></div>`).join('');
+      const date = entry.updatedAt ? new Date(entry.updatedAt).toLocaleDateString('pl-PL') : '';
+      return `<details class="tool-entry"><summary><span><strong>${esc(entry.title)}</strong><small>${esc(tool.label)}${date ? ` · ${date}` : ''}</small></span><span class="tool-entry-chevron">+</span></summary><div class="tool-entry-content">${fields || '<p class="empty-state">Brak uzupełnionych odpowiedzi.</p>'}<div class="tool-entry-actions"><button type="button" class="button button-outline" data-tool-edit="${esc(entry.id)}">${esc(content.toolbox.editButton)}</button><button type="button" class="button button-quiet" data-tool-delete="${esc(entry.id)}">${esc(content.toolbox.deleteButton)}</button></div></div></details>`;
+    }).join('');
+  }
+
+  function openTool(toolId, entryId = '') {
+    if (!findTool(toolId)) return;
+    activeToolId = toolId; editingToolEntryId = entryId; renderToolWorkspace();
+    $('#toolbox-workspace').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function saveToolEntry(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const title = String(formData.get('entryTitle') || '').trim();
+    if (!title) { $('#toolbox-entry-title').focus(); return; }
+    const tool = findTool(activeToolId); if (!tool) return;
+    const data = Object.fromEntries(tool.fields.map(field => [field.id, String(formData.get(field.id) || '').trim()]));
+    const entries = [...(userState.toolEntries || [])];
+    const now = new Date().toISOString();
+    if (editingToolEntryId) {
+      const index = entries.findIndex(item => item.id === editingToolEntryId);
+      if (index >= 0) entries[index] = {...entries[index], title, data, updatedAt:now};
+    } else {
+      const id = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      entries.unshift({id, toolId:tool.id, title, data, createdAt:now, updatedAt:now});
+    }
+    userState.toolEntries = entries; saveLocalState();
+    activeToolId = ''; editingToolEntryId = ''; renderToolWorkspace(); renderToolEntries(); showToast('Zapisano wpis w tej przeglądarce.');
   }
 
   function getPollVoterId() {
@@ -324,6 +399,28 @@
   }
 
   function bindInteraction() {
+    $('#toolbox-groups').addEventListener('click', event => {
+      const button = event.target.closest('[data-tool-start]');
+      if (button) openTool(button.dataset.toolStart);
+    });
+    $('#toolbox-workspace').addEventListener('click', event => {
+      if (event.target.closest('[data-tool-cancel]')) { activeToolId = ''; editingToolEntryId = ''; renderToolWorkspace(); }
+    });
+    $('#toolbox-workspace').addEventListener('submit', event => {
+      if (event.target.id === 'toolbox-entry-form') saveToolEntry(event);
+    });
+    $('#toolbox-filter').addEventListener('change', event => { toolFilter = event.target.value; renderToolEntries(); });
+    $('#toolbox-entries').addEventListener('click', event => {
+      const edit = event.target.closest('[data-tool-edit]');
+      if (edit) { const entry = (userState.toolEntries || []).find(item => item.id === edit.dataset.toolEdit); if (entry) openTool(entry.toolId, entry.id); return; }
+      const remove = event.target.closest('[data-tool-delete]');
+      if (remove && confirm(content.toolbox.deleteConfirm)) {
+        userState.toolEntries = (userState.toolEntries || []).filter(item => item.id !== remove.dataset.toolDelete);
+        saveLocalState(); renderToolEntries();
+        if (editingToolEntryId === remove.dataset.toolDelete) { activeToolId = ''; editingToolEntryId = ''; renderToolWorkspace(); }
+      }
+    });
+
     $('#poll-options').addEventListener('change', event => {
       if (event.target.matches('input[name="attention-poll"]')) { pollSelection = event.target.value; $('#poll-vote').disabled = !pollData || pollData.has_voted; }
     });
