@@ -42,6 +42,21 @@
           <p class="stage-kicker">Etap 01 / Rozpoznanie</p>
           <h2 id="heading-1">Zobacz, co naprawdę zajmuje Ci głowę.</h2>
           <p class="stage-lead">Nie zaczynaj od nowej aplikacji. Najpierw wypisz sprawy bez układania ich w idealną kolejność. Jedna sprawa w jednej linii.</p>
+          <label for="ai-problem">Z czym AI ma Ci dziś pomóc? (opcjonalnie)</label>
+          <select id="ai-problem">
+            <option value="">Wybierz problem albo przejdź dalej</option>
+            <option>Uporządkować obowiązki i wybrać priorytet</option>
+            <option>Zacząć odkładane zadanie</option>
+            <option>Zaplanować dzień lub tydzień</option>
+            <option>Przygotować wiadomość lub dokument</option>
+            <option>Streścić materiał i znaleźć ważne informacje</option>
+            <option>Przygotować spotkanie i uporządkować ustalenia</option>
+            <option>Zebrać informacje do decyzji</option>
+            <option>Ograniczyć powtarzalne przepisywanie danych</option>
+            <option>Dobrać i połączyć narzędzia AI</option>
+            <option>Bezpiecznie korzystać z AI</option>
+          </select>
+          <p class="hint">Pomyśl o konkretnym przykładzie z ostatniego tygodnia i wpisz go poniżej jako zadanie. <a href="/ai-tools.html#problems">Zobacz wskazówki dotyczące problemów z AI</a>.</p>
           <label for="tasks">Moje otwarte zadania i sprawy</label>
           <textarea id="tasks" rows="8" maxlength="3500" placeholder="Przygotować prezentację&#10;Odpisać na 6 wiadomości&#10;Umówić ważne spotkanie&#10;Sprawdzić domowe rachunki"></textarea>
           <p id="task-limit" class="hint" aria-live="polite">0 z maksymalnie 30 różnych spraw. Wpisz jedną sprawę w każdej linii.</p>

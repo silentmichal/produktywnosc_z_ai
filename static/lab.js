@@ -3,14 +3,14 @@
 
   const STORAGE_KEY = 'navi-productivity-lab-2027-v2';
   const DEFAULTS = {
-    tasks: '', minutes: '90', energy: 'średnia', obstacle: 'Za dużo spraw naraz',
+    aiProblem: '', tasks: '', minutes: '90', energy: 'średnia', obstacle: 'Za dużo spraw naraz',
     priority: '', estimate: '60', definition: '', fact: '', interpretation: '',
     firstStep: '', stepDone: false, startWhen: '', ifBarrier: '',
     thenAction: '', measure: '', clarityBefore: '', clarityAfter: '',
     currentStep: 1, maxStep: 1
   };
   const INPUTS = {
-    tasks: 'tasks', minutes: 'minutes', energy: 'energy', obstacle: 'obstacle',
+    aiProblem: 'ai-problem', tasks: 'tasks', minutes: 'minutes', energy: 'energy', obstacle: 'obstacle',
     estimate: 'estimate', definition: 'definition', fact: 'fact',
     interpretation: 'interpretation', firstStep: 'first-step',
     stepDone: 'step-done', startWhen: 'start-when', ifBarrier: 'if-barrier',
@@ -200,6 +200,7 @@
     const lines = [
       '# Mój eksperyment produktywności — 7 dni', '',
       '## Punkt wyjścia',
+      '- Wybrany problem: ' + (state.aiProblem || 'Nie wybrano'),
       '- Liczba spisanych spraw: ' + tasks.length,
       '- Dostępny czas: ' + minutes + ' min (bufor ' + buffer + ' min)',
       '- Energia: ' + state.energy,
