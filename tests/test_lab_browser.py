@@ -137,7 +137,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
 
     def test_23_tasks_are_supported_and_31_is_reported(self):
         self.page.locator("#tasks").fill(
-            "\\n".join(f"Zadanie {i}" for i in range(1, 32))
+            "\n".join(f"Zadanie {i}" for i in range(1, 32))
         )
         self.assertIn("31 z maksymalnie 30", self.page.locator("#task-limit").inner_text())
         self.page.locator('[data-next="1"]').click()
@@ -145,7 +145,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.assertIn("więcej niż 30", self.page.locator("#status-banner").inner_text())
 
         self.page.locator("#tasks").fill(
-            "\\n".join(f"Zadanie {i}" for i in range(1, 24))
+            "\n".join(f"Zadanie {i}" for i in range(1, 24))
         )
         self.page.locator('[data-next="1"]').click()
         self.assertTrue(self.page.locator('[data-stage="2"]').is_visible())
