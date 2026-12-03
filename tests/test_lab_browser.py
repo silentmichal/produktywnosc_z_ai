@@ -182,6 +182,8 @@ class ProductivityLabBrowserTests(unittest.TestCase):
 
     def test_ai_tools_catalog_search_and_recipe_copy(self):
         self.page.goto(f"{self.base}/ai-tools.html")
+        self.page.locator(".tool-card").first.wait_for(state="visible")
+        self.page.locator(".workflow-card").first.wait_for(state="visible")
         self.assertTrue(self.page.locator("#tools-heading").is_visible())
         self.assertEqual(self.page.locator(".tool-card").count(), 15)
         self.assertEqual(self.page.locator(".workflow-card").count(), 8)
@@ -216,6 +218,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.errors = []
         self.page.on("pageerror", lambda error: self.errors.append(str(error)))
         self.page.goto(f"{self.base}/ai-tools.html")
+        self.page.locator(".tool-card").first.wait_for(state="visible")
         self.assertTrue(self.page.locator(".tool-card").first.is_visible())
         self.assertTrue(
             self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"),
