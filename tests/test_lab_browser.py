@@ -1,0 +1,154 @@
+"""Browser-level tests for the five-step Productivity Lab.
+
+Requires: pip install playwright && python -m playwright install chromium
+Run: python -m unittest tests.test_lab_browser -v
+"""
+import os
+import threading
+import unittest
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+from werkzeug.serving import make_server
+from app import app
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ARTIFACTS = ROOT / "test-results"
+
+
+class ProductivityLabBrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        ARTIFACTS.mkdir(exist_ok=True)
+        cls.server = make_server("127.0.0.1", 0, app)
+        cls.port = cls.server.server_port
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.playwright = sync_playwright().start()
+        cls.browser = cls.playwright.chromium.launch(headless=True)
+        cls.base = f"http://127.0.0.1:{cls.port}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.playwright.stop()
+        cls.server.shutdown()
+        cls.thread.join(timeout=3)
+
+    def setUp(self):
+        self.context = self.browser.new_context(
+            viewport={"width": 1366, "height": 900},
+            accept_downloads=True,
+            permissions=["clipboard-read", "clipboard-write"],
+        )
+        self.page = self.context.new_page()
+        self.errors = []
+        self.page.on("pageerror", lambda error: self.errors.append(str(error)))
+        self.page.goto(f"{self.base}/lab.html")
+
+    def tearDown(self):
+        self.assertEqual(self.errors, [], f"Browser JavaScript errors: {self.errors}")
+        self.context.close()
+
+    def test_first_step_validation_and_navigation_is_guarded(self):
+        self.assertTrue(self.page.locator('[data-go="5"]').is_disabled())
+        self.page.locator('[data-next="1"]').click()
+        self.assertIn("przynajmniej jedno zadanie", self.page.locator("#status-banner").inner_text())
+        self.page.locator("#tasks").fill("Dokończyć raport\\nOdpisać klientowi")
+        self.page.locator("#minutes").fill("0")
+        self.page.locator('[data-next="1"]').click()
+        self.assertIn("od 10 do 480 minut", self.page.locator("#status-banner").inner_text())
+        self.page.locator("#minutes").fill("80")
+        self.page.locator('[data-next="1"]').click()
+        self.assertTrue(self.page.locator('[data-stage="2"]').is_visible())
+        self.assertTrue(self.page.locator('[data-go="5"]').is_disabled())
+        self.page.locator('[data-next="2"]').click()
+        self.assertIn("Wybierz jedną", self.page.locator("#status-banner").inner_text())
+
+    def test_complete_flow_persists_and_exports_card(self):
+        self.page.locator("#tasks").fill(
+            "Przygotować ofertę\\nOdpisać na wiadomości\\nSprawdzić rachunki"
+        )
+        self.page.locator("#minutes").fill("90")
+        self.page.locator("#energy").select_option("średnia")
+        self.page.locator('[data-next="1"]').click()
+        self.assertEqual(self.page.locator("#task-count").inner_text(), "3")
+        self.page.locator(".priority-option").first.click()
+        self.assertIn("Przygotować ofertę", self.page.locator("#priority-message").inner_text())
+
+        self.page.locator('[data-copy-role="strateg"]').click()
+        clipboard = self.page.evaluate("navigator.clipboard.readText()")
+        self.assertIn("STRATEG", clipboard)
+        self.assertIn("Przygotować ofertę", clipboard)
+
+        self.page.locator('[data-next="2"]').click()
+        self.assertTrue(self.page.locator('[data-stage="3"]').is_visible())
+        self.page.locator("#estimate").fill("160")
+        self.page.locator("#definition").fill("Szkic oferty w trzech punktach")
+        self.assertIn("tylko fragment", self.page.locator("#plan-suggestion").inner_text())
+        self.page.locator('[data-next="3"]').click()
+
+        self.page.locator("#fact").fill("Nie mam jeszcze dokumentu")
+        self.page.locator("#interpretation").fill("I tak nie zdążę")
+        self.page.locator("#first-step").fill("Otworzę edytor i wpiszę tytuł")
+        self.page.locator("#timer-toggle").click()
+        self.assertEqual(self.page.locator("#timer-toggle").inner_text(), "Pauza")
+        self.page.locator("#timer-toggle").click()
+        self.page.locator("#step-done").check()
+        self.page.locator('[data-next="4"]').click()
+
+        self.page.locator("#start-when").fill("Jutro o 9:00")
+        self.page.locator("#if-barrier").fill("Rozproszę się powiadomieniami")
+        self.page.locator("#then-action").fill("Wyłączę powiadomienia na 10 minut")
+        self.page.locator("#measure").fill("Liczba dni, w których zacząłem")
+        self.page.locator("#clarity-after").fill("4")
+        self.assertTrue(self.page.locator('[data-stage="5"]').is_visible())
+        self.page.screenshot(path=str(ARTIFACTS / "desktop-complete.png"), full_page=True)
+
+        with self.page.expect_download() as download_info:
+            self.page.locator("#download-button").click()
+        download = download_info.value
+        self.assertTrue(download.suggested_filename.endswith(".md"))
+        card_text = Path(download.path()).read_text(encoding="utf-8")
+        self.assertIn("Przygotować ofertę", card_text)
+        self.assertIn("Otworzę edytor i wpiszę tytuł", card_text)
+        self.assertIn("Wyłączę powiadomienia na 10 minut", card_text)
+        self.assertIn("Krok faktycznie wykonany podczas ćwiczenia: TAK", card_text)
+
+        self.page.reload()
+        self.assertTrue(self.page.locator('[data-stage="5"]').is_visible())
+        self.assertIn("Jutro o 9:00", self.page.locator("#final-card").inner_text())
+        self.page.once("dialog", lambda dialog: dialog.accept())
+        self.page.locator("#clear-button").click()
+        self.assertTrue(self.page.locator('[data-stage="1"]').is_visible())
+        self.assertEqual(self.page.locator("#tasks").input_value(), "")
+        self.assertTrue(self.page.locator('[data-go="5"]').is_disabled())
+
+    def test_mobile_viewport_has_no_horizontal_overflow(self):
+        self.context.close()
+        self.context = self.browser.new_context(
+            viewport={"width": 390, "height": 844},
+            is_mobile=True, has_touch=True, device_scale_factor=2
+        )
+        self.page = self.context.new_page()
+        self.errors = []
+        self.page.on("pageerror", lambda error: self.errors.append(str(error)))
+        self.page.goto(f"{self.base}/lab.html")
+        self.assertTrue(self.page.locator("#tasks").is_visible())
+        self.assertTrue(
+            self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"),
+            "Mobile page extends horizontally beyond the viewport"
+        )
+        self.page.locator("#demo-button").click()
+        self.page.locator('[data-next="1"]').click()
+        self.assertTrue(self.page.locator('[data-stage="2"]').is_visible())
+        self.assertTrue(
+            self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"),
+            "Mobile second step extends beyond the viewport"
+        )
+        self.page.screenshot(path=str(ARTIFACTS / "mobile-strateg.png"), full_page=True)
+
+
+if __name__ == "__main__":
+    unittest.main()
