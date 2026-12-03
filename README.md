@@ -83,3 +83,20 @@ Przed warsztatem przeprowadź dodatkowo ręczny test ścieżki na telefonie, w t
 ### Pilotaż przed publikacją
 
 Szczegółowy scenariusz dla 2–3 uczestników, karta obserwacji i bramka jakości: [docs/PILOT_UZYTECZNOSCI.md](docs/PILOT_UZYTECZNOSCI.md). Testy automatyczne nie zastępują obserwacji prawdziwych uczestników. Zmiany na gałęzi roboczej pozostają w szkicowym PR do czasu przeglądu.
+
+
+## Ekosystem AI — narzędzia i łączenie procesów
+
+Nowy katalog edukacyjny dostępny pod **`/ai-tools.html`** (link na stronie warsztatu i w laboratorium). Uczestnik może:
+
+- porównać **15 narzędzi** według zastosowań, danych wejściowych, rezultatu, sposobu łączenia i ograniczeń;
+- filtrować po kategorii i wyszukiwać własny problem;
+- przeglądać **8 gotowych workflowów** łączących kilka narzędzi;
+- skopiować pojedynczy prompt lub cały schemat, aby użyć go samodzielnie;
+- przejść do oficjalnej dokumentacji każdego rozwiązania.
+
+Dane znajdują się w `static/content/ai-tools.json`. To katalog **statyczny**, bez połączeń z kontami, wykonywania zadań, przesyłania danych czy płatnych kluczy API. Treść jest modyfikowana przez GitHub, nie w istniejącym panelu administracyjnym `/admin`.
+
+**Dla prowadzącego:** [docs/EKOSYSTEM_AI.md](docs/EKOSYSTEM_AI.md) — mapa zastosowań, 8–10-minutowy scenariusz demonstracji, wariant WOW i oficjalne źródła. Wszystkie przedstawione połączenia należy traktować jako opis przepływu, nie dowód aktywnego konektora; część wymaga skonfigurowania dostępu lub wykonania kroków ręcznie.
+
+**Kontrola jakości:** `python -m unittest discover -s tests -v` oraz `node --check static/ai-tools.js`.
