@@ -149,3 +149,16 @@ input::placeholder, textarea::placeholder { color: #899994; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Workshop usability improvements: honest baseline and unambiguous seven-day outcome. */
+.baseline-card { margin: 23px 0 5px; border: 1px solid #c7e1d4; background: #f4faf6; border-radius: 13px; padding: 17px 19px; }
+.baseline-card label { margin: 0 0 13px; }
+.baseline-card input[type="range"] { display: block; width: 100%; accent-color: var(--accent); }
+.baseline-card .hint { margin: 12px 0 0; }
+#task-limit.limit-warning { color: #9a3d27; font-weight: 750; }
+.baseline-recap { border: 1px solid var(--line); background: #f6f8f7; border-radius: 11px; padding: 15px 18px; display: flex; flex-direction: column; justify-content: center; }
+.baseline-recap span { font-size: .86rem; color: var(--muted); }
+.baseline-recap strong { font-size: 1.45rem; line-height: 1.5; }
+.baseline-recap small { color: #677c74; font-size: .74rem; }
+.readiness { border: 1px solid #e5d8b8; background: #fffaf0; border-radius: 12px; padding: 14px 18px; color: #77541c; font-size: .86rem; margin: 5px 0 20px; line-height: 1.6; }
+.readiness.is-ready { background: #f0f8f4; border-color: #c7e1d4; color: #215f48; }
