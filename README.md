@@ -51,3 +51,31 @@ Obsługiwane są też `KV_REST_API_URL` + `KV_REST_API_TOKEN` oraz `UPSTASH_REDI
 - Warsztat nie łączy się automatycznie z usługą AI. Kopiuje prompty, które uczestnik może wkleić do wybranego asystenta.
 - Uczestnik nie powinien wklejać prywatnego kalendarza, danych klientów ani informacji poufnych.
 - Statystyki 43, 40 i po 30 wskazań są treścią przekazaną przez autora warsztatu.
+
+
+## Laboratorium 2027 — Od chaosu do działania (nowy moduł)
+
+Otwórz **`/lab.html`** z poziomu nawigacji lub strony startowej. To prowadzona ścieżka dla osób nietechnicznych, odrębna od dotychczasowych ćwiczeń. Nie trzeba konta ani klucza API.
+
+1. **Diagnoza:** spisz do 20 spraw, określ dostępny czas (10–480 minut), energię i największą przeszkodę.
+2. **Strateg:** wybierz samodzielnie jeden priorytet; pozostałe zadania zostają świadomie odłożone. Możesz skopiować prompt do AI.
+3. **Operator:** sprawdź prosty, deterministyczny budżet czasu z ok. 20% buforem, porównaj go z szacowanym czasem zadania; skopiuj prompt planowania.
+4. **Mikrostart / Trener mentalny:** oddziel fakt od interpretacji, nazwij pierwszy krok, użyj timera 90 sekund i samodzielnie potwierdź wykonanie.
+5. **Eksperyment 7 dni:** zapisz termin powrotu, regułę „jeśli–to” i miernik, pobierz kartę w formacie Markdown.
+
+### Dla prowadzącego
+
+- Na warsztacie zacznij od przycisku „Załaduj przykładowe zadania”. Dopiero po pokazie zaproś uczestników do pracy na własnych, ogólnych sytuacjach.
+- Prompty dla ról **Strateg → Operator → Trener Mentalny** są kopiowane do schowka, ale aplikacja nie wysyła ich automatycznie do modelu i nie wykonuje działań w usługach zewnętrznych.
+- Osobista samoocena przed/po służy refleksji; nie przedstawiaj jej jako dowodu skuteczności ani diagnozy psychologicznej.
+- W razie braku AI można przejść wszystkie pięć etapów i pobrać kartę bez dodatkowych usług.
+- Moduł ma samodzielny arkusz `static/lab.css` i logikę `static/lab.js`, dzięki czemu nie zmienia zachowania istniejącego panelu administratora ani głosowania.
+- Notatki są zapisywane wyłącznie do `localStorage` tej przeglądarki pod kluczem `navi-productivity-lab-2027-v1`. W zakładce można je skasować przyciskiem „Wyczyść moje dane”. Eksport i kopiowanie pozostają po stronie urządzenia.
+
+### Weryfikacja
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Przed warsztatem przeprowadź dodatkowo ręczny test ścieżki na telefonie, w trybie prywatnym oraz przy wyłączonym schowku. Pamiętaj, że przechowywanie w `localStorage` oznacza brak synchronizacji między urządzeniami i możliwość utraty danych po wyczyszczeniu przeglądarki.
