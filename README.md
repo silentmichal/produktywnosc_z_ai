@@ -57,20 +57,20 @@ Obsługiwane są też `KV_REST_API_URL` + `KV_REST_API_TOKEN` oraz `UPSTASH_REDI
 
 Otwórz **`/lab.html`** z poziomu nawigacji lub strony startowej. To prowadzona ścieżka dla osób nietechnicznych, odrębna od dotychczasowych ćwiczeń. Nie trzeba konta ani klucza API.
 
-1. **Diagnoza:** spisz do 20 spraw, określ dostępny czas (10–480 minut), energię i największą przeszkodę.
+1. **Diagnoza:** spisz do 30 spraw (bez cichego pomijania pozycji), określ dostępny czas (10–480 minut), energię i największą przeszkodę.
 2. **Strateg:** wybierz samodzielnie jeden priorytet; pozostałe zadania zostają świadomie odłożone. Możesz skopiować prompt do AI.
 3. **Operator:** sprawdź prosty, deterministyczny budżet czasu z ok. 20% buforem, porównaj go z szacowanym czasem zadania; skopiuj prompt planowania.
 4. **Mikrostart / Trener mentalny:** oddziel fakt od interpretacji, nazwij pierwszy krok, użyj timera 90 sekund i samodzielnie potwierdź wykonanie.
-5. **Eksperyment 7 dni:** zapisz termin powrotu, regułę „jeśli–to” i miernik, pobierz kartę w formacie Markdown.
+5. **Eksperyment 7 dni:** zapisz termin powrotu, regułę „jeśli–to” i miernik, pobierz kartę TXT do zwykłego otwarcia lub Markdown do Notion. Pusta karta jest oznaczana jako szkic, a kompletna jako plan do przetestowania.
 
 ### Dla prowadzącego
 
 - Na warsztacie zacznij od przycisku „Załaduj przykładowe zadania”. Dopiero po pokazie zaproś uczestników do pracy na własnych, ogólnych sytuacjach.
 - Prompty dla ról **Strateg → Operator → Trener Mentalny** są kopiowane do schowka, ale aplikacja nie wysyła ich automatycznie do modelu i nie wykonuje działań w usługach zewnętrznych.
-- Osobista samoocena przed/po służy refleksji; nie przedstawiaj jej jako dowodu skuteczności ani diagnozy psychologicznej.
+- Osobista samoocena jest opcjonalna i wymaga wyraźnego wyboru oceny na wejściu i wyjściu; aplikacja nie wpisuje domyślnych wyników. Nie przedstawiaj jej jako dowodu skuteczności ani diagnozy psychologicznej.
 - W razie braku AI można przejść wszystkie pięć etapów i pobrać kartę bez dodatkowych usług.
 - Moduł ma samodzielny arkusz `static/lab.css` i logikę `static/lab.js`, dzięki czemu nie zmienia zachowania istniejącego panelu administratora ani głosowania.
-- Notatki są zapisywane wyłącznie do `localStorage` tej przeglądarki pod kluczem `navi-productivity-lab-2027-v1`. W zakładce można je skasować przyciskiem „Wyczyść moje dane”. Eksport i kopiowanie pozostają po stronie urządzenia.
+- Notatki są zapisywane wyłącznie do `localStorage` tej przeglądarki pod kluczem `navi-productivity-lab-2027-v2`. W zakładce można je skasować przyciskiem „Wyczyść moje dane”. Eksport i kopiowanie pozostają po stronie urządzenia.
 
 ### Weryfikacja
 
@@ -79,3 +79,7 @@ python -m unittest discover -s tests -v
 ```
 
 Przed warsztatem przeprowadź dodatkowo ręczny test ścieżki na telefonie, w trybie prywatnym oraz przy wyłączonym schowku. Pamiętaj, że przechowywanie w `localStorage` oznacza brak synchronizacji między urządzeniami i możliwość utraty danych po wyczyszczeniu przeglądarki.
+
+### Pilotaż przed publikacją
+
+Szczegółowy scenariusz dla 2–3 uczestników, karta obserwacji i bramka jakości: [docs/PILOT_UZYTECZNOSCI.md](docs/PILOT_UZYTECZNOSCI.md). Testy automatyczne nie zastępują obserwacji prawdziwych uczestników. Zmiany na gałęzi roboczej pozostają w szkicowym PR do czasu przeglądu.
