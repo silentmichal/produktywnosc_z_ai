@@ -3,8 +3,10 @@ name: Test Productivity Lab
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [feature/productivity-lab-2027]
+
+concurrency:
+  group: productivity-lab-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
