@@ -118,12 +118,19 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         with self.page.expect_download() as download_info:
             self.page.locator("#download-button").click()
         download = download_info.value
-        self.assertTrue(download.suggested_filename.endswith(".md"))
+        self.assertTrue(download.suggested_filename.endswith(".txt"))
         card_text = Path(download.path()).read_text(encoding="utf-8")
         self.assertIn("Przygotować ofertę", card_text)
         self.assertIn("Otworzę edytor i wpiszę tytuł", card_text)
         self.assertIn("Wyłączę powiadomienia na 10 minut", card_text)
         self.assertIn("Krok faktycznie wykonany podczas ćwiczenia: TAK", card_text)
+        self.assertFalse(card_text.startswith("#"), "TXT version should not show Markdown headings")
+        with self.page.expect_download() as markdown_info:
+            self.page.locator("#download-markdown-button").click()
+        markdown_download = markdown_info.value
+        self.assertTrue(markdown_download.suggested_filename.endswith(".md"))
+        markdown_text = Path(markdown_download.path()).read_text(encoding="utf-8")
+        self.assertTrue(markdown_text.startswith("# Mój eksperyment produktywności"))
 
         self.page.reload()
         self.assertTrue(self.page.locator('[data-stage="5"]').is_visible())
