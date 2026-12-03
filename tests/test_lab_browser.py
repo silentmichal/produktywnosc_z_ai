@@ -102,7 +102,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.page.locator("#if-barrier").fill("Rozproszę się powiadomieniami")
         self.page.locator("#then-action").fill("Wyłączę powiadomienia na 10 minut")
         self.page.locator("#measure").fill("Liczba dni, w których zacząłem")
-        self.page.locator("#clarity-after").fill("4")
+        self.page.locator("#clarity-after").press("ArrowRight")
         self.assertTrue(self.page.locator('[data-stage="5"]').is_visible())
         self.page.screenshot(path=str(ARTIFACTS / "desktop-complete.png"), full_page=True)
 
