@@ -28,7 +28,9 @@ jobs:
       - name: Run Flask smoke tests and real browser tests
         run: python -m unittest discover -s tests -v
       - name: Check JavaScript syntax
-        run: node --check static/lab.js
+        run: |
+          node --check static/lab.js
+          node --check static/ai-tools.js
       - name: Save desktop and mobile evidence
         if: always()
         uses: actions/upload-artifact@v4
