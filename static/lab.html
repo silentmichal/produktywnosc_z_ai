@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f5">
+  <meta name="description" content="Interaktywne laboratorium produktywności 2027: diagnoza chaosu, priorytet, realny plan, mikrostart i siedmiodniowy eksperyment.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/lab.css">
+  <script src="/lab.js" defer></script>
+  <title>Od chaosu do działania — Laboratorium 2027</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do ćwiczenia</a>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">N</span> NAVI / PRODUKTYWNOŚĆ 2027</a>
+    <div class="top-right"><span class="local-pill">Bez konta · zapis na urządzeniu</span><a href="/" class="back-link">Powrót do warsztatu</a></div>
+  </header>
+  <main id="main" class="shell">
+    <div class="intro">
+      <p class="eyebrow">Laboratorium praktyczne · około 15–25 minut</p>
+      <h1>Od chaosu <em>do działania.</em></h1>
+      <p class="lead">Przejdź przez jeden rzeczywisty problem. Wybierz priorytet, stwórz wykonalny plan i zrób pierwszy krok jeszcze dzisiaj — bez zakładania konta.</p>
+      <div class="notice"><strong>Ważne:</strong> to narzędzie pomaga Ci podjąć decyzje; nie wykonuje automatycznie zadań w ChatGPT ani w kalendarzu. Prompty możesz skopiować do własnego asystenta AI. Nie wpisuj danych klientów ani informacji poufnych.</div>
+    </div>
+    <div class="lab-layout">
+      <aside class="sidebar" aria-label="Etapy ćwiczenia">
+        <div class="sidebar-heading">Twój proces</div>
+        <nav class="steps" aria-label="Nawigacja po etapach">
+          <button type="button" data-go="1" class="step-button active" aria-current="step"><span class="step-number">01</span><span>Diagnoza<small>Co mam na głowie?</small></span></button>
+          <button type="button" data-go="2" class="step-button" disabled><span class="step-number">02</span><span>Strateg<small>Co wybieram?</small></span></button>
+          <button type="button" data-go="3" class="step-button" disabled><span class="step-number">03</span><span>Operator<small>Jak to zrobić?</small></span></button>
+          <button type="button" data-go="4" class="step-button" disabled><span class="step-number">04</span><span>Mikrostart<small>Co mnie zatrzymuje?</small></span></button>
+          <button type="button" data-go="5" class="step-button" disabled><span class="step-number">05</span><span>Eksperyment<small>Jak utrzymać efekt?</small></span></button>
+        </nav>
+        <div class="progress-wrap"><div class="progress-meta"><span>Postęp ćwiczenia</span><strong id="progress-value">1/5</strong></div><div class="progress" aria-hidden="true"><div id="progress-bar"></div></div></div>
+        <button type="button" class="text-link danger" id="clear-button">Wyczyść moje dane</button>
+      </aside>
+      <div class="workspace">
+        <div class="status-banner" id="status-banner" role="status" aria-live="polite" hidden></div>
+        <section class="stage" data-stage="1" aria-labelledby="heading-1">
+          <p class="stage-kicker">Etap 01 / Rozpoznanie</p>
+          <h2 id="heading-1">Zobacz, co naprawdę zajmuje Ci głowę.</h2>
+          <p class="stage-lead">Nie zaczynaj od nowej aplikacji. Najpierw wypisz sprawy bez układania ich w idealną kolejność. Jedna sprawa w jednej linii.</p>
+          <label for="tasks">Moje otwarte zadania i sprawy</label>
+          <textarea id="tasks" rows="8" maxlength="3500" placeholder="Przygotować prezentację&#10;Odpisać na 6 wiadomości&#10;Umówić ważne spotkanie&#10;Sprawdzić domowe rachunki"></textarea>
+          <div class="form-row">
+            <div><label for="minutes">Ile minut realnie mam na działanie?</label><input id="minutes" type="number" min="10" max="480" step="5" value="90"></div>
+            <div><label for="energy">Jaki mam dziś poziom energii?</label><select id="energy"><option value="niska">Niski — potrzebuję prostego startu</option><option value="średnia" selected>Średni — mogę zrobić jeden większy blok</option><option value="wysoka">Wysoki — mam przestrzeń na głęboką pracę</option></select></div>
+          </div>
+          <label for="obstacle">Co jest dziś największą przeszkodą?</label>
+          <select id="obstacle"><option value="Za dużo spraw naraz">Za dużo spraw naraz</option><option value="Nie wiem, od czego zacząć">Nie wiem, od czego zacząć</option><option value="Obawiam się niedoskonałego rezultatu">Obawiam się niedoskonałego rezultatu</option><option value="Brakuje mi energii">Brakuje mi energii</option><option value="Ciągle coś mi przerywa">Ciągle coś mi przerywa</option></select>
+          <div class="inline-actions"><button class="button subtle" type="button" id="demo-button">Załaduj przykładowe zadania</button><button class="button primary" type="button" data-next="1">Przejdź do wyboru priorytetu <span aria-hidden="true">→</span></button></div>
+          <p class="hint">Dane służą wyłącznie ćwiczeniu i zostają w pamięci tej przeglądarki, dopóki ich nie usuniesz. Skopiowanie promptu nie wysyła danych automatycznie.</p>
+        </section>
+        <section class="stage" data-stage="2" aria-labelledby="heading-2" hidden>
+          <p class="stage-kicker">Etap 02 / Strateg</p>
+          <h2 id="heading-2">Nie wszystko może być priorytetem.</h2>
+          <p class="stage-lead">Wybierz jedną sprawę, której zrobienie albo rozpoczęcie będzie miało dziś największe znaczenie. Pozostałe nie znikają — świadomie je odkładasz.</p>
+          <div class="summary-grid"><div class="mini-stat"><strong id="task-count">0</strong><span>otwartych spraw</span></div><div class="mini-stat"><strong id="available-minutes">90 min</strong><span>dostępnego czasu</span></div><div class="mini-stat"><strong id="energy-label">Średnia</strong><span>deklarowana energia</span></div></div>
+          <p class="field-title">Zaznacz najważniejszą sprawę</p>
+          <div id="priority-list" class="priority-list" role="group" aria-label="Lista zadań do wyboru"></div>
+          <div class="result-card"><span class="result-tag">Decyzja strategiczna</span><p id="priority-message">Wybierz jedną sprawę, aby zobaczyć decyzję.</p></div>
+          <div class="role-callout"><div><strong>Rola AI: STRATEG</strong><p>Może pomóc porównać konsekwencje i ustalić kryteria, ale decyzja zostaje po Twojej stronie.</p></div><button class="button outline" type="button" data-copy-role="strateg">Kopiuj prompt</button></div>
+          <div class="inline-actions"><button class="button subtle" type="button" data-back="2">← Wróć</button><button class="button primary" type="button" data-next="2">Zaplanuj wykonanie →</button></div>
+        </section>
+        <section class="stage" data-stage="3" aria-labelledby="heading-3" hidden>
+          <p class="stage-kicker">Etap 03 / Operator</p>
+          <h2 id="heading-3">Plan, który mieści się w prawdziwym dniu.</h2>
+          <p class="stage-lead">Zostaw przestrzeń na zakłócenia i przerwy. Nie próbuj upchnąć całej listy zadań do jednego bloku.</p>
+          <div class="selected-task"><span>Wybrany priorytet</span><strong id="operator-priority">—</strong></div>
+          <div class="form-row"><div><label for="estimate">Ile minut może zająć całe zadanie?</label><input id="estimate" type="number" min="5" max="1440" step="5" value="60"></div><div><label for="definition">Co oznacza „wystarczająco dobrze”?</label><input id="definition" type="text" maxlength="260" placeholder="Np. gotowy pierwszy szkic"></div></div>
+          <div class="plan-card" aria-live="polite"><div class="plan-metric"><span>Dostępny blok</span><strong id="plan-total">—</strong></div><div class="plan-metric"><span>Bufor (~20%)</span><strong id="plan-buffer">—</strong></div><div class="plan-metric"><span>Na zadanie</span><strong id="plan-work">—</strong></div><p id="plan-suggestion"></p></div>
+          <div class="role-callout"><div><strong>Rola AI: OPERATOR</strong><p>Przygotuj alternatywny plan, a następnie sprawdź, czy nie wymaga więcej czasu, niż masz.</p></div><button class="button outline" type="button" data-copy-role="operator">Kopiuj prompt</button></div>
+          <div class="inline-actions"><button class="button subtle" type="button" data-back="3">← Wróć</button><button class="button primary" type="button" data-next="3">Przejdź do mikrostartu →</button></div>
+        </section>
+        <section class="stage" data-stage="4" aria-labelledby="heading-4" hidden>
+          <p class="stage-kicker">Etap 04 / Trener mentalny</p>
+          <h2 id="heading-4">Nie potrzebujesz idealnego nastroju, żeby zacząć.</h2>
+          <p class="stage-lead">Nie szukamy diagnozy psychologicznej. Oddzielamy fakty od interpretacji i zmniejszamy pierwszy krok do rozmiaru, który można realnie wykonać.</p>
+          <label for="fact">Co wiem na pewno? (fakt)</label><input type="text" id="fact" maxlength="280" placeholder="Np. nie otworzyłem jeszcze dokumentu">
+          <label for="interpretation">Co sobie o tym dopowiadam? (interpretacja, opcjonalnie)</label><input type="text" id="interpretation" maxlength="280" placeholder="Np. i tak nie dam rady zrobić tego dobrze">
+          <label for="first-step">Mój najmniejszy, fizyczny krok na 90 sekund</label><input type="text" id="first-step" maxlength="280" placeholder="Np. otworzę dokument i wpiszę roboczy tytuł">
+          <div class="timer-card"><p>Wykonaj pierwszy krok. Timer jest pomocą, nie testem szybkości.</p><div id="timer-display" class="timer-display" role="timer" aria-live="off">01:30</div><div class="inline-actions"><button type="button" class="button primary" id="timer-toggle">Start 90 sekund</button><button type="button" class="button subtle" id="timer-reset">Reset</button></div><label class="checkbox-label"><input type="checkbox" id="step-done"> Faktycznie wykonałem/am pierwszy krok</label></div>
+          <div class="role-callout"><div><strong>Rola AI: TRENER MENTALNY</strong><p>Pomaga nazwać możliwe przeszkody, bez diagnozowania i wywierania presji.</p></div><button class="button outline" type="button" data-copy-role="mental">Kopiuj prompt</button></div>
+          <div class="inline-actions"><button class="button subtle" type="button" data-back="4">← Wróć</button><button class="button primary" type="button" data-next="4">Zapisz eksperyment →</button></div>
+        </section>
+        <section class="stage" data-stage="5" aria-labelledby="heading-5" hidden>
+          <p class="stage-kicker">Etap 05 / Wdrożenie</p>
+          <h2 id="heading-5">Jedna rzecz, którą przetestujesz przez 7 dni.</h2>
+          <p class="stage-lead">Nie obiecuj sobie zmiany całego życia. Zapisz konkretny moment działania, jedną przeszkodę i sposób sprawdzenia efektu.</p>
+          <label for="start-when">Kiedy w najbliższym tygodniu wrócę do zadania?</label><input type="text" id="start-when" maxlength="240" placeholder="Np. jutro po pierwszej kawie, 10 minut">
+          <label for="if-barrier">Jeśli wydarzy się…</label><input type="text" id="if-barrier" maxlength="240" placeholder="Np. po pracy zabraknie mi energii">
+          <label for="then-action">…to zrobię…</label><input type="text" id="then-action" maxlength="240" placeholder="Np. tylko 2 minuty porządkowania notatek">
+          <label for="measure">Po 7 dniach sprawdzę…</label><input type="text" id="measure" maxlength="240" placeholder="Np. ile razy rozpocząłem zadanie zgodnie z planem">
+          <div class="scores"><div><label for="clarity-before">Jasność priorytetu przed ćwiczeniem: <strong id="before-value">2/5</strong></label><input type="range" id="clarity-before" min="1" max="5" value="2"></div><div><label for="clarity-after">Jasność priorytetu teraz: <strong id="after-value">3/5</strong></label><input type="range" id="clarity-after" min="1" max="5" value="3"></div></div>
+          <section class="finish" aria-labelledby="finish-heading"><h3 id="finish-heading">Twoja karta działania</h3><div id="final-card" class="final-card"></div><div class="inline-actions"><button type="button" id="download-button" class="button primary">Pobierz kartę .md</button><button type="button" id="copy-summary-button" class="button outline">Kopiuj podsumowanie</button></div></section>
+          <p class="hint">Ocena przed/po to Twoja subiektywna samoocena, nie pomiar naukowy. Eksport pobiera plik na Twoje urządzenie, bez wysyłania danych na serwer.</p>
+          <div class="inline-actions"><button class="button subtle" type="button" data-back="5">← Wróć</button><a class="button outline" href="/">Zobacz pozostałe ćwiczenia warsztatu</a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">NAVI · Produktywność 2027 · Człowiek wybiera, AI wspiera.</footer>
+</body>
+</html>
