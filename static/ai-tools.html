@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6">
+  <meta name="description" content="Katalog narzędzi AI do produktywności: kiedy używać ChatGPT, Claude, Gemini, NotebookLM, Notion, Todoist i automatyzacji oraz jak łączyć je w praktyczne workflowy.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/ai-tools.css">
+  <script src="/ai-tools.js" defer></script>
+  <title>Ekosystem produktywności AI — NAVI</title>
+</head>
+<body>
+  <a href="#content" class="skip-link">Przejdź do treści</a>
+  <header class="topbar">
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">N</span><span>NAVI / PRODUKTYWNOŚĆ 2027</span></a>
+    <nav class="top-links" aria-label="Nawigacja">
+      <a href="/">Warsztat</a>
+      <a href="/lab.html">Laboratorium</a>
+    </nav>
+  </header>
+  <main id="content" class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Wiedza + zastosowanie + połączenia</p>
+      <h1 id="hero-title">Nie potrzebujesz 15 aplikacji.<br><em>Potrzebujesz właściwego procesu.</em></h1>
+      <p class="hero-lead">Wybierz problem, zobacz do czego służy każde narzędzie i połącz maksymalnie kilka z nich w jeden proces. Każdy workflow opisuje konkretne kroki, rezultat i miejsce, w którym człowiek musi sprawdzić efekt.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#processes">Zobacz gotowe połączenia <span aria-hidden="true">↓</span></a>
+        <a class="button subtle" href="#tools">Przeglądaj narzędzia</a>
+      </div>
+      <p class="eyebrow small-date">Aktualizacja katalogu: 3 grudnia 2026 · 15 narzędzi · 8 procesów</p>
+    </section>
+
+    <section class="principles" aria-label="Jak czytać katalog">
+      <div><span class="principle-num">01</span><h2>Określ problem</h2><p>Nie wybieraj aplikacji, dopóki nie wiesz, co chcesz usprawnić.</p></div>
+      <div><span class="principle-num">02</span><h2>Wyznacz rezultat</h2><p>Raport, zapisane zadanie czy rzeczywista rezerwacja czasu to różne rezultaty.</p></div>
+      <div><span class="principle-num">03</span><h2>Dobierz połączenie</h2><p>Najpierw ręcznie, potem integracja; automatyzacja dopiero po próbie.</p></div>
+      <div><span class="principle-num">04</span><h2>Zachowaj kontrolę</h2><p>Weryfikuj źródła, uprawnienia, terminy i komunikaty przed wysłaniem.</p></div>
+    </section>
+
+    <section id="tools" class="content-section" aria-labelledby="tools-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Katalog praktyczny</p>
+          <h2 id="tools-heading">Jakie narzędzie do jakiej pracy?</h2>
+          <p>Porównaj rolę narzędzia, dane wejściowe, rezultat i najprostszy sposób połączenia.</p>
+        </div>
+        <span class="counter" id="tool-count" aria-live="polite">15 narzędzi</span>
+      </div>
+      <div class="filters" aria-label="Filtry katalogu">
+        <label class="search-label" for="tool-search"><span class="visually-hidden">Szukaj narzędzi</span>
+          <input id="tool-search" type="search" placeholder="Szukaj: maile, prezentacje, plan, research..." autocomplete="off">
+        </label>
+        <div class="filter-buttons" id="category-filters" aria-label="Kategorie narzędzi"></div>
+      </div>
+      <div id="tools-grid" class="tools-grid"></div>
+      <p class="empty" id="empty-tools" hidden>Brak narzędzi w tym filtrze. Zmień kategorię lub wyczyść wyszukiwanie.</p>
+    </section>
+
+    <section id="processes" class="content-section" aria-labelledby="processes-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Od narzędzia do rezultatu</p>
+          <h2 id="processes-heading">Gotowe połączenia i workflowy</h2>
+          <p>Każdy proces można rozpocząć ręcznie. Nie wymaga od razu budowania automatyzacji ani wykupienia wielu subskrypcji.</p>
+        </div>
+        <span class="counter" id="workflow-count" aria-live="polite">8 procesów</span>
+      </div>
+      <div class="recipe-bar">
+        <label for="workflow-level">Poziom
+          <select id="workflow-level">
+            <option value="all">Wszystkie</option>
+            <option value="Start">Na start</option>
+            <option value="Średni">Średni</option>
+            <option value="Zaawansowany">Zaawansowany</option>
+          </select>
+        </label>
+        <label for="workflow-search">Temat
+          <input id="workflow-search" type="search" placeholder="Np. maile, spotkania, plan...">
+        </label>
+      </div>
+      <div id="workflow-list" class="workflow-list"></div>
+      <p class="empty" id="empty-workflows" hidden>Nie znaleziono procesu. Usuń filtr lub wpisz inne hasło.</p>
+    </section>
+
+    <section class="decision-grid" aria-labelledby="choosing-heading">
+      <h2 id="choosing-heading">Nie buduj kosztownego stosu narzędzi bez potrzeby.</h2>
+      <div class="decision-cards">
+        <div><span>START</span><h3>Jeden asystent + jedno miejsce zadań</h3><p>ChatGPT lub Claude + Todoist albo Notion. Najpierw opanuj jeden proces ręcznie.</p></div>
+        <div><span>PRACA W FIRMIE</span><h3>Wybierz AI blisko danych</h3><p>Jeśli pracujesz w Google Workspace lub Microsoft 365, zacznij od rozwiązań dostępnych i zatwierdzonych w organizacji.</p></div>
+        <div><span>POWTARZALNY PROCES</span><h3>Dodaj automat dopiero po sprawdzeniu</h3><p>Make, Zapier lub n8n mają sens przy stabilnej, powtarzalnej pracy. Włącz akceptację człowieka dla działań ryzykownych.</p></div>
+      </div>
+    </section>
+
+    <section class="safety" aria-labelledby="safety-heading">
+      <h2 id="safety-heading">Co jest automatyczne, a co tylko sugerowane?</h2>
+      <p><strong>Ręcznie:</strong> kopiujesz prompt albo wynik między narzędziami. <strong>Przez konektor:</strong> połączone konto może dać AI dostęp do obsługiwanych danych i akcji, jeśli zezwala na to plan i uprawnienia. <strong>Przez automatyzację:</strong> wcześniej skonfigurowany scenariusz wykonuje określone kroki po zdarzeniu.</p>
+      <p><strong>Nie myl instrukcji z wykonaną akcją.</strong> Tekst „dodaj do kalendarza” nie oznacza, że wydarzenie istnieje. Każde wysłanie wiadomości, publikację, zmianę uprawnień lub usuwanie danych należy sprawdzić i — w razie potrzeby — zatwierdzić.</p>
+      <p>Ten katalog jest materiałem edukacyjnym. Nie łączy kont, nie pobiera Twoich plików i nie wykonuje zewnętrznych działań. Nie przekazuj danych poufnych do narzędzi bez zatwierdzenia zasad ich przetwarzania.</p>
+    </section>
+  </main>
+  <footer class="footer"><span>NAVI · AI + praktyczne systemy + prostsze życie</span><a href="/lab.html">Przejdź do ćwiczenia „Od chaosu do działania”</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
