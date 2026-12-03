@@ -14,6 +14,7 @@ Interaktywny warsztat po polsku o odzyskiwaniu uwagi i rozsądnym oddawaniu powt
 - Dwa przykłady przekazania zadania: Sztab AI do spraw prywatnych i Zespół AI do biznesu.
 - Finałowe zobowiązanie na siedem dni oraz pobierana karta z notatkami.
 - Panel administratora pod `/admin`: edycja treści i promptów, import/eksport kopii JSON, przywracanie tekstu początkowego.
+- W panelu znajduje się również rozwijana instrukcja dla prowadzącego dotycząca pracy z problemami AI. Jest częścią statycznej strony panelu i nie służy do przechowywania poufnych materiałów.
 
 ## Uruchomienie lokalne
 
@@ -57,7 +58,7 @@ Obsługiwane są też `KV_REST_API_URL` + `KV_REST_API_TOKEN` oraz `UPSTASH_REDI
 
 Otwórz **`/lab.html`** z poziomu nawigacji lub strony startowej. To prowadzona ścieżka dla osób nietechnicznych, odrębna od dotychczasowych ćwiczeń. Nie trzeba konta ani klucza API.
 
-1. **Diagnoza:** spisz do 30 spraw (bez cichego pomijania pozycji), określ dostępny czas (10–480 minut), energię i największą przeszkodę.
+1. **Diagnoza:** opcjonalnie wybierz problem związany z AI, spisz do 30 spraw (bez cichego pomijania pozycji), określ dostępny czas (10–480 minut), energię i największą przeszkodę.
 2. **Strateg:** wybierz samodzielnie jeden priorytet; pozostałe zadania zostają świadomie odłożone. Możesz skopiować prompt do AI.
 3. **Operator:** sprawdź prosty, deterministyczny budżet czasu z ok. 20% buforem, porównaj go z szacowanym czasem zadania; skopiuj prompt planowania.
 4. **Mikrostart / Trener mentalny:** oddziel fakt od interpretacji, nazwij pierwszy krok, użyj timera 90 sekund i samodzielnie potwierdź wykonanie.

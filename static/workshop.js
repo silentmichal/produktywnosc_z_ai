@@ -23,7 +23,17 @@
   function loadLocalState() {
     try {
       const saved = JSON.parse(localStorage.getItem(stateKey) || '{}');
-      userState = {...userState, ...saved};
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return;
+      for (const [key, fallback] of Object.entries(userState)) {
+        const value = saved[key];
+        if (Array.isArray(fallback)) {
+          if (Array.isArray(value)) userState[key] = value;
+        } else if (fallback && typeof fallback === 'object') {
+          if (value && typeof value === 'object' && !Array.isArray(value)) userState[key] = value;
+        } else if (typeof value === typeof fallback) userState[key] = value;
+      }
+      userState.fixed = userState.fixed.filter(item => typeof item === 'string');
+      userState.toolEntries = userState.toolEntries.filter(item => item && typeof item === 'object' && typeof item.id === 'string' && typeof item.toolId === 'string' && typeof item.title === 'string' && (!item.updatedAt || typeof item.updatedAt === 'string'));
     } catch (_) { /* A damaged browser copy should not block the workshop. */ }
   }
 
@@ -191,7 +201,7 @@
       const index = entries.findIndex(item => item.id === editingToolEntryId);
       if (index >= 0) entries[index] = {...entries[index], title, data, updatedAt:now};
     } else {
-      const id = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      const id = globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
       entries.unshift({id, toolId:tool.id, title, data, createdAt:now, updatedAt:now});
     }
     userState.toolEntries = entries; saveLocalState();

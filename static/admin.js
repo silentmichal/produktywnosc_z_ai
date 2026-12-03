@@ -26,19 +26,19 @@
     if (key === 'id') return '';
     if (Array.isArray(value)) {
       if (value.length && typeof value[0] === 'object' && value[0] !== null) {
-        return `<div class="editor-field"><label>${nice(key)}</label>${value.map((item, index) => `<details class="editor-item" ${index === 0 ? 'open' : ''}><summary>${nice(item.title || item.label || item.id || `Element ${index + 1}`)}</summary><div class="editor-fields">${Object.entries(item).map(([childKey, childValue]) => renderValue(childValue, [...path, index, childKey], childKey, item)).join('')}</div></details>`).join('')}</div>`;
+        return `<div class="editor-field"><label>${escapeHtml(nice(key))}</label>${value.map((item, index) => `<details class="editor-item" ${index === 0 ? 'open' : ''}><summary>${escapeHtml(nice(item.title || item.label || item.id || `Element ${index + 1}`))}</summary><div class="editor-fields">${Object.entries(item).map(([childKey, childValue]) => renderValue(childValue, [...path, index, childKey], childKey, item)).join('')}</div></details>`).join('')}</div>`;
       }
-      return `<div class="editor-field"><label for="field-${path.join('-')}">${nice(key)}</label><textarea id="field-${path.join('-')}" data-path="${JSON.stringify(path)}" data-kind="string-list" rows="${Math.min(8, Math.max(3, value.length))}">${escapeHtml(value.join('\n'))}</textarea><small>Jeden element w osobnym wierszu. Zostaw pusty wiersz, aby go usunąć.</small></div>`;
+      return `<div class="editor-field"><label for="field-${escapeHtml(path.join('-'))}">${escapeHtml(nice(key))}</label><textarea id="field-${escapeHtml(path.join('-'))}" data-path="${escapeHtml(JSON.stringify(path))}" data-kind="string-list" rows="${Math.min(8, Math.max(3, value.length))}">${escapeHtml(value.join('\n'))}</textarea><small>Jeden element w osobnym wierszu. Zostaw pusty wiersz, aby go usunąć.</small></div>`;
     }
     if (value && typeof value === 'object') {
-      return `<details class="editor-item" open><summary>${nice(key)}</summary><div class="editor-fields">${Object.entries(value).map(([childKey, childValue]) => renderValue(childValue, [...path, childKey], childKey, value)).join('')}</div></details>`;
+      return `<details class="editor-item" open><summary>${escapeHtml(nice(key))}</summary><div class="editor-fields">${Object.entries(value).map(([childKey, childValue]) => renderValue(childValue, [...path, childKey], childKey, value)).join('')}</div></details>`;
     }
-    return `<div class="editor-field"><label for="field-${path.join('-')}">${nice(key)}</label><textarea id="field-${path.join('-')}" data-path="${JSON.stringify(path)}" data-kind="text" rows="${String(value).length > 180 ? 6 : 2}">${escapeHtml(value)}</textarea></div>`;
+    return `<div class="editor-field"><label for="field-${escapeHtml(path.join('-'))}">${escapeHtml(nice(key))}</label><textarea id="field-${escapeHtml(path.join('-'))}" data-path="${escapeHtml(JSON.stringify(path))}" data-kind="text" rows="${String(value).length > 180 ? 6 : 2}">${escapeHtml(value)}</textarea></div>`;
   }
 
   function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
   function renderEditor() {
-    editor.innerHTML = Object.entries(working).map(([key, value]) => `<details class="editor-group" open><summary>${nice(key)}</summary><div class="editor-fields">${renderValue(value, [key], key, working)}</div></details>`).join('');
+    editor.innerHTML = Object.entries(working).map(([key, value]) => `<details class="editor-group" open><summary>${escapeHtml(nice(key))}</summary><div class="editor-fields">${renderValue(value, [key], key, working)}</div></details>`).join('');
   }
   function setAtPath(path, value) { let node = working; for (const key of path.slice(0,-1)) node = node[key]; node[path.at(-1)] = value; }
 

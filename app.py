@@ -3,13 +3,13 @@ import hmac
 import json
 import os
 import re
+import threading
 import urllib.parse
 import urllib.request
 from datetime import timedelta
 from pathlib import Path
 
 from flask import Flask, abort, jsonify, request, session
-import redis
 
 
 ROOT = Path(__file__).resolve().parent
@@ -35,6 +35,7 @@ IS_VERCEL = bool(os.environ.get("VERCEL"))
 ADMIN_ENABLED = bool(ADMIN_PASSWORD) and (bool(SESSION_SECRET) or not IS_VERCEL)
 app.secret_key = SESSION_SECRET or hashlib.sha256(b"navi-workshop-local-development-only").hexdigest()
 _REDIS_CLIENT = None
+_LOCAL_POLL_LOCK = threading.Lock()
 
 
 def _read_default():
@@ -60,6 +61,7 @@ def _redis_command(*args):
         raise RuntimeError("Nie skonfigurowano trwałego magazynu Redis.")
     if config["kind"] == "native":
         if _REDIS_CLIENT is None:
+            import redis
             _REDIS_CLIENT = redis.Redis.from_url(
                 config["url"],
                 decode_responses=True,
@@ -196,7 +198,8 @@ def poll_results(voter_id=None):
         total = sum(int(counts.get(option["id"], 0)) for option in options)
         has_voted = bool(voter_id and _redis_command("SISMEMBER", POLL_VOTERS_KEY, voter_id))
     elif mode == "local":
-        data = _load_local_poll()
+        with _LOCAL_POLL_LOCK:
+            data = _load_local_poll()
         counts = data["counts"]
         total = sum(int(counts.get(option["id"], 0)) for option in options)
         has_voted = bool(voter_id and voter_id in data["voters"])
@@ -211,17 +214,23 @@ def cast_poll_vote(voter_id, option_id):
         raise ValueError("Wybierz jedną z dostępnych odpowiedzi.")
     mode = storage_mode()
     if mode == "redis":
-        added = _redis_command("SADD", POLL_VOTERS_KEY, voter_id)
+        # One Redis operation prevents a failure between recording the voter and
+        # incrementing the result, and also handles simultaneous submissions.
+        added = _redis_command("EVAL", """
+            if redis.call('SADD', KEYS[1], ARGV[1]) == 0 then return 0 end
+            redis.call('HINCRBY', KEYS[2], ARGV[2], 1)
+            return 1
+        """, 2, POLL_VOTERS_KEY, POLL_COUNTS_KEY, voter_id, option_id)
         if int(added or 0) != 1:
             raise ValueError("Z tej przeglądarki oddano już głos.")
-        _redis_command("HINCRBY", POLL_COUNTS_KEY, option_id, 1)
     elif mode == "local":
-        data = _load_local_poll()
-        if voter_id in data["voters"]:
-            raise ValueError("Z tej przeglądarki oddano już głos.")
-        data["voters"].append(voter_id)
-        data["counts"][option_id] = int(data["counts"].get(option_id, 0)) + 1
-        _save_local_poll(data)
+        with _LOCAL_POLL_LOCK:
+            data = _load_local_poll()
+            if voter_id in data["voters"]:
+                raise ValueError("Z tej przeglądarki oddano już głos.")
+            data["voters"].append(voter_id)
+            data["counts"][option_id] = int(data["counts"].get(option_id, 0)) + 1
+            _save_local_poll(data)
     else:
         raise RuntimeError("Głosowanie wymaga podłączonej bazy Redis.")
 
@@ -266,7 +275,10 @@ def admin_login():
         return jsonify({"message": "Panel wymaga ustawienia ADMIN_PASSWORD i SESSION_SECRET."}), 403
     if not same_origin_request():
         abort(403)
-    submitted = str((request.get_json(silent=True) or {}).get("password", ""))
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"message": "Oczekiwano obiektu JSON."}), 400
+    submitted = str(payload.get("password", ""))
     if hmac.compare_digest(submitted, ADMIN_PASSWORD):
         session.clear()
         session.permanent = True
@@ -285,7 +297,9 @@ def admin_logout():
 def admin_save_content():
     if not is_admin() or not same_origin_request():
         abort(403)
-    payload = request.get_json(silent=True) or {}
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"message": "Oczekiwano obiektu JSON."}), 400
     try:
         saved = save_content(payload.get("content"))
     except ValueError as exc:
@@ -311,7 +325,9 @@ def get_poll():
 def submit_poll_vote():
     if not same_origin_request():
         abort(403)
-    payload = request.get_json(silent=True) or {}
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"message": "Oczekiwano obiektu JSON."}), 400
     voter_id = str(payload.get("voter", ""))
     if not re.fullmatch(r"[a-f0-9-]{20,50}", voter_id):
         return jsonify({"message": "Nieprawidłowy identyfikator głosującego."}), 400
@@ -334,7 +350,8 @@ def reset_poll():
         if mode == "redis":
             _redis_command("DEL", POLL_COUNTS_KEY, POLL_VOTERS_KEY)
         elif mode == "local":
-            _save_local_poll(_empty_poll())
+            with _LOCAL_POLL_LOCK:
+                _save_local_poll(_empty_poll())
         else:
             raise RuntimeError("Głosowanie wymaga podłączonej bazy Redis.")
         return jsonify({"status": "success"})

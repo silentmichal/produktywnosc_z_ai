@@ -4,6 +4,7 @@ Requires: pip install playwright && python -m playwright install chromium
 Run: python -m unittest tests.test_lab_browser -v
 """
 import os
+import json
 import threading
 import unittest
 from pathlib import Path
@@ -50,6 +51,32 @@ class ProductivityLabBrowserTests(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.errors, [], f"Browser JavaScript errors: {self.errors}")
         self.context.close()
+
+    def test_admin_editor_edits_nested_fields_and_escapes_titles(self):
+        content = json.loads((ROOT / 'static/content/default.json').read_text(encoding='utf-8'))
+        content['exercises']['items'][0]['title'] = '<img src=x onerror=alert(1)>'
+        self.page.route('**/api/admin/status', lambda route: route.fulfill(json={'enabled': True, 'admin': True}))
+        self.page.route('**/api/workshop', lambda route: route.fulfill(json={'content': content, 'storage': 'local'}))
+        saved = []
+        def save(route):
+            payload = route.request.post_data_json
+            saved.append(payload['content'])
+            route.fulfill(json={'content': payload['content'], 'storage': 'local'})
+        self.page.route('**/api/admin/content', save)
+        self.page.goto(f'{self.base}/admin')
+        self.assertTrue(self.page.locator('#facilitator-guide').is_visible())
+        self.assertEqual(self.page.locator('#content-editor img').count(), 0)
+        self.page.locator('#field-hero-title').fill('Nowy tytuł')
+        self.assertIn('Niezapisane zmiany', self.page.locator('#dirty-label').inner_text())
+        self.page.locator('#save-content').click()
+        self.page.wait_for_function("document.querySelector('#dirty-label').textContent === 'Treść aktualna'")
+        self.assertEqual(saved[0]['hero']['title'], 'Nowy tytuł')
+
+    def test_workshop_recovers_from_wrong_local_state_types(self):
+        self.page.evaluate("localStorage.setItem('navi-attention-workshop-v1', JSON.stringify({fixed: null, reflections: null, toolEntries: 'bad'}))")
+        self.page.goto(f'{self.base}/')
+        self.page.wait_for_selector('#hero-title:not(:empty)')
+        self.assertNotIn('Nie udało się wczytać warsztatu', self.page.locator('main').inner_text())
 
     def test_first_step_validation_and_navigation_is_guarded(self):
         self.assertTrue(self.page.locator('[data-go="5"]').is_disabled())
