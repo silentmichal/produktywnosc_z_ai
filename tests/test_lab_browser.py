@@ -72,10 +72,16 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         )
         self.page.locator("#minutes").fill("90")
         self.page.locator("#energy").select_option("średnia")
+        self.page.locator("#clarity-before").press("ArrowRight")
         self.page.locator('[data-next="1"]').click()
         self.assertEqual(self.page.locator("#task-count").inner_text(), "3")
-        self.page.locator(".priority-option").first.click()
+        self.page.locator(".priority-option").first.focus()
+        self.page.locator(".priority-option").first.press("Enter")
         self.assertIn("Przygotować ofertę", self.page.locator("#priority-message").inner_text())
+        self.assertTrue(
+            self.page.evaluate("document.activeElement === document.querySelector('.priority-option.selected')"),
+            "Keyboard focus should remain on the selected priority"
+        )
 
         self.page.locator('[data-copy-role="strateg"]').click()
         clipboard = self.page.evaluate("navigator.clipboard.readText()")
@@ -104,6 +110,9 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.page.locator("#measure").fill("Liczba dni, w których zacząłem")
         self.page.locator("#clarity-after").press("ArrowRight")
         self.assertTrue(self.page.locator('[data-stage="5"]').is_visible())
+        self.assertEqual(self.page.locator("#before-summary").inner_text(), "3/5")
+        self.assertIn("Plan gotowy", self.page.locator("#plan-readiness").inner_text())
+        self.assertIn("Pobierz gotowy plan", self.page.locator("#download-button").inner_text())
         self.page.screenshot(path=str(ARTIFACTS / "desktop-complete.png"), full_page=True)
 
         with self.page.expect_download() as download_info:
@@ -124,6 +133,43 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.assertTrue(self.page.locator('[data-stage="1"]').is_visible())
         self.assertEqual(self.page.locator("#tasks").input_value(), "")
         self.assertTrue(self.page.locator('[data-go="5"]').is_disabled())
+
+
+    def test_23_tasks_are_supported_and_31_is_reported(self):
+        self.page.locator("#tasks").fill(
+            "\\n".join(f"Zadanie {i}" for i in range(1, 32))
+        )
+        self.assertIn("31 z maksymalnie 30", self.page.locator("#task-limit").inner_text())
+        self.page.locator('[data-next="1"]').click()
+        self.assertTrue(self.page.locator('[data-stage="1"]').is_visible())
+        self.assertIn("więcej niż 30", self.page.locator("#status-banner").inner_text())
+
+        self.page.locator("#tasks").fill(
+            "\\n".join(f"Zadanie {i}" for i in range(1, 24))
+        )
+        self.page.locator('[data-next="1"]').click()
+        self.assertTrue(self.page.locator('[data-stage="2"]').is_visible())
+        self.assertEqual(self.page.locator("#task-count").inner_text(), "23")
+        self.assertEqual(self.page.locator(".priority-option").count(), 23)
+        self.page.locator(".priority-option").nth(22).click()
+        self.assertIn("Zadanie 23", self.page.locator("#priority-message").inner_text())
+
+    def test_final_step_distinguishes_draft_from_ready_plan(self):
+        self.page.locator("#demo-button").click()
+        self.page.locator('[data-next="1"]').click()
+        self.page.locator(".priority-option").first.click()
+        self.page.locator('[data-next="2"]').click()
+        self.page.locator('[data-next="3"]').click()
+        self.page.locator("#first-step").fill("Zapiszę temat")
+        self.page.locator('[data-next="4"]').click()
+
+        self.assertIn("szkic", self.page.locator("#plan-readiness").inner_text().lower())
+        self.assertIn("Pobierz szkic", self.page.locator("#download-button").inner_text())
+        self.page.locator("#start-when").fill("Piątek rano")
+        self.page.locator("#if-barrier").fill("Nie mam czasu")
+        self.page.locator("#then-action").fill("Otworzę notatki na minutę")
+        self.page.locator("#measure").fill("Liczba wykonanych mikrostartów")
+        self.assertIn("Plan gotowy", self.page.locator("#plan-readiness").inner_text())
 
     def test_mobile_viewport_has_no_horizontal_overflow(self):
         self.context.close()
