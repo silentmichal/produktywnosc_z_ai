@@ -239,7 +239,7 @@
     indicator.textContent = missing.length
       ? 'To jeszcze szkic planu. Uzupełnij: ' + missing.join(', ') + '. Możesz pobrać go już teraz i dokończyć później.'
       : 'Plan gotowy do przetestowania: zawiera moment działania, przeszkodę, reakcję i miernik na 7 dni.';
-    $('#download-button').textContent = missing.length ? 'Pobierz szkic planu .md' : 'Pobierz gotowy plan .md';
+    $('#download-button').textContent = missing.length ? 'Pobierz szkic planu .txt' : 'Pobierz gotowy plan .txt';
   }
 
   function renderFinal() {
@@ -289,14 +289,18 @@
     }
   }
 
-  function downloadCard() {
+  function downloadCard(format = 'txt') {
     stateFromInputs();
     saveState();
-    const file = new Blob([makeFinalMarkdown()], {type: 'text/markdown;charset=utf-8'});
+    const markdown = makeFinalMarkdown();
+    const isMarkdown = format === 'md';
+    const fileText = isMarkdown ? markdown : markdown.replace(/^#{1,2} /gm, '');
+    const fileType = isMarkdown ? 'text/markdown;charset=utf-8' : 'text/plain;charset=utf-8';
+    const file = new Blob([fileText], {type: fileType});
     const url = URL.createObjectURL(file);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'moj-system-produktywnosci-2027.md';
+    link.download = 'moj-plan-produktywnosci-2027.' + (isMarkdown ? 'md' : 'txt');
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -388,7 +392,8 @@
     });
     $('#timer-toggle').addEventListener('click', toggleTimer);
     $('#timer-reset').addEventListener('click', resetTimer);
-    $('#download-button').addEventListener('click', downloadCard);
+    $('#download-button').addEventListener('click', () => downloadCard('txt'));
+    $('#download-markdown-button').addEventListener('click', () => downloadCard('md'));
     $('#copy-summary-button').addEventListener('click', () => {
       stateFromInputs();
       copyText(makeFinalMarkdown(), 'Podsumowanie skopiowane.');
