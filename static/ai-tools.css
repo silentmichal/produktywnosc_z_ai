@@ -69,7 +69,7 @@ a{color:inherit}
 .recipe-bar label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;color:var(--muted);font-weight:750;min-width:185px}
 .recipe-bar label:last-child{min-width:min(320px,100%)}
 .workflow-list{display:grid;gap:13px}
-.workflow-card{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}
+.workflow-card,.problem-card{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}
 .workflow-heading{padding:22px 24px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:15px;cursor:pointer}
 .workflow-heading::-webkit-details-marker{display:none}
 .workflow-heading:hover{background:#f4faf6}
