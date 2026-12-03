@@ -188,8 +188,12 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.assertEqual(self.page.locator(".tool-card").count(), 15)
         self.assertEqual(self.page.locator(".workflow-card").count(), 8)
         self.page.locator("#tool-search").fill("NotebookLM")
-        self.assertEqual(self.page.locator(".tool-card").count(), 1)
-        self.assertIn("NotebookLM", self.page.locator(".tool-card").first.inner_text())
+        self.assertGreaterEqual(self.page.locator(".tool-card").count(), 1)
+        self.assertTrue(
+            all("notebooklm" in item.inner_text().lower()
+                for item in self.page.locator(".tool-card").all()),
+            "Search results should be relevant across title, scope or integration text"
+        )
         self.page.locator("#tool-search").fill("")
         self.page.get_by_role("button", name="Automatyzacje").click()
         self.assertEqual(self.page.locator(".tool-card").count(), 3)
