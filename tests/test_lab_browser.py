@@ -179,6 +179,52 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.page.locator("#measure").fill("Liczba wykonanych mikrostartów")
         self.assertIn("Plan gotowy", self.page.locator("#plan-readiness").inner_text())
 
+
+    def test_ai_tools_catalog_search_and_recipe_copy(self):
+        self.page.goto(f"{self.base}/ai-tools.html")
+        self.assertTrue(self.page.locator("#tools-heading").is_visible())
+        self.assertEqual(self.page.locator(".tool-card").count(), 15)
+        self.assertEqual(self.page.locator(".workflow-card").count(), 8)
+        self.page.locator("#tool-search").fill("NotebookLM")
+        self.assertEqual(self.page.locator(".tool-card").count(), 1)
+        self.assertIn("NotebookLM", self.page.locator(".tool-card").first.inner_text())
+        self.page.locator("#tool-search").fill("")
+        self.page.get_by_role("button", name="Automatyzacje").click()
+        self.assertEqual(self.page.locator(".tool-card").count(), 3)
+        self.page.get_by_role("button", name="Wszystkie").click()
+
+        self.page.locator("#workflow-level").select_option("Start")
+        self.assertTrue(0 < self.page.locator(".workflow-card").count() < 8)
+        self.page.locator("#workflow-level").select_option("all")
+        first = self.page.locator(".workflow-card").first
+        first.locator("summary").click()
+        self.assertTrue(first.locator(".workflow-content").is_visible())
+        first.get_by_role("button", name="Kopiuj cały workflow").click()
+        value = self.page.evaluate("navigator.clipboard.readText()")
+        self.assertIn("Problem:", value)
+        self.assertIn("Kontrola", first.inner_text())
+
+        self.page.screenshot(path=str(ARTIFACTS / "catalog-desktop.png"), full_page=True)
+
+    def test_ai_tools_catalog_mobile_and_no_overflow(self):
+        self.context.close()
+        self.context = self.browser.new_context(
+            viewport={"width": 390, "height": 844},
+            is_mobile=True, has_touch=True, device_scale_factor=2
+        )
+        self.page = self.context.new_page()
+        self.errors = []
+        self.page.on("pageerror", lambda error: self.errors.append(str(error)))
+        self.page.goto(f"{self.base}/ai-tools.html")
+        self.assertTrue(self.page.locator(".tool-card").first.is_visible())
+        self.assertTrue(
+            self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"),
+            "AI tools catalog has horizontal overflow"
+        )
+        self.page.locator("#workflow-search").fill("spotkanie")
+        self.assertGreaterEqual(self.page.locator(".workflow-card").count(), 1)
+        self.page.screenshot(path=str(ARTIFACTS / "catalog-mobile.png"), full_page=True)
+
     def test_mobile_viewport_has_no_horizontal_overflow(self):
         self.context.close()
         self.context = self.browser.new_context(
