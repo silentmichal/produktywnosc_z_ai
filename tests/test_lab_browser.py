@@ -64,6 +64,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
             route.fulfill(json={'content': payload['content'], 'storage': 'local'})
         self.page.route('**/api/admin/content', save)
         self.page.goto(f'{self.base}/admin')
+        self.page.locator('#facilitator-guide').wait_for(state='visible')
         self.assertTrue(self.page.locator('#facilitator-guide').is_visible())
         self.assertEqual(self.page.locator('#content-editor img').count(), 0)
         self.page.locator('#field-hero-title').fill('Nowy tytuł')
