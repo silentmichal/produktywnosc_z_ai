@@ -58,8 +58,12 @@
 
   function clearStatus() { $('#status-banner').hidden = true; }
 
+  function allTasks() {
+    return [...new Set(state.tasks.split(/\r?\n/).map(line => line.trim()).filter(Boolean))];
+  }
+
   function getTasks() {
-    return [...new Set(state.tasks.split(/\r?\n/).map(line => line.trim()).filter(Boolean))].slice(0, 20);
+    return allTasks().slice(0, 30);
   }
 
   function stateFromInputs() {
@@ -105,6 +109,7 @@
     stateFromInputs();
     if (from === 1) {
       if (!getTasks().length) { showStatus('Wpisz przynajmniej jedno zadanie albo użyj przykładu.', true); $('#tasks').focus(); return; }
+      if (allTasks().length > 30) { showStatus('Wpisano więcej niż 30 spraw. Zostaw maksymalnie 30 różnych pozycji, żeby żadna nie została pominięta.', true); $('#tasks').focus(); return; }
       const minutes = clamp(state.minutes, 10, 480, null);
       if (minutes === null) { showStatus('Wpisz realistyczny czas: od 10 do 480 minut.', true); $('#minutes').focus(); return; }
     }
@@ -123,13 +128,19 @@
 
   function render() {
     const tasks = getTasks();
+    const taskCount = allTasks().length;
+    $('#task-limit').textContent = taskCount + ' z maksymalnie 30 różnych spraw.' +
+      (taskCount > 30 ? ' Usuń ' + (taskCount - 30) + ' pozycji, aby kontynuować.' : ' Jedna sprawa w jednej linii.');
+    $('#task-limit').classList.toggle('limit-warning', taskCount > 30);
     $('#task-count').textContent = String(tasks.length);
     $('#available-minutes').textContent = clamp(state.minutes, 10, 480, 90) + ' min';
     $('#energy-label').textContent = state.energy.charAt(0).toUpperCase() + state.energy.slice(1);
     renderPriority(tasks);
     renderPlan();
     renderFinal();
+    renderReadiness();
     $('#before-value').textContent = state.clarityBefore + '/5';
+    $('#before-summary').textContent = state.clarityBefore + '/5';
     $('#after-value').textContent = state.clarityAfter + '/5';
   }
 
@@ -152,6 +163,9 @@
         state.priority = task;
         saveState();
         render();
+        // Selecting a priority recreates the option buttons; restore keyboard focus.
+        const replacement = $('#priority-list').children[index];
+        if (replacement) replacement.focus({preventScroll: true});
       });
       target.appendChild(button);
     });
@@ -210,6 +224,22 @@
       'Ważne: oceny nie są klinicznym ani naukowym pomiarem. AI jest wsparciem, nie podejmuje decyzji za mnie.'
     ];
     return lines.join('\n');
+  }
+
+  function renderReadiness() {
+    const required = [
+      ['termin powrotu do zadania', state.startWhen],
+      ['sytuacja „jeśli”', state.ifBarrier],
+      ['działanie „to”', state.thenAction],
+      ['miernik efektu', state.measure]
+    ];
+    const missing = required.filter(([, value]) => !clean(value)).map(([label]) => label);
+    const indicator = $('#plan-readiness');
+    indicator.classList.toggle('is-ready', missing.length === 0);
+    indicator.textContent = missing.length
+      ? 'To jeszcze szkic planu. Uzupełnij: ' + missing.join(', ') + '. Możesz pobrać go już teraz i dokończyć później.'
+      : 'Plan gotowy do przetestowania: zawiera moment działania, przeszkodę, reakcję i miernik na 7 dni.';
+    $('#download-button').textContent = missing.length ? 'Pobierz szkic planu .md' : 'Pobierz gotowy plan .md';
   }
 
   function renderFinal() {
