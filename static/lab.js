@@ -1,12 +1,12 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'navi-productivity-lab-2027-v1';
+  const STORAGE_KEY = 'navi-productivity-lab-2027-v2';
   const DEFAULTS = {
     tasks: '', minutes: '90', energy: 'średnia', obstacle: 'Za dużo spraw naraz',
     priority: '', estimate: '60', definition: '', fact: '', interpretation: '',
     firstStep: '', stepDone: false, startWhen: '', ifBarrier: '',
-    thenAction: '', measure: '', clarityBefore: '2', clarityAfter: '3',
+    thenAction: '', measure: '', clarityBefore: '', clarityAfter: '',
     currentStep: 1, maxStep: 1
   };
   const INPUTS = {
@@ -139,9 +139,9 @@
     renderPlan();
     renderFinal();
     renderReadiness();
-    $('#before-value').textContent = state.clarityBefore + '/5';
-    $('#before-summary').textContent = state.clarityBefore + '/5';
-    $('#after-value').textContent = state.clarityAfter + '/5';
+    $('#before-value').textContent = state.clarityBefore ? state.clarityBefore + '/5' : 'Nie oceniono';
+    $('#before-summary').textContent = state.clarityBefore ? state.clarityBefore + '/5' : 'Nie oceniono';
+    $('#after-value').textContent = state.clarityAfter ? state.clarityAfter + '/5' : 'Nie oceniono';
   }
 
   function renderPriority(tasks) {
@@ -219,8 +219,8 @@
       '- To: ' + (state.thenAction || 'Do ustalenia'),
       '- Miernik: ' + (state.measure || 'Do ustalenia'), '',
       '## Subiektywna samoocena jasności priorytetu',
-      '- Przed: ' + state.clarityBefore + '/5',
-      '- Teraz: ' + state.clarityAfter + '/5', '',
+      '- Przed: ' + (state.clarityBefore ? state.clarityBefore + '/5' : 'Nie oceniono'),
+      '- Teraz: ' + (state.clarityAfter ? state.clarityAfter + '/5' : 'Nie oceniono'), '',
       'Ważne: oceny nie są klinicznym ani naukowym pomiarem. AI jest wsparciem, nie podejmuje decyzji za mnie.'
     ];
     return lines.join('\n');
