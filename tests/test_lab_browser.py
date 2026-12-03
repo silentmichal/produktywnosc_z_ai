@@ -55,7 +55,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.assertTrue(self.page.locator('[data-go="5"]').is_disabled())
         self.page.locator('[data-next="1"]').click()
         self.assertIn("przynajmniej jedno zadanie", self.page.locator("#status-banner").inner_text())
-        self.page.locator("#tasks").fill("Dokończyć raport\\nOdpisać klientowi")
+        self.page.locator("#tasks").fill("Dokończyć raport\nOdpisać klientowi")
         self.page.locator("#minutes").fill("0")
         self.page.locator('[data-next="1"]').click()
         self.assertIn("od 10 do 480 minut", self.page.locator("#status-banner").inner_text())
@@ -68,7 +68,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
 
     def test_complete_flow_persists_and_exports_card(self):
         self.page.locator("#tasks").fill(
-            "Przygotować ofertę\\nOdpisać na wiadomości\\nSprawdzić rachunki"
+            "Przygotować ofertę\nOdpisać na wiadomości\nSprawdzić rachunki"
         )
         self.page.locator("#minutes").fill("90")
         self.page.locator("#energy").select_option("średnia")
