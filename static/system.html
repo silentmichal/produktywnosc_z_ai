@@ -74,7 +74,13 @@
           <select id="hub"><option value="">Wybierz jedno miejsce</option><option>Notion</option><option>OneNote</option><option>Obsidian</option><option>Google Drive / Dokumenty</option><option>OneDrive / Microsoft 365</option><option>Papierowy notes</option><option>Inne obecne narzędzie</option></select>
           <label for="hub-rule">Jaka jedna zasada utrzyma tu porządek?</label>
           <input id="hub-rule" maxlength="250" placeholder="Np. wszystkie ważne ustalenia trafiają do jednego notatnika; raz w tygodniu czyszczę skrzynkę.">
-          <div class="tip"><strong>Nie musisz wszystkiego synchronizować.</strong> Jeden główny zbiór aktualnych informacji to cel. Dostęp ChatGPT/Claude/Gemini do niego może być ręczny lub przez dozwolony konektor — dopiero po sprawdzeniu uprawnień.</div>
+          <div class="practice-card">
+            <div class="practice-heading"><span class="micro-tag">Gotowa instrukcja do skopiowania</span><h3>„START TUTAJ” — zasady dla moich asystentów</h3></div>
+            <p>AI powinno wiedzieć, gdzie szukać informacji, co oznacza każda kategoria oraz czego nie wolno zapisywać lub zmieniać bez zgody. Wygenerowana instrukcja wykorzysta Twoje trzy obszary i wybrane centrum wiedzy.</p>
+            <div class="mini-preview" id="knowledge-preview" aria-live="polite"></div>
+            <button type="button" class="button outline" id="copy-knowledge">Kopiuj instrukcję dla asystentów</button>
+          </div>
+          <div class="tip"><strong>Nie musisz wszystkiego synchronizować.</strong> Jeden główny zbiór aktualnych informacji to cel. Dostęp ChatGPT/Claude/Gemini do niego może być ręczny lub przez dozwolony konektor — dopiero po sprawdzeniu uprawnień. Ta aplikacja nie tworzy notatek automatycznie.</div>
           <div class="actions"><button type="button" class="button quiet" data-back="2">← Wróć</button><button type="button" class="button primary" data-next="2">Ustal codzienny rytuał →</button></div>
         </section>
         <section class="stage" data-panel="3" aria-labelledby="title-3" hidden>
@@ -96,7 +102,27 @@
             <label for="weekly">Jak zrobię przegląd?</label>
             <input id="weekly" maxlength="260" placeholder="Np. uporządkuję skrzynkę, ocenię projekty i zaplanuję ważny blok.">
           </div>
-          <div class="tip"><strong>Test prostoty:</strong> gdy nie masz siły lub dostępu do AI, ten system nadal powinien działać.</div>
+          <div class="practice-card">
+            <div class="practice-heading"><span class="micro-tag">Ćwiczenie mentalne · opcjonalne</span><h3>Reset 60 sekund: sprawdź, czego potrzebujesz</h3></div>
+            <p>Oderwij wzrok od ekranu, zmień pozycję, rozluźnij napięte mięśnie i oddychaj naturalnie, bez wymuszania. Po chwili zdecyduj, czy potrzebujesz przerwy, jasności zadania czy prostego początku.</p>
+            <div class="reset-row">
+              <div class="reset-clock" role="timer" aria-label="Pozostały czas resetu" id="reset-clock">01:00</div>
+              <button type="button" id="reset-start" class="button outline">Start 60 sekund</button>
+              <button type="button" id="reset-stop" class="button quiet">Zatrzymaj / resetuj</button>
+            </div>
+            <label for="reset-need">Czego teraz potrzebuję?</label>
+            <select id="reset-need">
+              <option value="">Jeszcze nie wiem / pomijam</option>
+              <option value="Przerwa i regeneracja">Przerwa i regeneracja</option>
+              <option value="Jasny kolejny krok">Jasny kolejny krok</option>
+              <option value="Zmiana zadania lub priorytetu">Zmiana zadania lub priorytetu</option>
+              <option value="Rozmowa lub wsparcie">Rozmowa lub wsparcie</option>
+            </select>
+            <label class="checkline"><input type="checkbox" id="reset-done"> Faktycznie wypróbowałem/am reset</label>
+            <label for="rest-rule">Moja jedna granica chroniąca odpoczynek <span class="optional">(opcjonalnie)</span></label>
+            <input id="rest-rule" maxlength="220" placeholder="Np. po pracy nie sprawdzam listy zadań bez ważnego powodu.">
+          </div>
+          <div class="tip"><strong>Test prostoty:</strong> gdy nie masz siły lub dostępu do AI, ten system nadal powinien działać. Reset nie jest testem wydajności ani obowiązkowym elementem dnia.</div>
           <div class="actions"><button type="button" class="button quiet" data-back="3">← Wróć</button><button type="button" class="button primary" data-next="3">Uprość jeden proces →</button></div>
         </section>
         <section class="stage" data-panel="4" aria-labelledby="title-4" hidden>
@@ -131,6 +157,27 @@
           <label for="handoff">Jak przekażę wynik do docelowego miejsca?</label>
           <input id="handoff" maxlength="350" placeholder="Np. skopiuję zatwierdzoną odpowiedź do Notion.">
           <div class="mode-explainer" id="mode-explainer" role="status" aria-live="polite"></div>
+          <div class="practice-card">
+            <div class="practice-heading"><span class="micro-tag">Wariant do wykorzystania po warsztacie · opcjonalny</span><h3>Mój Partner Postępu — rozmowa lub DOT</h3></div>
+            <p>Asystent ma pomagać zauważać ukończone sprawy, bariery i sygnały przeciążenia. Nie jest kontrolerem czasu pracy, nie wystawia ocen i nie wymyśla osiągnięć.</p>
+            <fieldset class="partner-options"><legend>Jak chcesz korzystać z Partnera Postępu?</legend>
+              <label><input type="radio" name="partner-mode" value="none" checked> <span>Na razie nie korzystam</span></label>
+              <label><input type="radio" name="partner-mode" value="chat"> <span>Zwykła rozmowa z ChatGPT / Claude</span></label>
+              <label><input type="radio" name="partner-mode" value="dot"> <span>DOT w ChatGPT — jeśli mam dostęp</span></label>
+            </fieldset>
+            <div id="partner-setup" class="partner-setup" hidden>
+              <label for="partner-cadence">Jak często potrzebuję feedbacku?</label>
+              <select id="partner-cadence">
+                <option value="manual">Tylko kiedy sam(a) poproszę</option>
+                <option value="weekly">Raz w tygodniu</option>
+                <option value="daily">Krótko na koniec dnia pracy</option>
+              </select>
+              <div id="partner-explainer" class="mode-explainer" role="status" aria-live="polite"></div>
+              <button type="button" id="copy-partner" class="button outline">Kopiuj instrukcję Partnera Postępu</button>
+              <p class="fine-print">Przy DOT ustaw harmonogram oddzielnie w ChatGPT i sprawdź uprawnienia do aplikacji. Wybranie opcji tutaj nie tworzy DOT ani przypomnień.</p>
+              <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot" target="_blank" rel="noopener noreferrer" class="help-link">Oficjalna instrukcja konfiguracji DOT</a>
+            </div>
+          </div>
           <div class="links"><a href="/ai-tools.html" target="_blank" rel="noopener noreferrer">Katalog narzędzi i gotowych połączeń <span aria-hidden="true">↗</span></a><a href="/lab.html" target="_blank" rel="noopener noreferrer">Dodatkowe ćwiczenie z priorytetem i mikrostartem <span aria-hidden="true">↗</span></a></div>
           <div class="tip"><strong>Ważne:</strong> wskazanie konektora lub automatyzacji jest planem, nie aktywacją. Aplikacja nie łączy kont ani nie zapisuje wyników w innych usługach.</div>
           <div class="actions"><button type="button" class="button quiet" data-back="5">← Wróć</button><button type="button" class="button primary" data-next="5">Ułóż eksperyment na 7 dni →</button></div>
