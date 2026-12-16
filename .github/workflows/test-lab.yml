@@ -32,6 +32,7 @@ jobs:
           node --check static/lab.js
           node --check static/system.js
           node --check static/ai-tools.js
+          node --check static/evidence.js
           node --check static/admin.js
           node --check static/workshop.js
       - name: Save desktop and mobile evidence
