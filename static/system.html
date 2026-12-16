@@ -17,6 +17,7 @@
     <nav aria-label="Pozostałe materiały">
       <a href="/lab.html">Mikrostart 90 sekund</a>
       <a href="/ai-tools.html">Katalog narzędzi</a>
+      <a href="/evidence.html">Badania i źródła</a>
       <a href="/">Wszystkie ćwiczenia</a>
     </nav>
   </header>
@@ -55,6 +56,7 @@
           <label for="evidence">Skąd poznam, że jest lepiej? <span class="optional">(opcjonalnie)</span></label>
           <input id="evidence" maxlength="280" placeholder="Np. odpowiedź z poprawnego szablonu w mniej niż 5 minut">
           <div class="tip"><strong>Dobra praktyka:</strong> nie zaczynaj od kupowania narzędzi. Najpierw umiej nazwać problem i rezultat w jednym zdaniu.</div>
+          <details class="evidence-inline"><summary>Dlaczego warto zapisywać postęp? · badanie</summary><p>Metaanaliza 138 eksperymentów wskazała, że interwencje zwiększające monitorowanie postępu sprzyjały osiąganiu celów (d = 0,40). Nie badała naszej aplikacji ani konkretnej struktury planu. <a href="/evidence.html#harkin-2016">Zobacz źródło i ograniczenia</a>.</p></details>
           <div class="actions"><button type="button" class="button quiet" id="example-button">Wczytaj fikcyjny przykład</button><button type="button" class="button primary" data-next="1">Przygotuj środowisko →</button></div>
         </section>
         <section class="stage" data-panel="2" aria-labelledby="title-2" hidden>
@@ -81,6 +83,7 @@
             <button type="button" class="button outline" id="copy-knowledge">Kopiuj instrukcję dla asystentów</button>
           </div>
           <div class="tip"><strong>Nie musisz wszystkiego synchronizować.</strong> Jeden główny zbiór aktualnych informacji to cel. Dostęp ChatGPT/Claude/Gemini do niego może być ręczny lub przez dozwolony konektor — dopiero po sprawdzeniu uprawnień. Ta aplikacja nie tworzy notatek automatycznie.</div>
+          <p class="research-caveat"><strong>Uczciwie o dowodach:</strong> trzy obszary i jedna skrzynka to nasza propozycja prostego porządku, a nie naukowo potwierdzona „optymalna liczba folderów”.</p>
           <div class="actions"><button type="button" class="button quiet" data-back="2">← Wróć</button><button type="button" class="button primary" data-next="2">Ustal codzienny rytuał →</button></div>
         </section>
         <section class="stage" data-panel="3" aria-labelledby="title-3" hidden>
@@ -123,6 +126,7 @@
             <input id="rest-rule" maxlength="220" placeholder="Np. po pracy nie sprawdzam listy zadań bez ważnego powodu.">
           </div>
           <div class="tip"><strong>Test prostoty:</strong> gdy nie masz siły lub dostępu do AI, ten system nadal powinien działać. Reset nie jest testem wydajności ani obowiązkowym elementem dnia.</div>
+          <details class="evidence-inline"><summary>Czy krótkie przerwy naprawdę pomagają? · badanie</summary><p>Metaanaliza 22 prób (2335 osób) wykazała małe korzyści dla energii i zmęczenia, ale bez istotnego efektu dla ogólnej wydajności. Badanie nie dowodzi skuteczności dokładnie 60 sekund. <a href="/evidence.html#albulescu-2022">Zobacz publikację</a>.</p></details>
           <div class="actions"><button type="button" class="button quiet" data-back="3">← Wróć</button><button type="button" class="button primary" data-next="3">Uprość jeden proces →</button></div>
         </section>
         <section class="stage" data-panel="4" aria-labelledby="title-4" hidden>
@@ -139,6 +143,7 @@
           <input id="human-check" maxlength="250" placeholder="Np. poprawność faktów, ton i zatwierdzenie wysyłki.">
           <div class="ai-helper"><div><strong>Porównaj proces z pomocą AI</strong><p>Skopiuj gotową instrukcję do wybranego asystenta. Poproś o trzy warianty usprawnienia: prosty, wspierany przez AI i zautomatyzowany. Nie musisz wybierać najtrudniejszego.</p></div><button type="button" id="copy-process-prompt" class="button outline">Kopiuj prompt do analizy procesu</button></div>
           <div class="tip"><strong>Wartość:</strong> nawet dobrze uporządkowane FAQ bez automatyzacji może być skutecznym usprawnieniem.</div>
+          <details class="evidence-inline"><summary>Dlaczego człowiek musi weryfikować AI? · badanie</summary><p>W eksperymencie z 758 konsultantami AI przyspieszała część zadań, ale w zadaniu poza granicą jej możliwości zmniejszała szansę poprawnej odpowiedzi. Wynik dotyczy badanych zadań, nie każdej technologii. <a href="/evidence.html#dellacqua-2026">Zobacz publikację z 2026 r.</a>.</p></details>
           <div class="actions"><button type="button" class="button quiet" data-back="4">← Wróć</button><button type="button" class="button primary" data-next="4">Dobierz AI do potrzeb →</button></div>
         </section>
         <section class="stage" data-panel="5" aria-labelledby="title-5" hidden>
@@ -180,6 +185,7 @@
           </div>
           <div class="links"><a href="/ai-tools.html" target="_blank" rel="noopener noreferrer">Katalog narzędzi i gotowych połączeń <span aria-hidden="true">↗</span></a><a href="/lab.html" target="_blank" rel="noopener noreferrer">Dodatkowe ćwiczenie z priorytetem i mikrostartem <span aria-hidden="true">↗</span></a></div>
           <div class="tip"><strong>Ważne:</strong> wskazanie konektora lub automatyzacji jest planem, nie aktywacją. Aplikacja nie łączy kont ani nie zapisuje wyników w innych usługach.</div>
+          <details class="evidence-inline"><summary>Co z krytycznym myśleniem przy AI? · badanie</summary><p>Ankieta 319 pracowników (936 przykładów użycia AI) wykazała związek między wyższym zaufaniem do odpowiedzi AI a mniejszym deklarowanym wysiłkiem krytycznym. To korelacja, nie dowód przyczynowości. <a href="/evidence.html#lee-2025">Zobacz badanie CHI 2025</a>.</p></details>
           <div class="actions"><button type="button" class="button quiet" data-back="5">← Wróć</button><button type="button" class="button primary" data-next="5">Ułóż eksperyment na 7 dni →</button></div>
         </section>
         <section class="stage" data-panel="6" aria-labelledby="title-6" hidden>
@@ -205,6 +211,7 @@
             <button type="button" class="button quiet" id="copy-card">Kopiuj tekst</button>
           </div>
           <p class="fine-print">Zapis jest lokalny na tym urządzeniu. Eksport nie tworzy bazy ani przypomnienia. Plan to hipoteza do sprawdzenia, nie gwarancja oszczędności czasu.</p>
+          <details class="evidence-inline"><summary>Dlaczego plan „jeśli–to” i pomiar? · badania</summary><p>Metaanaliza 94 testów wykazała dodatni efekt planowania „jeśli–to” (d = 0,65). Inna metaanaliza 138 eksperymentów wskazała korzyści z monitorowania postępu (d = 0,40). To wielkości efektu, nie procent poprawy. <a href="/evidence.html#gollwitzer-2006">Plany „jeśli–to”</a> · <a href="/evidence.html#harkin-2016">Monitorowanie celów</a> · <a href="/evidence.html#metr-2025">Dlaczego trzeba mierzyć czas</a>.</p></details>
           <div class="actions"><button type="button" class="button quiet" data-back="6">← Wróć i popraw</button><a class="button outline" href="/ai-tools.html">Zobacz materiały dodatkowe</a></div>
         </section>
       </div>
