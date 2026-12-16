@@ -20,7 +20,7 @@ class EvidenceLibraryTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code, 200)
         page = self.client.get("/evidence.html").get_data(as_text=True)
-        self.assertIn("Zobacz badania", page.replace("Sprawdź badania", "Zobacz badania"))
+        self.assertIn("Sprawdź badania", page)
         self.assertIn("To nie są obietnice", page)
 
     def test_research_cards_have_verifiable_source_and_limitations(self):
