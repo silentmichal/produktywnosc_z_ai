@@ -426,6 +426,48 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         )
         self.page.screenshot(path=str(ARTIFACTS / "system-complete-mobile.png"), full_page=True)
 
+    def test_evidence_library_filters_sources_and_mobile(self):
+        self.page.goto(f"{self.base}/evidence.html")
+        self.page.locator(".study").first.wait_for(state="visible")
+        self.assertEqual(self.page.locator(".study").count(), 9)
+        self.assertIn("Źródła pierwotne", self.page.locator(".hero").inner_text())
+
+        self.page.locator("#group").select_option("Mental i regeneracja")
+        self.assertEqual(self.page.locator(".study").count(), 2)
+        self.page.locator("#group").select_option("all")
+        self.page.locator("#search").fill("METR")
+        self.assertEqual(self.page.locator(".study").count(), 1)
+        self.assertIn("Poczucie przyspieszenia", self.page.locator(".study").inner_text())
+        self.page.locator("#search").fill("")
+
+        self.page.goto(f"{self.base}/evidence.html#albulescu-2022")
+        target = self.page.locator("#albulescu-2022")
+        target.wait_for(state="visible")
+        target.locator("summary").click()
+        self.assertIn("nie dowodzi", target.inner_text().lower())
+        self.assertIn("badano", target.inner_text().lower())
+        self.assertEqual(
+            target.locator('a[href^="https://"]').count(), 1,
+            "Each study should have one verified publication link"
+        )
+        self.page.screenshot(path=str(ARTIFACTS / "evidence-desktop.png"), full_page=True)
+
+        self.context.close()
+        self.context = self.browser.new_context(
+            viewport={"width": 390, "height": 844},
+            is_mobile=True, has_touch=True, device_scale_factor=2
+        )
+        self.page = self.context.new_page()
+        self.errors = []
+        self.page.on("pageerror", lambda error: self.errors.append(str(error)))
+        self.page.goto(f"{self.base}/evidence.html")
+        self.page.locator(".study").first.wait_for(state="visible")
+        self.assertTrue(
+            self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"),
+            "Evidence library should not overflow on a 390px mobile viewport"
+        )
+        self.page.screenshot(path=str(ARTIFACTS / "evidence-mobile.png"), full_page=True)
+
     def test_mobile_viewport_has_no_horizontal_overflow(self):
         self.context.close()
         self.context = self.browser.new_context(
