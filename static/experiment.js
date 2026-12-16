@@ -5,7 +5,7 @@
   const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
   let currentStage = 1;
   let highestStage = 1;
-  const fields = ['task-name','task-goal','task-frequency','risk-level','risk-confirm','baseline-minutes','baseline-quality','done-criteria','source-context','task-constraints','output-format','prompt-output','ai-output','ai-generation-minutes','ai-review-minutes','ai-fix-minutes','ai-quality','ai-ready','next-step','test-frequency','success-criteria','review-date','human-boundary','partner-prompt'];
+  const fields = ['task-name','task-goal','task-frequency','risk-level','risk-confirm','baseline-minutes','baseline-quality','done-criteria','source-context','task-constraints','output-format','prompt-output','ai-output','ai-prep-minutes','ai-generation-minutes','ai-review-minutes','ai-fix-minutes','ai-quality','ai-ready','next-step','test-frequency','success-criteria','review-date','human-boundary','partner-prompt'];
   const sample = {
     'task-name':'Przygotowanie odpowiedzi na pytanie klienta o zamówienie',
     'task-goal':'Przygotować krótką, uprzejmą odpowiedź, która podaje wyłącznie potwierdzone informacje i wskazuje, czego jeszcze nie wiemy.',
@@ -102,7 +102,7 @@
   function minutes(id){const n=Number(value(id));return Number.isFinite(n)&&n>=0?n:0;}
   function calculate(){
     const baseline=minutes('baseline-minutes');
-    const ai=minutes('ai-generation-minutes')+minutes('ai-review-minutes')+minutes('ai-fix-minutes');
+    const ai=minutes('ai-prep-minutes')+minutes('ai-generation-minutes')+minutes('ai-review-minutes')+minutes('ai-fix-minutes');
     const saved=baseline-ai;
     const baseQ=Number(value('baseline-quality')),aiQ=Number(value('ai-quality')),ready=value('ai-ready')==='yes';
     const qualityDelta=aiQ-baseQ;
@@ -122,7 +122,7 @@
       '## 1. Zadanie','- Zadanie: '+value('task-name'),'- Rezultat: '+value('task-goal'),'- Częstotliwość: '+value('task-frequency'),'- Ryzyko: '+value('risk-level'),'',
       '## 2. Punkt wyjścia','- Czas bez AI: '+result.baseline+' min','- Jakość bez AI: '+result.baseQ+'/5','- Kryteria dobrej pracy: '+value('done-criteria'),'',
       '## 3. Materiał i polecenie','### Kontekst',value('source-context'),'### Ograniczenia',value('task-constraints'),'### Prompt',value('prompt-output'),'',
-      '## 4. Wynik i kontrola','### Odpowiedź AI',value('ai-output'),'### Lista kontroli',...$$('[data-review]').map(el=>'- ['+(el.checked?'x':' ')+'] '+el.parentElement.innerText.trim()),'### Czas','- Generowanie: '+minutes('ai-generation-minutes')+' min','- Weryfikacja: '+minutes('ai-review-minutes')+' min','- Poprawki: '+minutes('ai-fix-minutes')+' min','',
+      '## 4. Wynik i kontrola','### Odpowiedź AI',value('ai-output'),'### Lista kontroli',...$$('[data-review]').map(el=>'- ['+(el.checked?'x':' ')+'] '+el.parentElement.innerText.trim()),'### Czas','- Przygotowanie kontekstu i promptu: '+minutes('ai-prep-minutes')+' min','- Generowanie: '+minutes('ai-generation-minutes')+' min','- Weryfikacja: '+minutes('ai-review-minutes')+' min','- Poprawki: '+minutes('ai-fix-minutes')+' min','',
       '## 5. Porównanie','- Czas całkowity AI: '+result.ai+' min','- Różnica: '+result.saved+' min','- Jakość bez AI: '+result.baseQ+'/5','- Jakość z AI: '+result.aiQ+'/5','- Gotowe do użycia: '+(result.ready?'tak':'nie'),'- Wniosek: '+result.heading,'',
       '## 6. Eksperyment na 7 dni','- Pierwszy krok: '+value('next-step'),'- Częstotliwość: '+value('test-frequency'),'- Kryterium sukcesu: '+value('success-criteria'),'- Data przeglądu: '+value('review-date'),'- Co zostaje pod kontrolą człowieka: '+value('human-boundary'),'','### Instrukcja Partnera Postępu',value('partner-prompt'),'',
       '## Zastrzeżenie','To wynik jednej próby, nie gwarancja przyszłej oszczędności. Powtórz porównanie na kilku podobnych zadaniach.',''
