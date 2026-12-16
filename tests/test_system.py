@@ -18,6 +18,10 @@ class PersonalSystemTests(unittest.TestCase):
             self.assertIn(f'data-step="{number}"', page)
         self.assertIn('id="summary-content"', page)
         self.assertIn('id="clear-system"', page)
+        self.assertIn('id="copy-knowledge"', page)
+        self.assertIn('id="reset-clock"', page)
+        self.assertIn('id="copy-partner"', page)
+        self.assertIn('value="dot"', page)
         self.assertEqual(self.client.get("/system.js").status_code, 200)
         self.assertEqual(self.client.get("/system.css").status_code, 200)
 
@@ -38,6 +42,9 @@ class PersonalSystemTests(unittest.TestCase):
         script = self.client.get("/system.js").get_data(as_text=True)
         self.assertIn('localStorage', script)
         self.assertIn('cardMarkdown', script)
+        self.assertIn('knowledgeInstruction', script)
+        self.assertIn('partnerInstruction', script)
+        self.assertIn("Nie inicjuj kontaktu poza uzgodnioną porą", script)
         self.assertIn('print()', script)
         self.assertNotIn('innerHTML', script)
 
