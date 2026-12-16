@@ -15,7 +15,7 @@ Dla każdej tezy podaj cztery informacje:
 
 Ważne: `d = 0,40` lub `d = 0,65` to **standaryzowana wielkość efektu, nie 40% ani 65% poprawy**. Badanie ankietowe może wykazać związek, ale nie zawsze dowodzi przyczyny. Wynik z użyciem jednej wersji GPT-4 w określonym eksperymencie nie jest miarą wszystkich modeli dostępnych w 2026/2027.
 
-## Sześć najważniejszych dowodów — scenariusz do wykorzystania podczas ćwiczeń
+## Osiem najważniejszych dowodów — scenariusz do wykorzystania podczas ćwiczeń
 
 | Moment | Badanie i wynik | Pytanie do grupy | Czego nie sugerować |
 | --- | --- | --- | --- |
@@ -25,11 +25,12 @@ Ważne: `d = 0,40` lub `d = 0,65` to **standaryzowana wielkość efektu, nie 40%
 | 5. Pierwsze zastosowanie AI | **Noy i Zhang, 2023, Science:** 453 osoby; w badanych zadaniach pisemnych średnio 40% krótszy czas i o 18% wyższa jakość wyniku. | „Jakie jedno zadanie pisemne możesz zmierzyć i porównać w dwóch wariantach?” | „Każdy zyska 40% wolnego czasu.” |
 | 5. Krytyczna weryfikacja | **Lee i in., CHI 2025:** ankieta 319 osób i 936 przykładów; silniejsze zaufanie do AI było związane z mniejszym deklarowanym wysiłkiem krytycznym. | „Którą część odpowiedzi sprawdzisz przed użyciem?” | „Badanie udowodniło, że AI obniża inteligencję.” |
 | 5. Jakość przekazania pracy | **BetterUp Labs i Stanford Social Media Lab, 2025:** ankieta 1 150 pracowników umysłowych w USA; 40% deklarowało otrzymanie workslop w ostatnim miesiącu, a rozwiązanie incydentu zajmowało średnio około 2 godzin. | „Czy odbiorca może od razu użyć wyniku, czy musi odgadywać kontekst i poprawiać braki?” | „40% wszystkich treści AI to workslop.” To samoopisowa ankieta, nie eksperyment ani pomiar całej produkcji AI. |
+| 2. WOOP i przeszkody | **Wang, Wang i Gai, 2021, Frontiers in Psychology:** metaanaliza 21 badań, N = 15 907; MCII: g = 0,336. | „Jaka przeszkoda najczęściej zatrzymuje Cię przed działaniem i jaki plan „jeśli–to” przygotujesz?” | „WOOP zwiększa sukces o 33,6%.” g to standaryzowana wielkość efektu; autorzy wskazali możliwy bias publikacyjny. |
 | 6. Plan siedmiu dni | **Gollwitzer i Sheeran, 2006:** metaanaliza 94 porównań; plan „jeśli–to” wspierał osiąganie celów (d = 0,65). | „Jeśli wydarzy się typowa przeszkoda, jaki mały krok wykonasz?” | „Plan zwiększa szanse sukcesu o 65%.” |
 
 **Zalecane wykorzystanie:** na każdy taki moment maksymalnie 30–60 sekund komentarza, po czym jedno pytanie do uczestników. Metodologię i pełne źródła można otworzyć w opcjonalnej bibliotece.
 
-## Trzy publikacje do materiału dodatkowego lub pytań i odpowiedzi
+## Dodatkowe badania i raporty do materiału lub pytań i odpowiedzi
 
 **Brynjolfsson, Li i Raymond (2025), Quarterly Journal of Economics.** W ostatecznej wersji artykułu: **5172** pracowników obsługi klienta i około **15%** wzrost produktywności. Badanie wdrożenia w jednej firmie. Wcześniejszy working paper: 5179 osób i około 14% — nie mieszać wersji.
 
@@ -52,7 +53,7 @@ Ważne: `d = 0,40` lub `d = 0,65` to **standaryzowana wielkość efektu, nie 40%
 **Zamiast:** „Reset 60 sekund zapewni koncentrację”.  
 **Powiedz:** „Badania mikroprzerw pokazują małe korzyści dla energii i zmęczenia. Teraz sprawdźmy, czy krótkie zatrzymanie pomaga Ci rozpoznać, czego potrzebujesz”.
 
-## Bibliografia — źródła pierwotne
+## Bibliografia — źródła i raporty
 
 1. Noy S., Zhang W. (2023), *Experimental evidence on the productivity effects of generative artificial intelligence*, **Science**, DOI: [10.1126/science.adh2586](https://doi.org/10.1126/science.adh2586).
 2. Brynjolfsson E., Li D., Raymond L. (2025), *Generative AI at Work*, **Quarterly Journal of Economics** 140(2), 889–942, DOI: [10.1093/qje/qjae044](https://doi.org/10.1093/qje/qjae044).
