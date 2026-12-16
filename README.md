@@ -157,7 +157,7 @@ Testy: `python -m unittest discover -s tests -v` i `node --check static/system.j
 
 **Biblioteka:** `/evidence.html` · dane: `static/content/evidence.json` · metodyka i scenariusze dla trenera: [docs/BADANIA_NAUKOWE.md](docs/BADANIA_NAUKOWE.md).
 
-- 9 źródłowych publikacji / raportów (Noy i Zhang; Brynjolfsson i in.; Dell’Acqua i in.; Lee i in.; METR; Albulescu i in.; Harkin i in.; Gollwitzer i Sheeran; Wu i in.).
+- 11 źródeł i raportów (Noy i Zhang; Brynjolfsson i in.; Dell’Acqua i in.; Lee i in.; METR; Albulescu i in.; Harkin i in.; Gollwitzer i Sheeran; Wu i in.).
 - Każda karta zawiera: autorów, rok, publikację, grupę badaną, wynik w odpowiednich jednostkach, ograniczenia, ćwiczenie, pytanie do uczestnika i link do źródła.
 - Podpowiedzi naukowe zostały umieszczone jako **zwijane, opcjonalne bloki** w istniejących etapach `/system.html`. Nie zwiększamy liczby obowiązkowych ekranów.
 - W etapie środowiska jawnie zaznaczamy, że **trzy foldery to uproszczenie projektowe**, a nie twierdzenie o naukowo optymalnej liczbie folderów.
@@ -189,3 +189,6 @@ Aplikacja **nie wywołuje modelu AI**. Prompt jest kopiowany do wybranego narzę
 **Badania:** biblioteka zawiera 11 źródeł. Dodano metaanalizę MCII/WOOP (Wang i in., 2021) i ankietę Workslop (BetterUp / Stanford Social Media Lab, 2025); zaktualizowano kartę METR o metodologiczną aktualizację z 24 lutego 2026 r. Rozróżniaj eksperyment, metaanalizę i ankietę.
 
 **Czas:** główny warsztat planowany na 45–60 minut; sam eksperyment AI zajmuje około 20–25 minut. Ćwiczenia planistyczne i pełna biblioteka narzędzi pozostają dodatkami.
+
+
+Scenariusz prowadzącego: [docs/SCENARIUSZ_WARSZTATU_60_MIN.md](docs/SCENARIUSZ_WARSZTATU_60_MIN.md).
