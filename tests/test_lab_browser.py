@@ -456,6 +456,9 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.page.locator("#success-criteria").fill("Jakość co najmniej 4/5 i brak błędów w faktach.")
         self.page.locator("#review-date").fill("2026-12-23")
         self.page.locator("#human-boundary").fill("Człowiek zatwierdza odpowiedź przed wysłaniem.")
+        self.page.locator("#build-partner-prompt").click()
+        self.assertIn("Partnera Postępu", self.page.locator("#partner-prompt").input_value())
+        self.assertIn("siedmiodniowego testu", self.page.locator("#partner-prompt").input_value())
         with self.page.expect_download() as download_info:
             self.page.locator("#download-report").click()
         download = download_info.value
