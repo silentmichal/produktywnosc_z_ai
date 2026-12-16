@@ -340,7 +340,7 @@ def admin_get_content():
         abort(403)
     try:
         content, mode, stale, saved_version, default_version, exists = load_saved_content()
-        return jsonify({
+        response = jsonify({
             "content": content,
             "storage": mode,
             "stale": stale,
@@ -348,6 +348,8 @@ def admin_get_content():
             "defaultVersion": default_version,
             "hasSavedContent": exists
         })
+        response.headers["Cache-Control"] = "no-store"
+        return response
     except Exception as exc:
         app.logger.exception("Nie udało się odczytać treści administratora")
         return jsonify({"message": str(exc)}), 503
