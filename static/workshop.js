@@ -147,9 +147,16 @@
   function findTool(id) { return allTools().find(tool => tool.id === id); }
 
   function renderToolbox() {
-    $('#toolbox-groups').innerHTML = content.toolbox.groups.map(group => `<section class="toolbox-group"><div class="toolbox-group-heading"><h2>${esc(group.label)}</h2><p>${esc(group.description)}</p></div><div class="toolbox-tool-grid">${group.tools.map(tool => `<button type="button" class="toolbox-tool-tile" data-tool-start="${esc(tool.id)}"><span class="toolbox-tool-icon">${esc(tool.label.slice(0,1))}</span><span class="toolbox-tool-text"><strong>${esc(tool.label)}</strong><span>${esc(tool.description)}</span></span><span class="toolbox-tool-action">Otwórz</span></button>`).join('')}</div></section>`).join('');
     const tools = allTools();
-    $('#toolbox-filter').innerHTML = `<option value="all">${esc(content.toolbox.allFilter)}</option>${tools.map(tool => `<option value="${esc(tool.id)}">${esc(tool.label)}</option>`).join('')}`;
+    const primaryIds = new Set(['eisenhower', 'pdca', 'premortem']);
+    const tile = tool => \`<button type="button" class="toolbox-tool-tile" data-tool-start="\${esc(tool.id)}"><span class="toolbox-tool-icon">\${esc(tool.label.slice(0,1))}</span><span class="toolbox-tool-text"><strong>\${esc(tool.label)}</strong><span>\${esc(tool.description)}</span></span><span class="toolbox-tool-action">Otwórz</span></button>\`;
+    const primary = tools.filter(tool => primaryIds.has(tool.id));
+    const additionalGroups = content.toolbox.groups.map(group => {
+      const remaining = group.tools.filter(tool => !primaryIds.has(tool.id));
+      return remaining.length ? \`<section class="toolbox-group"><div class="toolbox-group-heading"><h2>\${esc(group.label)}</h2><p>\${esc(group.description)}</p></div><div class="toolbox-tool-grid">\${remaining.map(tile).join('')}</div></section>\` : '';
+    }).join('');
+    $('#toolbox-groups').innerHTML = \`<section class="toolbox-core"><h2>Zacznij od jednej z trzech prostych ram</h2><p>Wybierz tylko tę, która pasuje do problemu. Reszta to biblioteka dodatkowa — nie lista obowiązkowych metod.</p><div class="toolbox-tool-grid">\${primary.map(tile).join('')}</div></section><details class="toolbox-extra"><summary>Pozostałe narzędzia — biblioteka dodatkowa (\${tools.length-primary.length})</summary><div class="toolbox-groups">\${additionalGroups}</div></details>\`;
+    $('#toolbox-filter').innerHTML = \`<option value="all">\${esc(content.toolbox.allFilter)}</option>\${tools.map(tool => \`<option value="\${esc(tool.id)}">\${esc(tool.label)}</option>\`).join('')}\`;
     $('#toolbox-filter').value = toolFilter;
     renderToolEntries();
     renderToolWorkspace();
@@ -533,14 +540,30 @@
   }
 
   function downloadNotes() {
-    const lines = [content.hero.title, '', $('#final-sentence').textContent, '', 'Moje notatki z ćwiczeń:'];
+    const lines = [content.hero.title, '', $('#final-sentence').textContent, '', '## Aukcja uwagi'];
+    if (userState.fixed.length) lines.push('Zobowiązania nieprzesuwalne: ' + userState.fixed.join('; '));
+    lines.push('Mój wybór: ' + distributionText(userState.desired), 'Typowy tydzień: ' + distributionText(userState.current));
+    lines.push('', '## Decyzja o delegowaniu', 'Zadanie do oddania AI: ' + (userState.delegateOne || '—'), 'Pierwszy krok: ' + (userState.firstAction || '—'));
+    lines.push('', '## Końcowy eksperyment', 'Zadanie: ' + (userState.finalDelegate || userState.delegateOne || '—'), 'Co sprawdzam: ' + (userState.finalVerify || '—'), 'Kiedy / na co przeznaczę czas: ' + (userState.finalTime || '—'));
+    lines.push('', '## Moje notatki z ćwiczeń');
     Object.entries(userState.reflections).forEach(([id, answer]) => {
       const item = content.exercises.items.find(row => row.id === id);
       if (answer) lines.push('', item?.title || id, answer);
     });
     if (userState.devilAnswer) lines.push('', 'Adwokat diabła', userState.devilAnswer);
-    const blob = new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'});
-    const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'moja-karta-odzyskiwania-uwagi.txt'; link.click();
+    if (userState.toolEntries.length) {
+      lines.push('', '## Zapisane wpisy z Narzędziownika');
+      userState.toolEntries.forEach(entry => {
+        const tool = findTool(entry.toolId);
+        lines.push('', '### ' + entry.title + (tool ? ' (' + tool.label + ')' : ''));
+        (tool?.fields || []).forEach(field => {
+          const answer = entry.data?.[field.id];
+          if (String(answer || '').trim()) lines.push('- ' + field.label + ': ' + answer);
+        });
+      });
+    }
+    const blob = new Blob([lines.join('\\n')], {type:'text/plain;charset=utf-8'});
+    const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'moja-karta-produktywnosci-ai.txt'; link.click();
     URL.revokeObjectURL(link.href);
   }
 
