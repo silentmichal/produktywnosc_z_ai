@@ -481,7 +481,6 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.page.locator("#baseline-minutes").fill("10")
         self.page.locator("#baseline-quality").select_option("3")
         self.page.locator("#done-criteria").fill("Wynik zgodny z kryteriami.")
-        self.page.locator('[data-next="2"]').click()
         self.page.locator('[data-next="3"]').click()
         self.page.locator("#source-context").fill("Tylko dane fikcyjne.")
         self.page.locator("#task-constraints").fill("Nie używaj danych prawdziwych.")
