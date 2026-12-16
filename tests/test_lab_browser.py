@@ -280,6 +280,11 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.page.locator('[data-next="3"]').click()
         self.assertTrue(self.page.locator('[data-panel="4"]').is_visible())
         self.page.locator("#to-be").fill("FAQ → szkic AI → sprawdzenie przez człowieka")
+        self.page.locator("#copy-process-prompt").click()
+        process_prompt = self.page.evaluate("navigator.clipboard.readText()")
+        self.assertIn("AS-IS", process_prompt)
+        self.assertIn("FAQ → szkic AI", process_prompt)
+        self.assertIn("bez AI", process_prompt)
         self.page.locator('[data-next="4"]').click()
         self.assertTrue(self.page.locator('[data-panel="5"]').is_visible())
 
