@@ -68,7 +68,9 @@
     if(stage===3&&(!value('source-context')||!value('task-constraints')||!value('prompt-output')))return 'Dodaj kontekst i ograniczenia, a następnie zbuduj polecenie przed przejściem dalej.';
     if(stage===4){
       if(!value('ai-output'))return 'Wklej odpowiedź AI, aby móc ją ocenić.';
-      const unchecked=$$('[data-review]').filter(el=>!el.checked);
+      const timeFields=['ai-prep-minutes','ai-generation-minutes','ai-review-minutes','ai-fix-minutes'];
+      if(timeFields.some(id=>value(id)===''))return 'Wpisz rzeczywisty czas przygotowania, generowania, weryfikacji i poprawek. Jeśli dany etap trwał zero minut, wpisz 0.';
+      const unchecked=$('[data-review]').filter(el=>!el.checked);
       if(unchecked.length)return 'Przejdź przez całą listę kontroli. Jeśli punkt nie ma zastosowania, świadomie to uzasadnij.';
     }
     if(stage===5&&(!value('ai-quality')||!value('ai-ready')))return 'Oceń jakość wyniku i zdecyduj, czy jest gotowy do użycia.';
