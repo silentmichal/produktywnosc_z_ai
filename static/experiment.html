@@ -102,6 +102,11 @@
           <div class="actions inline-actions"><button type="button" class="button secondary" id="build-prompt">Zbuduj prompt</button><button type="button" class="button ghost" id="copy-prompt">Kopiuj prompt</button></div>
           <label>Gotowe polecenie do Twojego narzędzia AI<textarea id="prompt-output" rows="11" readonly placeholder="Kliknij „Zbuduj prompt”."></textarea></label>
           <div class="tip"><strong>Teraz przejdź do swojego AI:</strong> wklej polecenie, wygeneruj odpowiedź i wróć tutaj. Jeśli AI pyta o brakujące dane, nie dopowiadaj ich na siłę.</div>
+          <div class="toolchain-note">
+            <strong>Jak łączyć narzędzia bez dokładania chaosu?</strong>
+            <p><b>Źródło wiedzy</b> (np. Notion lub Drive) → <b>model AI</b> (np. ChatGPT, Claude, Gemini) → <b>Twoja weryfikacja</b> → <b>miejsce zapisu</b>. Automatyzację Make lub n8n dodaj dopiero wtedy, gdy ręczny proces jest powtarzalny i ma jasne reguły. Nie musisz łączyć wszystkiego od razu.</p>
+            <a href="/ai-tools.html">Zobacz katalog narzędzi i gotowe połączenia →</a>
+          </div>
           <div class="actions"><button type="button" class="button ghost" data-prev="2">Wstecz</button><button type="button" class="button primary" data-next="4">Mam odpowiedź AI</button></div>
         </section>
 
@@ -168,6 +173,16 @@
             <label>Data przeglądu<input id="review-date" type="date"></label>
           </div>
           <label>Co nadal musi pozostać pod Twoją kontrolą?<textarea id="human-boundary" rows="3" placeholder="Np. zatwierdzenie faktów, ceny i wysłanie wiadomości do klienta."></textarea></label>
+          <section class="partner-panel">
+            <p class="kicker">Opcjonalnie · Partner Postępu</p>
+            <h3>Nie musisz pilnować postępu samodzielnie.</h3>
+            <p>Przygotuj instrukcję dla asystenta AI, który pomoże Ci podsumować próby i zauważyć przeszkody. To prompt do skopiowania — nie tworzy automatycznie DOT-a, harmonogramu ani monitorowania.</p>
+            <div class="actions inline-actions">
+              <button type="button" class="button secondary" id="build-partner-prompt">Przygotuj instrukcję</button>
+              <button type="button" class="button ghost" id="copy-partner-prompt">Kopiuj instrukcję</button>
+            </div>
+            <label>Instrukcja dla Partnera Postępu<textarea id="partner-prompt" rows="8" readonly placeholder="Wygeneruj instrukcję na podstawie swojego eksperymentu."></textarea></label>
+          </section>
           <div class="actions inline-actions"><button type="button" class="button primary" id="download-report">Pobierz kompletną kartę (.md)</button><button type="button" class="button secondary" id="copy-report">Kopiuj podsumowanie</button></div>
           <div id="final-report" class="final-report" aria-live="polite"></div>
           <div class="actions"><button type="button" class="button ghost" data-prev="5">Wstecz</button><a class="button secondary" href="/">Wróć do warsztatu</a></div>
