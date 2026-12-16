@@ -34,7 +34,7 @@ class PersonalSystemTests(unittest.TestCase):
         page = self.client.get("/system.html").get_data(as_text=True)
         self.assertIn('Bez konta, bez wysyłania odpowiedzi do AI', page)
         self.assertIn('nie łączy kont ani nie zapisuje wyników', page)
-        self.assertIn('Kontrola człowieka', page)
+        self.assertIn('kontroli człowieka', page)
         script = self.client.get("/system.js").get_data(as_text=True)
         self.assertIn('localStorage', script)
         self.assertIn('cardMarkdown', script)
