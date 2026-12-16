@@ -131,3 +131,23 @@ W tej wersji `/system.html` jest **główną** drogą uczestnika. Pozostałe mod
 Zadbaj, żeby każdy uczestnik zakończył z jednym uproszczonym sposobem pracy, a nie listą 15 nowych aplikacji. Rozszerzony katalog `/ai-tools.html` pokazuj wyłącznie w momencie doboru rozwiązania.
 
 **Bramka jakości:** testy Python/Chromium oraz `node --check static/system.js`; ręczny pilotaż na 2–3 osobach nietechnicznych, w tym sprawdzenie jakości eksportu i zrozumienia różnicy między planem a rzeczywistą integracją. Nie scalać do `main` ani nie wdrażać produkcyjnie bez odbioru.
+
+
+### Nowe praktyki w sześciu etapach: praca mentalna i Partner Postępu
+
+Rozszerzenie zachowuje **sześć etapów i jeden główny rezultat** — nie tworzy dodatkowego obowiązkowego modułu ani konta użytkownika.
+
+- **Etap 2 (Środowisko):** przycisk „Kopiuj instrukcję dla asystentów” tworzy na podstawie wybranego centrum wiedzy i trzech obszarów tekst „START TUTAJ”. Wskazuje reguły kategorii, skrzynkę wejściową, kontrolę duplikatów, źródeł, zapisu i uprawnień. **Nie zapisuje niczego sam w Notion**.
+- **Etap 3 (Rytuał):** opcjonalny reset 60 sekund (odwrócenie uwagi od ekranu, zmiana pozycji, spokojny naturalny oddech), refleksja „czego potrzebuję?”, własna granica odpoczynku. Zaznaczenie wykonania resetu jest wyłącznie ręczne; timer nie przyznaje „sukcesu” automatycznie.
+- **Etap 5 (AI):** opcjonalny „Partner Postępu”: brak, zwykła rozmowa z asystentem albo DOT (o ile dostępny). Użytkownik wybiera częstotliwość i kopiuje kontekstową instrukcję zawierającą cel, problem, własne granice, sposób feedbacku i zasady kontroli. Sam wybór DOT **nie tworzy dot, nie uruchamia harmonogramu, nie łączy kont i nie daje uprawnień**.
+- **Etap 6 (Karta):** notatka końcowa uwzględnia reset (tylko jeśli faktycznie zaznaczony), granicę odpoczynku, wybrany wariant Partnera Postępu oraz pełną instrukcję „START TUTAJ”; jeśli uczestnik włączył Partnera, zawiera także instrukcję do jego uruchomienia.
+
+**Wspólne zasady bezpieczeństwa:** żadnych automatycznych pochwał, domyślania się wykonanej pracy, monitorowania po godzinach ani wysyłania wiadomości bez wyraźnej zgody. Jeżeli użytkownik chce proaktywnych przeglądów w DOT, musi skonfigurować je osobno i zatwierdzić harmonogram, źródła danych oraz uprawnienia.
+
+Oficjalne materiały OpenAI:
+- [Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) — konfiguracja, harmonogram, uprawnienia i dostępność.
+- [Dots privacy, security, and safety FAQs](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs) — kontrola dostępu i zasad działań.
+
+**Sugerowany przebieg warsztatu:** w etapie 2 pokaż na fikcyjnym przykładzie reguły „START TUTAJ” (2 min), w etapie 3 przeprowadź reset (1 min), a w etapie 5 skopiuj prompt Partnera (3 min). DOT pokazuj jako **wariant rozszerzony**, nie wymaganie dla każdego uczestnika.
+
+Testy: `python -m unittest discover -s tests -v` i `node --check static/system.js`. Nadal wymagany pilotaż na 2–3 osobach nietechnicznych, w tym sprawdzenie, czy odróżniają **kopiowanie instrukcji** od **wykonania operacji w Notion / utworzenia DOT**.
