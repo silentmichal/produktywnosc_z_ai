@@ -556,6 +556,43 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.page.screenshot(path=str(ARTIFACTS / "evidence-mobile.png"), full_page=True)
 
 
+    def test_workshop_export_includes_auction_first_step_and_toolbox_entries(self):
+        self.page.goto(f"{self.base}/")
+        state = {
+            "fixed": ["Sen i podstawowe potrzeby"],
+            "desired": {"relacje": 3, "zdrowie": 2, "odpoczynek": 2, "praca": 2, "obowiazki": 1, "rozwoj": 0},
+            "current": {"relacje": 1, "zdrowie": 1, "odpoczynek": 1, "praca": 4, "obowiazki": 2, "rozwoj": 1},
+            "reflections": {"woop": "Jeśli zabraknie czasu, ograniczę zakres."},
+            "devilAnswer": "Czy to zadanie rzeczywiście musi być zrobione dziś?",
+            "delegateOne": "Przygotowanie szkicu odpowiedzi",
+            "firstAction": "Otworzę plik z FAQ i wybiorę trzy fakty.",
+            "finalDelegate": "Pierwszy szkic odpowiedzi",
+            "finalVerify": "Fakty i ton",
+            "finalTime": "Czas z rodziną",
+            "toolEntries": [{
+                "id": "test-pdca",
+                "toolId": "pdca",
+                "title": "Uproszczenie raportu",
+                "data": {"plan": "Skrócić przygotowanie raportu", "do": "Przetestować szablon", "check": "Czas spadł o 5 minut", "act": "Powtórzyć test"},
+                "updatedAt": "2026-12-16T10:00:00Z"
+            }]
+        }
+        self.page.evaluate("(state) => localStorage.setItem('navi-attention-workshop-v1', JSON.stringify(state))", state)
+        self.page.reload()
+        self.page.locator(".extras-nav summary").click()
+        self.page.locator('button[data-view-target="commit"]').click()
+        with self.page.expect_download() as download_info:
+            self.page.locator("#download-notes").click()
+        download = download_info.value
+        target = ARTIFACTS / "workshop-complete-card.txt"
+        download.save_as(str(target))
+        report = target.read_text(encoding="utf-8")
+        self.assertIn("Aukcja uwagi", report)
+        self.assertIn("Pierwszy krok: Otworzę plik z FAQ", report)
+        self.assertIn("Uproszczenie raportu", report)
+        self.assertIn("Skrócić przygotowanie raportu", report)
+        self.assertIn("Czas z rodziną", report)
+
     def test_workslop_and_woop_sources_are_searchable(self):
         self.page.goto(f"{self.base}/evidence.html")
         self.page.locator(".study").first.wait_for(state="visible")
