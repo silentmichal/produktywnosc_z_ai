@@ -151,3 +151,18 @@ Oficjalne materiały OpenAI:
 **Sugerowany przebieg warsztatu:** w etapie 2 pokaż na fikcyjnym przykładzie reguły „START TUTAJ” (2 min), w etapie 3 przeprowadź reset (1 min), a w etapie 5 skopiuj prompt Partnera (3 min). DOT pokazuj jako **wariant rozszerzony**, nie wymaganie dla każdego uczestnika.
 
 Testy: `python -m unittest discover -s tests -v` i `node --check static/system.js`. Nadal wymagany pilotaż na 2–3 osobach nietechnicznych, w tym sprawdzenie, czy odróżniają **kopiowanie instrukcji** od **wykonania operacji w Notion / utworzenia DOT**.
+
+
+## Badania naukowe — rzetelne uzasadnienie ćwiczeń
+
+**Biblioteka:** `/evidence.html` · dane: `static/content/evidence.json` · metodyka i scenariusze dla trenera: [docs/BADANIA_NAUKOWE.md](docs/BADANIA_NAUKOWE.md).
+
+- 9 źródłowych publikacji / raportów (Noy i Zhang; Brynjolfsson i in.; Dell’Acqua i in.; Lee i in.; METR; Albulescu i in.; Harkin i in.; Gollwitzer i Sheeran; Wu i in.).
+- Każda karta zawiera: autorów, rok, publikację, grupę badaną, wynik w odpowiednich jednostkach, ograniczenia, ćwiczenie, pytanie do uczestnika i link do źródła.
+- Podpowiedzi naukowe zostały umieszczone jako **zwijane, opcjonalne bloki** w istniejących etapach `/system.html`. Nie zwiększamy liczby obowiązkowych ekranów.
+- W etapie środowiska jawnie zaznaczamy, że **trzy foldery to uproszczenie projektowe**, a nie twierdzenie o naukowo optymalnej liczbie folderów.
+- Wszystkie podane liczby odnoszą się do badanych zadań i prób. Badania nie weryfikują naszej aplikacji, modułu DOT ani skuteczności konkretnego 60-sekundowego resetu.
+
+**Dwie korekty względem wcześniejszych materiałów:** (a) ostateczny artykuł Brynjolfsson i in. w `Quarterly Journal of Economics` (2025) podaje **5172** pracowników i około **15%**, podczas gdy starszy working paper podawał 5179 i około 14%; (b) badanie Dell’Acqua i in. ma właściwy rok publikacji **2026**, a wartość 19% dotyczy mniejszego prawdopodobieństwa poprawnej odpowiedzi w badanym zadaniu poza możliwościami AI, nie 19 punktów procentowych.
+
+Weryfikacja: `python -m unittest discover -s tests -v` i `node --check static/evidence.js`; wyszukiwarka, odnośniki, rozwijane karty oraz widok mobilny są również sprawdzane w Chromium.
