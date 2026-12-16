@@ -8,7 +8,7 @@
   },
   "insight": {
     "title": "Zacznij od tego, na co chcesz odzyskać czas",
-    "text": "W analizie komentarzy 135 osób (możliwość wielokrotnego wskazania; średnio 2,2 potrzeby na osobę) planowanie, kalendarz i przypomnienia wskazało 43 respondentów (32%), social media, treści i marka osobista — 40 (30%), pocztę e-mail — 30 (22%), a dokumenty i administrację — 30 (22%). To opis tej konkretnej grupy, nie reprezentatywny ranking całej populacji."
+    "text": "W zebranych wskazaniach najczęściej pojawiały się planowanie, kalendarz i przypomnienia (43 wskazania). Wskazywano też tworzenie treści (40), pocztę i dokumenty (po 30). To liczby wskazań, nie odsetki uczestników; w tym materiale nie podano liczby osób, które odpowiedziały, ani zasad zbierania odpowiedzi. Dlatego traktuj je jako sygnał do rozmowy, a nie reprezentatywny pomiar. Zacznij od siebie: na co chcesz odzyskać czas i uwagę? Potem wybierz jedno powtarzalne zadanie do sprawdzenia z AI."
   },
   "poll": {
     "title": "Co najbardziej chcesz oddać AI?",
@@ -799,5 +799,5 @@
     "sentence": "Przez tydzień oddaję AI {delegate}, sam sprawdzam {verify}, a odzyskany czas przeznaczam na {time}.",
     "close": "Nie musisz przebudowywać całego życia. Wystarczy jeden dobrze wybrany eksperyment."
   },
-  "contentVersion": "3"
+  "contentVersion": 4
 }
