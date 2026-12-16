@@ -18,14 +18,20 @@
     <a class="wordmark" href="/" aria-label="NAVI, strona główna"><span class="wordmark-mark">N</span><span id="brand-name">NAVI / WARSZTAT</span></a>
     <nav class="main-nav" aria-label="Nawigacja warsztatu">
       <button class="nav-tab active" data-view-target="overview">Start</button>
-      <button class="nav-tab" data-view-target="foundation">Jak zaczynamy</button>
-      <button class="nav-tab" data-view-target="toolbox">Narzędzia</button>
-      <button class="nav-tab" data-view-target="auction">Odzyskaj uwagę</button>
-      <button class="nav-tab" data-view-target="plans">Przetestuj plan</button>
-      <button class="nav-tab" data-view-target="delegate">Oddaj zadanie</button>
-      <button class="nav-tab" data-view-target="commit">Mój eksperyment</button>
-      <a class="nav-tab" href="/lab.html" style="text-decoration:none">Laboratorium 2027</a>
-      <a class="nav-tab" href="/ai-tools.html" style="text-decoration:none">Ekosystem AI</a>
+      <a class="nav-tab nav-primary" href="/system.html">Mój system · 6 etapów</a>
+      <details class="extras-nav">
+        <summary>Ćwiczenia i materiały dodatkowe</summary>
+        <div class="extras-panel">
+          <button class="nav-tab" data-view-target="foundation">Jak zaczynamy</button>
+          <button class="nav-tab" data-view-target="toolbox">Narzędziownik</button>
+          <button class="nav-tab" data-view-target="auction">Aukcja uwagi</button>
+          <button class="nav-tab" data-view-target="plans">Pojedynek planistów</button>
+          <button class="nav-tab" data-view-target="delegate">Delegowanie zadania</button>
+          <button class="nav-tab" data-view-target="commit">Eksperyment</button>
+          <a class="nav-tab" href="/lab.html">Mikrostart i priorytety</a>
+          <a class="nav-tab" href="/ai-tools.html">Katalog narzędzi AI</a>
+        </div>
+      </details>
     </nav>
     <a class="admin-link" href="/admin">Admin</a>
   </header>
@@ -40,9 +46,8 @@
           <h1 id="hero-title"></h1>
           <p class="hero-subtitle" id="hero-subtitle"></p>
           <div class="hero-actions">
-            <button class="button button-primary" data-view-target="auction">Zacznij od aukcji</button>
-            <a class="button button-outline" href="/lab.html">Od chaosu do działania →</a>
-            <a class="button button-outline" href="/ai-tools.html">Dobierz narzędzia AI →</a>
+            <a class="button button-primary" href="/system.html">Zbuduj mój system produktywności →</a>
+            <button class="button button-outline" data-view-target="auction">Ćwiczenie: aukcja uwagi</button>
             <span class="duration"><span class="duration-dot"></span><span id="hero-duration"></span></span>
           </div>
         </div>
@@ -52,6 +57,15 @@
           <span class="orbit-label label-one">wybór</span><span class="orbit-label label-two">czas</span><span class="orbit-label label-three">energia</span>
         </div>
       </div>
+
+      <section class="system-start" aria-label="Główna droga uczestnika">
+        <div>
+          <p class="eyebrow">Główna ścieżka — 6 kroków</p>
+          <h2>Wizja → Środowisko → Rytuały → Proces → AI → 7 dni</h2>
+          <p>Uzupełnisz jedną kartę osobistego systemu. Pozostałe ćwiczenia i narzędzia są opcjonalne — wybierzesz je dopiero wtedy, gdy pomogą rozwiązać konkretny problem.</p>
+        </div>
+        <a class="button button-primary" href="/system.html">Rozpocznij 6 etapów →</a>
+      </section>
 
       <div class="insight-card">
         <div class="insight-icon" aria-hidden="true">↗</div>
