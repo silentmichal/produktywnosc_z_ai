@@ -260,6 +260,104 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.assertGreaterEqual(self.page.locator(".workflow-card").count(), 1)
         self.page.screenshot(path=str(ARTIFACTS / "catalog-mobile.png"), full_page=True)
 
+    def test_personal_system_complete_flow_and_export(self):
+        self.page.goto(f"{self.base}/system.html")
+        self.assertTrue(self.page.locator('[data-step="6"]').is_disabled())
+        self.page.locator('[data-next="1"]').click()
+        self.assertIn("osiągnąć", self.page.locator("#feedback").inner_text())
+
+        self.page.locator("#example-button").click()
+        self.page.locator('[data-next="1"]').click()
+        self.assertTrue(self.page.locator('[data-panel="2"]').is_visible())
+        self.assertEqual(self.page.locator("#hub").input_value(), "Notion")
+        self.assertIn("Praca", self.page.locator("#preview-area-1").inner_text())
+
+        self.page.locator("#area1").fill("Zawód")
+        self.assertIn("Zawód", self.page.locator("#preview-area-1").inner_text())
+        self.page.locator('[data-next="2"]').click()
+        self.assertTrue(self.page.locator('[data-panel="3"]').is_visible())
+
+        self.page.locator('[data-next="3"]').click()
+        self.assertTrue(self.page.locator('[data-panel="4"]').is_visible())
+        self.page.locator("#to-be").fill("FAQ → szkic AI → sprawdzenie przez człowieka")
+        self.page.locator('[data-next="4"]').click()
+        self.assertTrue(self.page.locator('[data-panel="5"]').is_visible())
+
+        self.page.get_by_role("radio", name="Poziom 2").check()
+        self.assertIn("odczytu, zapisu", self.page.locator("#mode-explainer").inner_text())
+        self.page.locator('[data-next="5"]').click()
+        self.assertTrue(self.page.locator('[data-panel="6"]').is_visible())
+        self.assertIn("Karta zawiera wszystkie", self.page.locator("#ready-state").inner_text())
+        self.assertIn("Zawód / Dom", self.page.locator("#summary-content").inner_text())
+        self.assertIn("FAQ → szkic AI", self.page.locator("#summary-content").inner_text())
+        self.page.screenshot(path=str(ARTIFACTS / "system-complete-desktop.png"), full_page=True)
+
+        with self.page.expect_download() as data:
+            self.page.locator("#download-txt").click()
+        download = data.value
+        self.assertTrue(download.suggested_filename.endswith(".txt"))
+        card = Path(download.path()).read_text(encoding="utf-8")
+        self.assertIn("FAQ → szkic AI", card)
+        self.assertIn("Zawód / Dom", card)
+        self.assertIn("Sprawdzę", card)
+
+        with self.page.expect_download() as data_md:
+            self.page.locator("#download-md").click()
+        markdown = Path(data_md.value.path()).read_text(encoding="utf-8")
+        self.assertIn("## 06 · Mój eksperyment 7 dni", markdown)
+
+        self.page.reload()
+        self.assertTrue(self.page.locator('[data-panel="6"]').is_visible())
+        self.assertIn("Zawód / Dom", self.page.locator("#summary-content").inner_text())
+        self.page.once("dialog", lambda dialog: dialog.accept())
+        self.page.locator("#clear-system").click()
+        self.assertTrue(self.page.locator('[data-panel="1"]').is_visible())
+        self.assertEqual(self.page.locator("#goal").input_value(), "")
+        self.assertTrue(self.page.locator('[data-step="6"]').is_disabled())
+
+    def test_personal_system_validation_and_draft_behavior(self):
+        self.page.goto(f"{self.base}/system.html")
+        self.page.locator("#goal").fill("Jeden cel")
+        self.page.locator("#problem").fill("Jeden problem")
+        self.page.locator('[data-next="1"]').click()
+        self.page.locator("#area1").fill("Dom")
+        self.page.locator("#area2").fill("Dom")
+        self.page.locator("#hub").select_option("Notion")
+        self.page.locator('[data-next="2"]').click()
+        self.assertIn("różne nazwy", self.page.locator("#feedback").inner_text())
+        self.page.locator("#area1").fill("Praca")
+        self.page.locator('[data-next="2"]').click()
+        self.page.locator("#morning").fill("Jeden priorytet")
+        self.page.locator('[data-next="3"]').click()
+        self.assertIn("zakończenie dnia", self.page.locator("#feedback").inner_text())
+        self.assertTrue(self.page.locator('[data-panel="3"]').is_visible())
+
+    def test_personal_system_mobile_responsiveness(self):
+        self.context.close()
+        self.context = self.browser.new_context(
+            viewport={"width": 390, "height": 844},
+            is_mobile=True, has_touch=True, device_scale_factor=2,
+            accept_downloads=True
+        )
+        self.page = self.context.new_page()
+        self.errors = []
+        self.page.on("pageerror", lambda error: self.errors.append(str(error)))
+        self.page.goto(f"{self.base}/system.html")
+        self.assertTrue(self.page.locator("#goal").is_visible())
+        self.assertTrue(
+            self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"),
+            "Personal system mobile first step has horizontal overflow"
+        )
+        self.page.locator("#example-button").click()
+        for step in range(1, 6):
+            self.page.locator(f'[data-next="{step}"]').click()
+        self.assertTrue(self.page.locator('[data-panel="6"]').is_visible())
+        self.assertTrue(
+            self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"),
+            "Personal system mobile summary has horizontal overflow"
+        )
+        self.page.screenshot(path=str(ARTIFACTS / "system-complete-mobile.png"), full_page=True)
+
     def test_mobile_viewport_has_no_horizontal_overflow(self):
         self.context.close()
         self.context = self.browser.new_context(
