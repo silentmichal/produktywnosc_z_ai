@@ -84,7 +84,7 @@
     setText('hero-eyebrow', content.hero.eyebrow);
     const heroTitle = document.getElementById('hero-title');
     const safeTitle = esc(content.hero.title);
-    heroTitle.innerHTML = safeTitle.replace(/odzyskać uwagę/gi, '<mark>$&</mark>');
+    heroTitle.innerHTML = safeTitle.replace(/odzyskaj uwagę/gi, '<mark>safeTitle.replace(/odzyskać uwagę/gi, '<mark>$&</mark>')</mark>');
     setText('hero-subtitle', content.hero.subtitle);
     setText('hero-duration', content.hero.duration);
     setText('insight-title', content.insight.title);
