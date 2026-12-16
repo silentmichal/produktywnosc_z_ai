@@ -9,6 +9,18 @@ import app as project
 
 
 class ApiIntegrityTests(unittest.TestCase):
+    def test_workshop_api_returns_current_json_with_revision(self):
+        client = project.app.test_client()
+        response = client.get("/api/workshop")
+        self.assertEqual(response.status_code, 200)
+        payload = response.get_json()
+        self.assertIsInstance(payload, dict)
+        self.assertIn("hero", payload["content"])
+        self.assertEqual(payload["contentVersion"], int(project._read_default()["contentVersion"]))
+        static_response = client.get("/content/default.json")
+        self.assertEqual(static_response.status_code, 200)
+        self.assertIsInstance(static_response.get_json(), dict)
+
     def test_non_object_json_returns_400(self):
         with patch.object(project, 'ADMIN_ENABLED', True), patch.object(project, 'ADMIN_PASSWORD', 'test'):
             client = project.app.test_client()
