@@ -160,7 +160,7 @@
         'Granica odpowiedzialności człowieka: '+value('human-boundary'),
         '',
         'Po siedmiu dniach przygotuj krótkie podsumowanie: liczba prób, czas całkowity, jakość, błędy, wnioski oraz decyzja: utrzymać, poprawić czy zakończyć.'
-      ].join('\\n');
+      ].join('\n');
       $('#partner-prompt').value=prompt;save();showStatus('Instrukcja gotowa. Skopiuj ją do wybranego asystenta AI.');
     });
     $('#copy-partner-prompt').addEventListener('click',()=>copyText(value('partner-prompt')||'Najpierw kliknij „Przygotuj instrukcję”.'));
