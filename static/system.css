@@ -121,3 +121,27 @@ button{cursor:pointer}
 .ai-helper .button{flex-shrink:0}
 @media(max-width:700px){.ai-helper{flex-direction:column;align-items:stretch}.ai-helper .button{width:100%}}
 @media print{.ai-helper{display:none!important}}
+
+/* Integrated optional practices: mental reset, knowledge governance and progress partner. */
+.practice-card{margin-top:22px;padding:21px 22px;border:1px solid #cfe4d6;border-radius:14px;background:#f5faf6}
+.practice-card h3{margin:5px 0 9px;font-size:1.14rem;letter-spacing:-.025em}
+.practice-card p{margin:0 0 14px;font-size:.85rem;color:#526b5d;line-height:1.6}
+.practice-heading{margin-bottom:8px}
+.micro-tag{display:inline-block;font-size:.69rem;letter-spacing:.09em;text-transform:uppercase;font-weight:850;color:var(--dark)}
+.practice-card .button{margin-top:14px}
+.mini-preview{border:1px solid #c7ddcf;background:white;border-radius:10px;padding:13px 15px;font-size:.84rem;color:#315645;overflow-wrap:anywhere}
+.reset-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:7px 0 0}
+.reset-clock{font-size:2.1rem;line-height:1.2;font-weight:850;letter-spacing:-.05em;min-width:100px;font-variant-numeric:tabular-nums}
+.reset-row .button{margin-top:0}
+.checkline{display:flex!important;align-items:center;gap:11px;margin:17px 0 0!important;font-size:.83rem!important;cursor:pointer}
+.checkline input{width:19px;height:19px;accent-color:var(--green)}
+.partner-options{margin:14px 0 0;padding:0;border:0;display:grid;gap:8px}
+.partner-options legend{font-size:.83rem;font-weight:800;margin-bottom:9px}
+.partner-options label{display:flex;align-items:center;gap:11px;border:1px solid var(--edge);border-radius:9px;padding:11px 13px;background:white;cursor:pointer;margin:0!important;font-size:.83rem!important}
+.partner-options label:has(input:checked){background:#e5f5eb;border-color:#9ed4b1}
+.partner-options input{width:18px;height:18px;accent-color:var(--green);flex:0 0 auto;margin:0}
+.partner-setup{border-top:1px solid #d6e9dc;margin-top:20px;padding-top:7px}
+.partner-setup .fine-print{margin:10px 0 7px;font-size:.78rem}
+.partner-setup .help-link{font-size:.78rem;font-weight:750;color:var(--dark);text-underline-offset:3px}
+@media(max-width:650px){.practice-card{padding:18px 15px}.reset-row{align-items:stretch}.reset-clock{width:100%}.reset-row .button{flex:1 1 auto}.partner-setup .button,.practice-card>.button{width:100%}}
+@media print{.practice-card{display:none!important}}
