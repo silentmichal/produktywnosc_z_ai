@@ -145,3 +145,12 @@ button{cursor:pointer}
 .partner-setup .help-link{font-size:.78rem;font-weight:750;color:var(--dark);text-underline-offset:3px}
 @media(max-width:650px){.practice-card{padding:18px 15px}.reset-row{align-items:stretch}.reset-clock{width:100%}.reset-row .button{flex:1 1 auto}.partner-setup .button,.practice-card>.button{width:100%}}
 @media print{.practice-card{display:none!important}}
+
+/* Research is an optional expansion within the existing six-stage journey. */
+.evidence-inline{border:1px solid #d6e5d7;background:#f8faf8;border-radius:11px;margin:17px 0 0;padding:0}
+.evidence-inline summary{cursor:pointer;padding:12px 15px;font-weight:770;font-size:.81rem;color:#255a43;list-style-position:inside}
+.evidence-inline[open] summary{border-bottom:1px solid #e1ebe2}
+.evidence-inline p{font-size:.82rem;line-height:1.55;color:#526859;padding:0 15px 13px;margin:12px 0 0}
+.evidence-inline a,.research-caveat a{color:var(--green);font-weight:750;text-underline-offset:3px}
+.research-caveat{font-size:.78rem;color:#6b756d;margin:15px 0 0}
+@media print{.evidence-inline,.research-caveat{display:none!important}}
