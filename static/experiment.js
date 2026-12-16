@@ -65,7 +65,7 @@
       if(value('risk-level')==='red'&&!value('risk-confirm'))return 'Najpierw przenieś zadanie na dane testowe / zatwierdzone środowisko i potwierdź zabezpieczenia.';
     }
     if(stage===2&&(!Number(value('baseline-minutes'))||!value('baseline-quality')||!value('done-criteria')))return 'Zapisz czas bez AI, jakość obecnego wyniku i kryteria dobrej pracy.';
-    if(stage===3&&(!value('source-context')||!value('task-constraints')))return 'Dodaj kontekst oraz ograniczenia. Nie każ AI zgadywać.';
+    if(stage===3&&(!value('source-context')||!value('task-constraints')||!value('prompt-output')))return 'Dodaj kontekst i ograniczenia, a następnie zbuduj polecenie przed przejściem dalej.';
     if(stage===4){
       if(!value('ai-output'))return 'Wklej odpowiedź AI, aby móc ją ocenić.';
       const unchecked=$$('[data-review]').filter(el=>!el.checked);
