@@ -59,11 +59,11 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         saved = []
         def content_api(route):
             if route.request.method == 'GET':
-                route.fulfill(json={'content': content, 'storage': 'local', 'stale': False, 'savedVersion': 2, 'defaultVersion': 2})
+                route.fulfill(json={'content': content, 'storage': 'local', 'stale': False, 'savedVersion': 3, 'defaultVersion': 3})
             else:
                 payload = route.request.post_data_json
                 saved.append(payload['content'])
-                route.fulfill(json={'content': payload['content'], 'storage': 'local', 'stale': False, 'savedVersion': 2, 'defaultVersion': 2})
+                route.fulfill(json={'content': payload['content'], 'storage': 'local', 'stale': False, 'savedVersion': 3, 'defaultVersion': 3})
         self.page.route('**/api/admin/content', content_api)
         self.page.goto(f'{self.base}/admin')
         self.page.locator('#facilitator-guide').wait_for(state='visible')
