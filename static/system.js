@@ -213,14 +213,37 @@
     show('Karta została przygotowana do pobrania na Twoje urządzenie.');
   }
 
-  async function copyCard() {
-    pull();persist();
-    const text=cardMarkdown();
+  async function copyText(text,message) {
     try {
       if (!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(text);
-      show('Skopiowano kartę. Przed przekazaniem jej do innych aplikacji sprawdź informacje prywatne.');
+      show(message);
     } catch (_error) {window.prompt('Zaznacz i skopiuj tekst:',text);}
+  }
+
+  async function copyCard() {
+    pull();persist();
+    await copyText(cardMarkdown(),'Skopiowano kartę. Sprawdź informacje prywatne przed przekazaniem jej do innych aplikacji.');
+  }
+
+  function buildProcessPrompt() {
+    return [
+      'Jesteś konsultantem usprawniania prostych procesów, a nie sprzedawcą narzędzi AI.',
+      'Pomóż mi ulepszyć JEDEN rzeczywisty proces. Nie zakładaj, że znam automatyzację ani że mam płatne integracje.',
+      '',
+      'Mój cel: '+(trimmed(state.goal)||'do ustalenia'),
+      'Mój problem: '+(trimmed(state.problem)||'do ustalenia'),
+      'AS-IS (dzisiaj): '+(trimmed(state.asIs)||'do ustalenia'),
+      'TO-BE (moja propozycja): '+(trimmed(state.toBe)||'do ustalenia'),
+      'Wąskie gardło: '+(trimmed(state.bottleneck)||'do ustalenia'),
+      'Co sprawdza człowiek: '+(trimmed(state.humanCheck)||'do ustalenia'),
+      '',
+      '1. Wypisz możliwe kroki niepotrzebne i brakujące informacje.',
+      '2. Zaproponuj trzy warianty: A) bez AI, B) z AI używanym ręcznie, C) z integracją/automatyzacją (tylko jako opcja).',
+      '3. Porównaj potrzebne kompetencje, koszty utrzymania, ryzyka i wymagane uprawnienia bez wymyślania cen.',
+      '4. Wskaż NAJPROSTSZY wariant do przetestowania w ciągu 7 dni i jak zmierzyć rezultat.',
+      '5. Nie wykonuj akcji, nie wysyłaj wiadomości i nie zakładaj, że moje narzędzia są ze sobą połączone.'
+    ].join('\\n');
   }
 
   const SAMPLE = {
@@ -273,6 +296,10 @@
     $('#download-md').addEventListener('click',()=>download('md'));
     $('#print-card').addEventListener('click',()=>{pull();persist();refresh();window.print();});
     $('#copy-card').addEventListener('click',copyCard);
+    $('#copy-process-prompt').addEventListener('click',()=>{
+      pull();persist();
+      copyText(buildProcessPrompt(),'Prompt do analizy procesu został skopiowany. Nie wysłano żadnych danych do AI.');
+    });
   }
 
   readSaved();
