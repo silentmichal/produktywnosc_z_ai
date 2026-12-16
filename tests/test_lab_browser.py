@@ -429,7 +429,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
     def test_evidence_library_filters_sources_and_mobile(self):
         self.page.goto(f"{self.base}/evidence.html")
         self.page.locator(".study").first.wait_for(state="visible")
-        self.assertEqual(self.page.locator(".study").count(), 9)
+        self.assertEqual(self.page.locator(".study").count(), 11)
         self.assertIn("Źródła pierwotne", self.page.locator(".hero").inner_text())
 
         self.page.locator("#group").select_option("Mental i regeneracja")
@@ -467,6 +467,21 @@ class ProductivityLabBrowserTests(unittest.TestCase):
             "Evidence library should not overflow on a 390px mobile viewport"
         )
         self.page.screenshot(path=str(ARTIFACTS / "evidence-mobile.png"), full_page=True)
+
+
+    def test_workslop_and_woop_sources_are_searchable(self):
+        self.page.goto(f"{self.base}/evidence.html")
+        self.page.locator(".study").first.wait_for(state="visible")
+        self.page.locator("#search").fill("workslop")
+        self.assertEqual(self.page.locator(".study").count(), 1)
+        self.assertIn("1 150", self.page.locator(".study").first.inner_text())
+        self.page.locator("#search").fill("WOOP")
+        self.assertEqual(self.page.locator(".study").count(), 1)
+        self.assertIn("g = 0,336", self.page.locator(".study").first.inner_text())
+        self.page.locator("#search").fill("METR")
+        self.page.locator(".study").first.locator("summary").click()
+        self.assertIn("2026", self.page.locator(".study").first.inner_text())
+        self.assertIn("słaby", self.page.locator(".study").first.inner_text().lower())
 
     def test_mobile_viewport_has_no_horizontal_overflow(self):
         self.context.close()
