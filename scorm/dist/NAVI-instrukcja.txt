@@ -1,0 +1,29 @@
+NAVI  /  ODZYSKAJ UWAGĘ
+Produktywność z AI • instrukcja dla administratora i prowadzącego
+
+IMPORT
+Wybierz jedną paczkę ZIP. Dla Moodle użyj SCORM 1.2. W systemie zgodnym z SCORM 2004 4th Edition możesz wybrać drugi wariant. Wgraj cały plik jako aktywność SCORM. Nie rozpakowuj go i nie zagnieżdżaj w kolejnym archiwum. Zasób ma jeden SCO, uruchamiany przez index.html. Otwórz go w dużym oknie lub w pełnej szerokości. Jeśli platforma narzuca dodatkową nawigację, warto ją ukryć. Zezwól na obsługę JavaScript, pamięć przeglądarki i pobieranie plików z ramki kursu. Kurs nie potrzebuje konta u dostawcy AI. Linki w bibliografii są opcjonalne.
+
+ZALICZENIE
+Test na ekranie 30 ma 10 pytań po 10 punktów. Próg wynosi 80/100. Ćwiczenia, kolejność ekranów i przeglądy po 7 i 30 dniach są dobrowolne. Próby w obrębie kursu można ponawiać. Liczy się najwyższy wynik. Do raportowania zaliczenia w LMS wybierz status „passed” lub próg 80%, nie sam fakt ukończenia. W wersji 1.2 raportowany jest lesson_status incomplete / failed / passed. W wersji 2004 wysłanie testu kończy podejście (completed), a success_status rozróżnia failed i passed. W przeglądzie lub podglądzie LMS wynik nie jest nadpisywany. Nowa próba uruchomiona przez LMS może mieć własny stan.
+
+PRÓBA ODBIORCZA
+1. Uruchom kurs jako uczestnik. Na dole w trybie LMS powinien pojawić się napis SCORM i wersja. Tryb lokalny oznacza brak połączenia z platformą.
+2. Wybierz kilka odpowiedzi na ekranie 30, zakończ sesję przez menu „?” i wznów to samo podejście. Sprawdź ekran i odpowiedzi.
+3. Prześlij wynik poniżej 80%, a następnie popraw go. Zweryfikuj wynik w dzienniku ocen i zachowanie statusu. Sprawdź również pobranie karty i pliku kalendarza na koncie kursanta.
+4. Kurs przekazuje wynik całego testu. Odpowiedzi są częścią stanu wznowienia, bez osobnych raportów cmi.interactions. Sesja mierzy czas od uruchomienia kursu do zakończenia. Przy wznawianiu po zaliczeniu obowiązują ustawienia LMS.
+
+PRYWATNOŚĆ I MATERIAŁY
+Notatki i pomiary pozostają w pamięci lokalnej danej przeglądarki i nie są przenoszone przez SCORM. Na urządzeniu współdzielonym użyj danych fikcyjnych, pobierz kartę do prywatnego miejsca i wyczyść notatki w menu „?”. Jeśli przeglądarka blokuje pamięć, zapisz kartę przed zamknięciem. Karta zawiera wpisy w postaci niezaszyfrowanej. Przeglądy po 7 i 30 dniach można wykonać w karcie poza platformą. Otwórz plik w przeglądarce i zapisz nową kopię po wpisaniu wyników. Zmiany w karcie nie są przesyłane do LMS. Plik ICS dodaje dwa wydarzenia po imporcie do kalendarza. Kurs nie wysyła przypomnień i nie łączy się sam z AI.
+
+WARSZTAT Z GRUPĄ • 105 MINUT
+0–10 min · Każdy wybiera jeden proces. Zbierz wskazania grupy ustnie albo przez ankietę w LMS. Ustal, co liczy się jako błąd.
+10–25 min · Aukcja uwagi. Poproś o omówienie w parach jednej różnicy, bez ujawniania prywatnych szczegółów. Wykonaj pierwszy krok.
+25–40 min · Wybierz WOOP i jedno z pozostałych ćwiczeń planowania. Zapytaj, co stanie się w trudniejszym dniu.
+40–55 min · Pokaż fikcyjne zapytanie i zbuduj z grupą polecenie. Wskaż osobę, która może zatwierdzić wynik.
+55–75 min · Podziel grupę na pięć zespołów, po jednym na przypadek. Każdy wskazuje błąd, źródło i korektę. Porównajcie wnioski.
+75–90 min · Wybierzcie formularz, policzcie bilans czasu i zapiszcie warunek zatrzymania próby.
+90–105 min · Test, omówienie błędów, pobranie karty i wpisanie terminów. Spotkanie kontrolne po tygodniu zaplanuj osobno. Zapytaj o czas netto, jakość i jedną decyzję. Po miesiącu porównaj dwa podobne tygodnie. Nie zbieraj prywatnych kart bez uzasadnienia.
+
+EDYCJA
+W paczce znajdują się czytelne pliki kursu HTML, CSS oraz JavaScript. Treści po polsku znajdują się w lessons.js, base.js, course.js i practice.js oraz w pliku source.js. Po edycji zachowaj strukturę archiwum i zweryfikuj klucz testu. Wdrożenie zmienionego kursu dla trwających podejść może wymagać aktualizacji stanu wznowienia.

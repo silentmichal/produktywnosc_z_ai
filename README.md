@@ -51,3 +51,14 @@ Obsługiwane są też `KV_REST_API_URL` + `KV_REST_API_TOKEN` oraz `UPSTASH_REDI
 - Warsztat nie łączy się automatycznie z usługą AI. Kopiuje prompty, które uczestnik może wkleić do wybranego asystenta.
 - Uczestnik nie powinien wklejać prywatnego kalendarza, danych klientów ani informacji poufnych.
 - Statystyki 43, 40 i po 30 wskazań są treścią przekazaną przez autora warsztatu.
+
+## Kurs SCORM
+
+Rozszerzona wersja warsztatu obejmuje 31 ekranów, 5 studiów przypadku, 12 narzędzi i test z progiem 80%. Działa niezależnie od aplikacji Flask. Do LMS wgraj jedno archiwum ZIP bez rozpakowywania.
+
+- [SCORM 1.2 dla Moodle](scorm/dist/NAVI-SCORM-1.2.zip)
+- [SCORM 2004, 4th Edition](scorm/dist/NAVI-SCORM-2004-4ed.zip)
+- [Kurs offline](scorm/dist/NAVI-kurs.html) — pobierz plik HTML i otwórz w przeglądarce.
+- [Instrukcja i scenariusz warsztatów](scorm/dist/NAVI-instrukcja.txt)
+
+Aby ponownie zbudować kurs, uruchom `cd scorm` i `python build.py`. Skrypt korzysta z pliku `static/content/default.json` w repozytorium oraz lokalnych zasobów kursu. Wyniki zapisuje w `scorm/dist`. Polecenie `python check.py` sprawdza archiwa i manifesty XML z użyciem biblioteki lxml. Schematy pochodzą z [SCOBot](https://github.com/cybercussion/SCOBot/tree/HEAD/schemas).
