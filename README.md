@@ -203,3 +203,6 @@ Treść warsztatu ma jawny numer rewizji `contentVersion`. Jeśli zapis w Redis/
 - zapis starszej rewizji jest blokowany, aby nie oznaczyć przypadkiem starych tekstów jako aktualnych.
 
 **Ważne:** nie ma bezpiecznego automatycznego sposobu odróżnienia ręcznej zmiany administratora od starej wartości domyślnej, jeśli historyczna wersja bazowa nie została zapisana. Dlatego przed synchronizacją należy wyeksportować kopię, a własne zmiany odtworzyć świadomie.
+
+
+**Dodatki w eksperymencie:** uczestnik dostaje krótką mapę łączenia narzędzi (baza wiedzy → model AI → kontrola człowieka → miejsce zapisu; automatyzacja dopiero po ustabilizowaniu procesu) oraz opcjonalny prompt Partnera Postępu. Prompt nie tworzy DOT-a ani harmonogramu — służy do dobrowolnych check-inów i przeglądu danych po siedmiu dniach.
