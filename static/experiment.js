@@ -112,7 +112,7 @@
     else if(qualityDelta>0){cls='success';heading='AI poprawiło jakość, ale nie skróciło czasu.';explanation='To może być wartościowe, jeśli wyższa jakość jest ważniejsza niż czas. Sprawdź, czy dodatkowy koszt jest uzasadniony.';}
     const percent=baseline>0?Math.round(saved/baseline*100):0;
     $('#result-card').className='result-card '+cls;
-    $('#result-card').innerHTML='<h3>'+heading+'</h3><p>'+explanation+'</p><div class="metric-grid"><div class="metric"><strong>'+baseline+' min</strong><span>Bez AI</span></div><div class="metric"><strong>'+ai+' min</strong><span>AI + weryfikacja + poprawki</span></div><div class="metric"><strong>'+(saved>0?'+':'')+saved+' min</strong><span>'+(saved>0?'Czas odzyskany':saved<0?'Dodatkowy czas':'Różnica czasu')+'</span></div></div><p>Jakość: '+baseQ+'/5 bez AI → '+aiQ+'/5 z AI. Różnica: '+(qualityDelta>0?'+':'')+qualityDelta+'. '+(saved>0?'Zmiana czasu: '+percent+'%.':'')+'</p>';
+    $('#result-card').innerHTML='<h3>'+heading+'</h3><p>'+explanation+'</p><div class="metric-grid"><div class="metric"><strong>'+baseline+' min</strong><span>Bez AI</span></div><div class="metric"><strong>'+ai+' min</strong><span>Przygotowanie + AI + weryfikacja + poprawki</span></div><div class="metric"><strong>'+(saved>0?'+':'')+saved+' min</strong><span>'+(saved>0?'Czas odzyskany':saved<0?'Dodatkowy czas':'Różnica czasu')+'</span></div></div><p>Jakość: '+baseQ+'/5 bez AI → '+aiQ+'/5 z AI. Różnica: '+(qualityDelta>0?'+':'')+qualityDelta+'. '+(saved>0?'Zmiana czasu: '+percent+'%.':'')+'</p>';
     save();return {baseline,ai,saved,percent,baseQ,aiQ,qualityDelta,ready,heading,explanation};
   }
   function reportText(){
