@@ -12,3 +12,7 @@
 .partner-panel h3{font-size:18px}
 .partner-panel .actions{border:0;padding:0;margin:10px 0}
 .partner-panel label{margin-bottom:0}
+
+.field-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:850px){.field-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.field-grid.four{grid-template-columns:1fr}}
