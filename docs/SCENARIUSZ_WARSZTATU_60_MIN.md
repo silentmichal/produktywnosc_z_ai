@@ -98,6 +98,8 @@ Przykład: „Jeśli dostanę kolejną podobną wiadomość, użyję zatwierdzon
 
 Krótki reset może pomóc zatrzymać automatyzm i wybrać następny krok, ale nie obiecujemy, że 60 sekund samo w sobie podniesie produktywność. Uczestnik sam ocenia, czy przerwa, ruch, oddech lub zamknięcie rozpraszaczy są mu w danym momencie potrzebne.
 
+**Partner Postępu (opcjonalnie):** uczestnik może skopiować instrukcję dla asystenta AI, który podczas kolejnych dobrowolnych check-inów pyta o próbę, czas, jakość i przeszkody. Instrukcja nie tworzy automatycznie DOT-a, harmonogramu ani monitorowania. Uczestnik sam wraca z aktualizacją i decyduje, jakie informacje udostępnia.
+
 ## Narzędzia — jak je pokazać bez przeciążenia
 
 W głównej ścieżce zostają trzy ramy:
