@@ -28,6 +28,35 @@ class ApiIntegrityTests(unittest.TestCase):
                 thread.join()
             self.assertEqual(project.poll_results()['total'], 20)
 
+    def test_stale_saved_content_does_not_override_repository_default(self):
+        default = project._read_default()
+        stale = copy.deepcopy(default)
+        stale["contentVersion"] = 0
+        stale["hero"]["title"] = "Stary tytuł zapisany w Redis"
+        with tempfile.TemporaryDirectory() as directory:
+            saved_path = Path(directory) / "workshop.json"
+            saved_path.write_text(json.dumps(stale, ensure_ascii=False), encoding="utf-8")
+            with patch.object(project, "LOCAL_CONTENT_PATH", saved_path), patch.object(project, "storage_mode", return_value="local"):
+                public_content, mode = project.load_content()
+                self.assertEqual(mode, "local-stale")
+                self.assertEqual(public_content["hero"]["title"], default["hero"]["title"])
+
+                client = project.app.test_client()
+                with client.session_transaction() as session:
+                    session["admin"] = True
+                admin_payload = client.get("/api/admin/content").get_json()
+                self.assertTrue(admin_payload["stale"])
+                self.assertEqual(admin_payload["content"]["hero"]["title"], "Stary tytuł zapisany w Redis")
+                public_payload = client.get("/api/workshop").get_json()
+                self.assertEqual(public_payload["content"]["hero"]["title"], default["hero"]["title"])
+
+    def test_stale_content_cannot_be_saved_as_current_revision(self):
+        stale = copy.deepcopy(project._read_default())
+        stale["contentVersion"] = 0
+        with tempfile.TemporaryDirectory() as directory, patch.object(project, "LOCAL_CONTENT_PATH", Path(directory) / "workshop.json"), patch.object(project, "storage_mode", return_value="local"):
+            with self.assertRaises(ValueError):
+                project.save_content(stale)
+
     def test_redis_vote_uses_one_atomic_operation(self):
         option = project._read_default()['poll']['options'][0]['id']
         with patch.object(project, 'storage_mode', return_value='redis'), patch.object(project, '_redis_command', return_value=1) as command:
