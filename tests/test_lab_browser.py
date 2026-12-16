@@ -442,6 +442,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.assertIn("1 899 PLN", prompt)
         self.page.locator('[data-next="4"]').click()
         self.page.locator("#ai-output").fill("Szkic odpowiedzi klienta: potwierdzamy model Luma 7 i cenę zgodną z materiałem.")
+        self.page.locator("#ai-prep-minutes").fill("2")
         for key in ["facts", "unknowns", "completeness", "format", "privacy"]:
             self.page.locator(f'[data-review="{key}"]').check()
         self.page.locator('[data-next="5"]').click()
@@ -449,7 +450,8 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.page.locator("#ai-ready").select_option("yes")
         self.page.locator("#calculate-result").click()
         self.assertIn("realną oszczędność", self.page.locator("#result-card").inner_text())
-        self.assertIn("6 min", self.page.locator("#result-card").inner_text())
+        self.assertIn("8 min", self.page.locator("#result-card").inner_text())
+        self.assertIn("4 min", self.page.locator("#result-card").inner_text())
         self.page.locator('[data-next="6"]').click()
         self.page.locator("#next-step").fill("Przetestuję prompt przy kolejnym podobnym zapytaniu.")
         self.page.locator("#test-frequency").select_option("Trzy razy w tym tygodniu")
