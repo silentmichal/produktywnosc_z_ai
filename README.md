@@ -1,6 +1,6 @@
-# NAVI — warsztat „Odzyskaj uwagę”
+# NAVI — „Produktywność z AI: od uwagi do mierzalnego efektu”
 
-Interaktywny warsztat po polsku o odzyskiwaniu uwagi i rozsądnym oddawaniu powtarzalnych zadań AI. Projekt korzysta z Flask oraz zwykłego HTML, CSS i JavaScript. Uczestnik może przejść warsztat bez zakładania konta; odpowiedzi pozostają w pamięci jego przeglądarki.
+Interaktywny warsztat po polsku o odzyskiwaniu uwagi, bezpiecznym wykorzystaniu AI, weryfikacji wyników i mierzeniu rzeczywistego efektu pracy. Projekt korzysta z Flask oraz zwykłego HTML, CSS i JavaScript. Uczestnik może przejść warsztat bez zakładania konta; odpowiedzi pozostają w pamięci jego przeglądarki.
 
 ## Co zawiera
 
@@ -54,7 +54,7 @@ Obsługiwane są też `KV_REST_API_URL` + `KV_REST_API_TOKEN` oraz `UPSTASH_REDI
 - Statystyki 43, 40 i po 30 wskazań są treścią przekazaną przez autora warsztatu.
 
 
-## Laboratorium 2027 — Od chaosu do działania (nowy moduł)
+## Moduł dodatkowy: Laboratorium 2027 — Od chaosu do działania
 
 Otwórz **`/lab.html`** z poziomu nawigacji lub strony startowej. To prowadzona ścieżka dla osób nietechnicznych, odrębna od dotychczasowych ćwiczeń. Nie trzeba konta ani klucza API.
 
