@@ -97,7 +97,7 @@
     }
     const chosen = $$('input[name="ai-level"]').find(radio => radio.value === state.aiLevel);
     if (chosen) chosen.checked = true;
-    const partnerChosen = $('input[name="partner-mode"]').find(radio => radio.value === state.partnerMode);
+    const partnerChosen = Array.from(document.querySelectorAll('input[name="partner-mode"]')).find(radio => radio.value === state.partnerMode);
     if (partnerChosen) partnerChosen.checked = true;
     $('#reset-done').checked = Boolean(state.resetDone);
   }
