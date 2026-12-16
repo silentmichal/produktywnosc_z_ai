@@ -561,6 +561,17 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.page.screenshot(path=str(ARTIFACTS / "evidence-mobile.png"), full_page=True)
 
 
+    def test_workshop_primary_path_and_toolbox_are_simplified(self):
+        self.page.goto(f"{self.base}/")
+        self.assertEqual(self.page.locator(".entry-card").count(), 4)
+        self.assertEqual(self.page.locator(".hero-actions a.button-primary").get_attribute("href"), "/experiment.html")
+        self.page.locator(".extras-nav summary").click()
+        self.page.locator('button[data-view-target="toolbox"]').click()
+        self.assertEqual(self.page.locator(".toolbox-core .toolbox-tool-tile").count(), 3)
+        self.assertFalse(self.page.locator(".toolbox-extra").evaluate("(node) => node.open"))
+        self.page.locator(".toolbox-extra summary").click()
+        self.assertEqual(self.page.locator(".toolbox-extra .toolbox-tool-tile").count(), 9)
+
     def test_workshop_export_includes_auction_first_step_and_toolbox_entries(self):
         self.page.goto(f"{self.base}/")
         state = {
