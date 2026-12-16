@@ -599,6 +599,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         }
         self.page.evaluate("(state) => localStorage.setItem('navi-attention-workshop-v1', JSON.stringify(state))", state)
         self.page.reload()
+        self.page.wait_for_selector('#hero-title:not(:empty)')
         self.page.locator(".extras-nav summary").click()
         self.page.locator('.extras-nav .extras-panel button[data-view-target="commit"]').click()
         with self.page.expect_download() as download_info:
