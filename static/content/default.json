@@ -1,14 +1,14 @@
 {
   "brand": "NAVI / WARSZTAT",
   "hero": {
-    "eyebrow": "Interaktywny warsztat o odzyskiwaniu uwagi",
-    "title": "Nie potrzebujesz więcej czasu. Potrzebujesz odzyskać uwagę.",
-    "subtitle": "Wybierz, na co chcesz mieć miejsce. Potem zdecyduj, co może przejąć AI.",
-    "duration": "Około 20 minut"
+    "eyebrow": "Warsztat praktyczny o produktywności z AI",
+    "title": "Odzyskaj uwagę. Zmierz, co naprawdę zmienia AI.",
+    "subtitle": "Najpierw wybierz, na co chcesz mieć miejsce. Potem przetestuj jedno zadanie z AI, sprawdź wynik i zmierz cały proces.",
+    "duration": "Warsztat 45–60 min · eksperyment AI 20–25 min"
   },
   "insight": {
     "title": "Zacznij od tego, na co chcesz odzyskać czas",
-    "text": "Z Waszych opinii wynika, że najczęściej chcecie usprawnić planowanie, kalendarz i przypomnienia (43 wskazania). Wskazywaliście też tworzenie treści (40), pocztę i dokumenty (po 30). Dlatego zacznij od siebie: na co chcesz odzyskać czas i uwagę? Potem wybierzesz jedno powtarzalne zadanie, które może przejąć AI."
+    "text": "W analizie ankiety 135 osób (możliwość wielokrotnego wyboru) najczęściej wskazywano planowanie, kalendarz i przypomnienia (43 wskazania), tworzenie treści (40) oraz pocztę i dokumenty (po 30). To punkt wyjścia do rozmowy, nie ranking wszystkich możliwych zastosowań AI."
   },
   "poll": {
     "title": "Co najbardziej chcesz oddać AI?",
@@ -75,7 +75,7 @@
   "toolbox": {
     "eyebrow": "Narzędziownik",
     "title": "Wybierz prostą ramę do swojej sytuacji",
-    "intro": "Zacznij od narzędzia, które pomoże nazwać problem albo zrobić następny krok. Nie musisz używać ich wszystkich.",
+    "intro": "Najpierw rozwiąż problem. Na początek wystarczą trzy ramy: Macierz Eisenhowera, PDCA i Pre-mortem. Pozostałe metody są w bibliotece dodatkowej — nie musisz poznawać ich wszystkich.",
     "privacyNote": "Twoje wpisy w Narzędziowniku są przechowywane tylko w tej przeglądarce. Nie wpisuj danych poufnych ani informacji o innych osobach, które pozwalają je zidentyfikować.",
     "newEntryTitle": "Utwórz własny wpis",
     "entryTitleLabel": "Tytuł wpisu",
