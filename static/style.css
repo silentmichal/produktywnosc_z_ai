@@ -58,3 +58,17 @@ h1,h2,h3,p{margin-top:0}.hero-copy h1{font:800 clamp(40px,5.6vw,65px)/1.04 var(-
 .system-start .button{flex-shrink:0;white-space:normal}
 @media(max-width:900px){.extras-panel{left:0;right:auto}.system-start{align-items:flex-start;flex-direction:column}}
 @media(max-width:650px){.extras-nav{position:static}.extras-panel{position:relative;left:auto;top:8px;right:auto;grid-template-columns:1fr;min-width:min(320px,calc(100vw - 32px))}.system-start{padding:18px 17px}.system-start .button{width:100%}}
+
+/* Four entry points: one clear route from reflection to a measured AI experiment. */
+.entry-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1050px){.entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.entry-grid{grid-template-columns:1fr}}
+.toolbox-core{margin:0 0 18px;padding:18px;border:1px solid rgba(104,210,153,.28);border-radius:15px;background:rgba(48,160,116,.07)}
+.toolbox-core h2{font:750 19px var(--display);margin:0 0 5px}
+.toolbox-core>p{font-size:13px;color:var(--muted);margin:0 0 13px}
+.toolbox-extra{margin:12px 0 20px;border:1px solid var(--line);border-radius:14px;background:rgba(16,20,32,.48);overflow:hidden}
+.toolbox-extra>summary{cursor:pointer;padding:15px 17px;font-weight:750;color:var(--body);font-size:13px;list-style:none}
+.toolbox-extra>summary::-webkit-details-marker{display:none}
+.toolbox-extra>summary::after{content:'＋';float:right;color:var(--accent-bright)}
+.toolbox-extra[open]>summary::after{content:'−'}
+.toolbox-extra .toolbox-groups{padding:0 15px 14px}
