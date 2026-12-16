@@ -565,10 +565,12 @@ class ProductivityLabBrowserTests(unittest.TestCase):
 
     def test_workshop_primary_path_and_toolbox_are_simplified(self):
         self.page.goto(f"{self.base}/")
+        self.page.wait_for_selector('#hero-title:not(:empty)')
         self.assertEqual(self.page.locator(".entry-card").count(), 4)
         self.assertEqual(self.page.locator(".hero-actions a.button-primary").get_attribute("href"), "/experiment.html")
         self.page.locator(".extras-nav summary").click()
         self.page.locator('button[data-view-target="toolbox"]').click()
+        self.page.locator(".toolbox-core").wait_for(state="visible")
         self.assertEqual(self.page.locator(".toolbox-core .toolbox-tool-tile").count(), 3)
         self.assertFalse(self.page.locator(".toolbox-extra").evaluate("(node) => node.open"))
         self.page.locator(".toolbox-extra summary").click()
@@ -598,7 +600,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.page.evaluate("(state) => localStorage.setItem('navi-attention-workshop-v1', JSON.stringify(state))", state)
         self.page.reload()
         self.page.locator(".extras-nav summary").click()
-        self.page.locator('button[data-view-target="commit"]').click()
+        self.page.locator('.extras-nav .extras-panel button[data-view-target="commit"]').click()
         with self.page.expect_download() as download_info:
             self.page.locator("#download-notes").click()
         download = download_info.value
