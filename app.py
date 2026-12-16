@@ -89,17 +89,42 @@ def storage_mode():
     return "local" if not IS_VERCEL else "none"
 
 
+def load_saved_content():
+    mode = storage_mode()
+    default = _read_default()
+    default_version = int(default.get("contentVersion", 1))
+    parsed = None
+    if mode == "redis":
+        raw = _redis_command("GET", CONTENT_KEY)
+        if raw:
+            parsed = json.loads(raw)
+    elif mode == "local" and LOCAL_CONTENT_PATH.exists():
+        with LOCAL_CONTENT_PATH.open(encoding="utf-8") as f:
+            parsed = json.load(f)
+    if parsed is None:
+        return default, mode, False, default_version, default_version, False
+    if not isinstance(parsed, dict):
+        raise ValueError("Zapisana treść warsztatu nie jest prawidłowym obiektem JSON.")
+    try:
+        saved_version = int(parsed.get("contentVersion", 0))
+    except (TypeError, ValueError):
+        saved_version = 0
+    # A missing version means the content predates explicit versioning.
+    parsed["contentVersion"] = saved_version
+    validated = _validate_content(parsed)
+    stale = saved_version < default_version
+    return validated, mode, stale, saved_version, default_version, True
+
+
 def load_content():
     mode = storage_mode()
     try:
-        if mode == "redis":
-            raw = _redis_command("GET", CONTENT_KEY)
-            if raw:
-                parsed = json.loads(raw)
-                return _validate_content(parsed), mode
-        elif mode == "local" and LOCAL_CONTENT_PATH.exists():
-            with LOCAL_CONTENT_PATH.open(encoding="utf-8") as f:
-                return _validate_content(json.load(f)), mode
+        content, mode, stale, _, _, exists = load_saved_content()
+        if exists and stale:
+            # Participants always see the current repository content. The
+            # older admin copy remains intact and can be exported before sync.
+            return _read_default(), f"{mode}-stale"
+        return content, mode
     except Exception:
         app.logger.exception("Nie udało się odczytać zapisanej treści warsztatu")
     return _read_default(), mode
@@ -154,6 +179,17 @@ def _validate_content(value):
 
 
 def save_content(value):
+    default_version = int(_read_default().get("contentVersion", 1))
+    try:
+        submitted_version = int(value.get("contentVersion", 0))
+    except (AttributeError, TypeError, ValueError):
+        submitted_version = 0
+    if submitted_version < default_version:
+        raise ValueError(
+            "Edytujesz starszą wersję treści. Najpierw pobierz kopię JSON, "
+            "następnie wczytaj treść początkową z repozytorium i zapisz ją. "
+            "Własne zmiany ze starszej wersji możesz odtworzyć z kopii."
+        )
     validated = _validate_content(value)
     payload = json.dumps(validated, ensure_ascii=False)
     mode = storage_mode()
@@ -259,14 +295,19 @@ def admin_page():
 @app.get("/api/workshop")
 def workshop_content():
     content, mode = load_content()
-    response = jsonify({"content": content, "storage": mode})
+    response = jsonify({"content": content, "storage": mode, "contentVersion": int(_read_default().get("contentVersion", 1))})
     response.headers["Cache-Control"] = "no-store"
     return response
 
 
 @app.get("/api/admin/status")
 def admin_status():
-    return jsonify({"enabled": ADMIN_ENABLED, "admin": is_admin(), "storage": storage_mode()})
+    return jsonify({
+        "enabled": ADMIN_ENABLED,
+        "admin": is_admin(),
+        "storage": storage_mode(),
+        "defaultVersion": int(_read_default().get("contentVersion", 1))
+    })
 
 
 @app.post("/api/admin/login")
@@ -293,6 +334,25 @@ def admin_logout():
     return jsonify({"status": "success"})
 
 
+@app.get("/api/admin/content")
+def admin_get_content():
+    if not is_admin():
+        abort(403)
+    try:
+        content, mode, stale, saved_version, default_version, exists = load_saved_content()
+        return jsonify({
+            "content": content,
+            "storage": mode,
+            "stale": stale,
+            "savedVersion": saved_version,
+            "defaultVersion": default_version,
+            "hasSavedContent": exists
+        })
+    except Exception as exc:
+        app.logger.exception("Nie udało się odczytać treści administratora")
+        return jsonify({"message": str(exc)}), 503
+
+
 @app.put("/api/admin/content")
 def admin_save_content():
     if not is_admin() or not same_origin_request():
@@ -307,7 +367,7 @@ def admin_save_content():
     except Exception as exc:
         app.logger.exception("Nie udało się zapisać treści warsztatu")
         return jsonify({"message": str(exc)}), 503
-    return jsonify({"status": "success", "content": saved, "storage": storage_mode()})
+    return jsonify({"status": "success", "content": saved, "storage": storage_mode(), "stale": False, "savedVersion": int(saved.get("contentVersion", 1)), "defaultVersion": int(_read_default().get("contentVersion", 1))})
 
 
 @app.get("/api/poll")
