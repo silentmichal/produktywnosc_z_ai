@@ -56,13 +56,15 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         content = json.loads((ROOT / 'static/content/default.json').read_text(encoding='utf-8'))
         content['exercises']['items'][0]['title'] = '<img src=x onerror=alert(1)>'
         self.page.route('**/api/admin/status', lambda route: route.fulfill(json={'enabled': True, 'admin': True}))
-        self.page.route('**/api/workshop', lambda route: route.fulfill(json={'content': content, 'storage': 'local'}))
         saved = []
-        def save(route):
-            payload = route.request.post_data_json
-            saved.append(payload['content'])
-            route.fulfill(json={'content': payload['content'], 'storage': 'local'})
-        self.page.route('**/api/admin/content', save)
+        def content_api(route):
+            if route.request.method == 'GET':
+                route.fulfill(json={'content': content, 'storage': 'local', 'stale': False, 'savedVersion': 2, 'defaultVersion': 2})
+            else:
+                payload = route.request.post_data_json
+                saved.append(payload['content'])
+                route.fulfill(json={'content': payload['content'], 'storage': 'local', 'stale': False, 'savedVersion': 2, 'defaultVersion': 2})
+        self.page.route('**/api/admin/content', content_api)
         self.page.goto(f'{self.base}/admin')
         self.page.locator('#facilitator-guide').wait_for(state='visible')
         self.assertTrue(self.page.locator('#facilitator-guide').is_visible())
