@@ -4,3 +4,11 @@
 @media(max-width:600px){.topbar{align-items:flex-start;flex-direction:column;padding:12px 16px;gap:9px}.topbar nav{gap:13px}.shell{padding:24px 13px 35px}.hero h1{font-size:37px}.lead{font-size:15px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{font-size:11px}.workspace{padding:18px 15px}.field-grid,.field-grid.three,.risk-key,.metric-grid{grid-template-columns:1fr}.sample-callout{align-items:flex-start;flex-direction:column}.sample-callout .button{width:100%}.actions{align-items:stretch}.actions .button{flex:1}.inline-actions .button{flex:1}.stage h2{font-size:26px}}
 
 .check-line[hidden]{display:none!important}
+
+.toolchain-note,.partner-panel{padding:16px;border:1px solid #dce8e2;border-radius:13px;background:#f8fbf9;margin:17px 0}
+.toolchain-note strong,.partner-panel h3{display:block;color:#234d42;font-size:14px;margin:0 0 6px}
+.toolchain-note p,.partner-panel p{font-size:12px;color:var(--body);margin:5px 0 10px}
+.toolchain-note a{font-size:12px;font-weight:800;color:var(--green-dark);text-decoration:none}
+.partner-panel h3{font-size:18px}
+.partner-panel .actions{border:0;padding:0;margin:10px 0}
+.partner-panel label{margin-bottom:0}
