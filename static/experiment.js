@@ -5,7 +5,7 @@
   const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
   let currentStage = 1;
   let highestStage = 1;
-  const fields = ['task-name','task-goal','task-frequency','risk-level','risk-confirm','baseline-minutes','baseline-quality','done-criteria','source-context','task-constraints','output-format','prompt-output','ai-output','ai-generation-minutes','ai-review-minutes','ai-fix-minutes','ai-quality','ai-ready','next-step','test-frequency','success-criteria','review-date','human-boundary'];
+  const fields = ['task-name','task-goal','task-frequency','risk-level','risk-confirm','baseline-minutes','baseline-quality','done-criteria','source-context','task-constraints','output-format','prompt-output','ai-output','ai-generation-minutes','ai-review-minutes','ai-fix-minutes','ai-quality','ai-ready','next-step','test-frequency','success-criteria','review-date','human-boundary','partner-prompt'];
   const sample = {
     'task-name':'Przygotowanie odpowiedzi na pytanie klienta o zamówienie',
     'task-goal':'Przygotować krótką, uprzejmą odpowiedź, która podaje wyłącznie potwierdzone informacje i wskazuje, czego jeszcze nie wiemy.',
@@ -124,7 +124,7 @@
       '## 3. Materiał i polecenie','### Kontekst',value('source-context'),'### Ograniczenia',value('task-constraints'),'### Prompt',value('prompt-output'),'',
       '## 4. Wynik i kontrola','### Odpowiedź AI',value('ai-output'),'### Lista kontroli',...$$('[data-review]').map(el=>'- ['+(el.checked?'x':' ')+'] '+el.parentElement.innerText.trim()),'### Czas','- Generowanie: '+minutes('ai-generation-minutes')+' min','- Weryfikacja: '+minutes('ai-review-minutes')+' min','- Poprawki: '+minutes('ai-fix-minutes')+' min','',
       '## 5. Porównanie','- Czas całkowity AI: '+result.ai+' min','- Różnica: '+result.saved+' min','- Jakość bez AI: '+result.baseQ+'/5','- Jakość z AI: '+result.aiQ+'/5','- Gotowe do użycia: '+(result.ready?'tak':'nie'),'- Wniosek: '+result.heading,'',
-      '## 6. Eksperyment na 7 dni','- Pierwszy krok: '+value('next-step'),'- Częstotliwość: '+value('test-frequency'),'- Kryterium sukcesu: '+value('success-criteria'),'- Data przeglądu: '+value('review-date'),'- Co zostaje pod kontrolą człowieka: '+value('human-boundary'),'',
+      '## 6. Eksperyment na 7 dni','- Pierwszy krok: '+value('next-step'),'- Częstotliwość: '+value('test-frequency'),'- Kryterium sukcesu: '+value('success-criteria'),'- Data przeglądu: '+value('review-date'),'- Co zostaje pod kontrolą człowieka: '+value('human-boundary'),'','### Instrukcja Partnera Postępu',value('partner-prompt'),'',
       '## Zastrzeżenie','To wynik jednej próby, nie gwarancja przyszłej oszczędności. Powtórz porównanie na kilku podobnych zadaniach.',''
     ].join('\n');
   }
@@ -144,6 +144,26 @@
     $('#copy-prompt').addEventListener('click',()=>{const prompt=value('prompt-output')||buildPrompt();copyText(prompt);});
     $('#check-errors').addEventListener('click',()=>{const checked=$$('[data-error]:checked').map(el=>el.dataset.error).sort();const correct=['delivery','price','warranty'];const good=checked.length===3&&correct.every((x,i)=>x===checked[i]);const feedback=$('#error-feedback');feedback.className='feedback '+(good?'good':'bad');feedback.textContent=good?'Dobrze. Wszystkie trzy rozbieżności znalezione: cena, termin dostawy i okres gwarancji.':'Jeszcze nie. Porównaj każdą liczbę ze źródłem: 1 899 PLN, do 5 dni roboczych, 24 miesiące gwarancji.';save();});
     $('#calculate-result').addEventListener('click',()=>{if(!value('ai-quality')||!value('ai-ready')){showStatus('Oceń jakość i gotowość wyniku przed porównaniem.');return;}calculate();});
+    $('#build-partner-prompt').addEventListener('click',()=>{
+      const prompt=[
+        'Pełnij rolę mojego życzliwego, rzeczowego Partnera Postępu podczas siedmiodniowego testu.',
+        'Nie zakładaj, że wykonałem zadanie. Nie dopisuj postępów, których sam nie potwierdziłem.',
+        'Gdy wrócę z aktualizacją, zadawaj jedno konkretne pytanie naraz: co przetestowałem, ile trwało całe zadanie, jaka była jakość i co wymagało poprawy?',
+        'Pomóż mi porównać wyniki z kryterium sukcesu. Jeśli brakuje danych, nazwij brak zamiast zgadywać.',
+        'Nie oceniaj mnie, nie wywieraj presji i przypominaj, że mogę zmniejszyć zakres lub zakończyć test.',
+        '',
+        'MÓJ EKSPERYMENT:',
+        'Zadanie: '+value('task-name'),
+        'Pierwszy krok: '+value('next-step'),
+        'Kryterium sukcesu: '+value('success-criteria'),
+        'Przegląd: '+value('review-date'),
+        'Granica odpowiedzialności człowieka: '+value('human-boundary'),
+        '',
+        'Po siedmiu dniach przygotuj krótkie podsumowanie: liczba prób, czas całkowity, jakość, błędy, wnioski oraz decyzja: utrzymać, poprawić czy zakończyć.'
+      ].join('\\n');
+      $('#partner-prompt').value=prompt;save();showStatus('Instrukcja gotowa. Skopiuj ją do wybranego asystenta AI.');
+    });
+    $('#copy-partner-prompt').addEventListener('click',()=>copyText(value('partner-prompt')||'Najpierw kliknij „Przygotuj instrukcję”.'));
     $('#download-report').addEventListener('click',downloadReport);
     $('#copy-report').addEventListener('click',()=>copyText(reportText()));
     $('#clear-data').addEventListener('click',()=>{if(!window.confirm('Wyczyścić wszystkie odpowiedzi zapisane w tej przeglądarce?'))return;localStorage.removeItem(KEY);window.location.reload();});
