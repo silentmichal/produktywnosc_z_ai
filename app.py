@@ -110,7 +110,7 @@ def load_saved_content():
     except (TypeError, ValueError):
         saved_version = 0
     # A missing version means the content predates explicit versioning.
-    parsed["contentVersion"] = saved_version
+    parsed["contentVersion"] = str(saved_version)
     validated = _validate_content(parsed)
     stale = saved_version < default_version
     return validated, mode, stale, saved_version, default_version, True
