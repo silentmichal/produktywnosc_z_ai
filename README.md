@@ -101,3 +101,33 @@ Dane znajdują się w `static/content/ai-tools.json`. To katalog **statyczny**, 
 **Dla prowadzącego:** [docs/EKOSYSTEM_AI.md](docs/EKOSYSTEM_AI.md) — mapa zastosowań, 8–10-minutowy scenariusz demonstracji, wariant WOW i oficjalne źródła. Wszystkie przedstawione połączenia należy traktować jako opis przepływu, nie dowód aktywnego konektora; część wymaga skonfigurowania dostępu lub wykonania kroków ręcznie.
 
 **Kontrola jakości:** `python -m unittest discover -s tests -v` oraz `node --check static/ai-tools.js`.
+
+## Główna ścieżka: „Mój system produktywności 2027”
+
+**Adres:** `/system.html` · sześć etapów · jeden wynik do wykorzystania po warsztacie.
+
+W tej wersji `/system.html` jest **główną** drogą uczestnika. Pozostałe moduły (`/lab.html`, `/ai-tools.html`, aukcja uwagi, delegowanie, ćwiczenia mentalne) pozostają dostępne jako **ćwiczenia dodatkowe**, bez usuwania dotychczasowych funkcji panelu administratora i głosowania.
+
+### Sześć etapów i ich praktyczne rezultaty
+
+1. **Wizja i diagnoza:** jeden konkretny cel, faktyczny problem oraz opcjonalny miernik zmiany.
+2. **Środowisko:** trzy główne obszary (np. Praca / Dom / Rozwój), jedna tymczasowa skrzynka „Do uporządkowania”, jedno centrum aktualnej wiedzy (np. Notion, OneNote, Obsidian albo zwykły notes). **Aplikacja projektuje strukturę — nie tworzy automatycznie folderów ani baz.**
+3. **Codzienne zasady:** krótki, realistyczny rytuał rano, wieczorem i raz w tygodniu. Przykładowy czas 5+3+15 min nie jest sztywną normą.
+4. **Usprawnienie procesu:** zapis AS-IS / TO-BE, opcjonalnego wąskiego gardła i obowiązkowego punktu kontroli człowieka.
+5. **Dobór AI:** użytkownik wybiera poziom ręczny, konektor lub automatyzację, głównego asystenta (opcjonalnie) i sposób przeniesienia zatwierdzonego wyniku. **Wybranie opcji nie łączy żadnych kont i nie wykonuje działań.**
+6. **Eksperyment 7 dni:** pierwszy fizyczny krok, termin, plan „jeśli–to” i miernik. Powstaje kompletna karta systemu.
+
+### Dane i eksport
+
+- Notatki pozostają w `localStorage` pod kluczem `navi-productivity-system-2027-v1`. To oddzielna przestrzeń od wcześniejszego laboratorium, dlatego poprzednie odpowiedzi nie są nadpisywane.
+- Dostępne: `.txt`, `.md` do Notion, kopiowanie oraz drukowanie / „Zapisz jako PDF” z przeglądarki.
+- Karta może zostać pobrana jako **szkic**, jeśli użytkownik nie wypełni wszystkich wymaganych pól. Nie jest to potwierdzenie trwałego wzrostu produktywności.
+- Czyszczenie danych wymaga potwierdzenia. Brak synchronizacji między urządzeniami i brak wysyłania odpowiedzi z tej strony do serwera AI.
+
+### Jak prowadzić na warsztacie
+
+**Najpierw pokaż jeden problem i jeden przykład.** Skorzystaj z przycisku „Wczytaj fikcyjny przykład”: klient zadaje powtarzalne pytania, a praca odbywa się na rozproszonych wiadomościach. Uczestnik ma przejść od opisu bieżącego procesu do sprawdzonego szkicu odpowiedzi z FAQ, bez automatycznej wysyłki.
+
+Zadbaj, żeby każdy uczestnik zakończył z jednym uproszczonym sposobem pracy, a nie listą 15 nowych aplikacji. Rozszerzony katalog `/ai-tools.html` pokazuj wyłącznie w momencie doboru rozwiązania.
+
+**Bramka jakości:** testy Python/Chromium oraz `node --check static/system.js`; ręczny pilotaż na 2–3 osobach nietechnicznych, w tym sprawdzenie jakości eksportu i zrozumienia różnicy między planem a rzeczywistą integracją. Nie scalać do `main` ani nie wdrażać produkcyjnie bez odbioru.
