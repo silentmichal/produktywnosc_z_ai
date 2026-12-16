@@ -166,3 +166,26 @@ Testy: `python -m unittest discover -s tests -v` i `node --check static/system.j
 **Dwie korekty względem wcześniejszych materiałów:** (a) ostateczny artykuł Brynjolfsson i in. w `Quarterly Journal of Economics` (2025) podaje **5172** pracowników i około **15%**, podczas gdy starszy working paper podawał 5179 i około 14%; (b) badanie Dell’Acqua i in. ma właściwy rok publikacji **2026**, a wartość 19% dotyczy mniejszego prawdopodobieństwa poprawnej odpowiedzi w badanym zadaniu poza możliwościami AI, nie 19 punktów procentowych.
 
 Weryfikacja: `python -m unittest discover -s tests -v` i `node --check static/evidence.js`; wyszukiwarka, odnośniki, rozwijane karty oraz widok mobilny są również sprawdzane w Chromium.
+
+
+## Główna praktyka warsztatu — eksperyment produktywności z AI
+
+**Nowa ścieżka:** `/experiment.html` · [kod HTML](static/experiment.html) · [logika ćwiczenia](static/experiment.js).
+
+Uczestnik przechodzi przez jeden kompletny eksperyment:
+1. wybiera powtarzalne zadanie i ocenia ryzyko (zielone / żółte / czerwone — heurystyka warsztatowa, nie klasyfikacja prawna);
+2. zapisuje punkt odniesienia AS-IS: czas, jakość i kryteria akceptacji;
+3. buduje prompt z kontekstem, ograniczeniami i oczekiwanym formatem;
+4. wykonuje zadanie w swoim narzędziu AI, wkleja wynik i przechodzi listę kontroli;
+5. porównuje cały czas pracy: generowanie + weryfikacja + poprawki oraz jakość końcową;
+6. planuje mały test na 7 dni i pobiera kompletną kartę w Markdown.
+
+Aplikacja **nie wywołuje modelu AI**. Prompt jest kopiowany do wybranego narzędzia, a wynik wklejany z powrotem. Odpowiedzi są przechowywane lokalnie w przeglądarce; nie należy wklejać danych poufnych. Pojedyncza próba nie dowodzi stałego wzrostu produktywności — powtarzaj pomiar na podobnych zadaniach.
+
+**Narzędziownik:** w głównym widoku eksponowane są trzy ramy: Eisenhower, PDCA i Pre-mortem. Pozostałe metody są dostępne w zwijanej bibliotece dodatkowej.
+
+**Eksport karty warsztatowej:** zawiera aukcję uwagi, zobowiązania nieprzesuwalne, zadanie do delegowania, pierwszy krok, refleksje oraz zapisane wpisy z Narzędziownika.
+
+**Badania:** biblioteka zawiera 11 źródeł. Dodano metaanalizę MCII/WOOP (Wang i in., 2021) i ankietę Workslop (BetterUp / Stanford Social Media Lab, 2025); zaktualizowano kartę METR o metodologiczną aktualizację z 24 lutego 2026 r. Rozróżniaj eksperyment, metaanalizę i ankietę.
+
+**Czas:** główny warsztat planowany na 45–60 minut; sam eksperyment AI zajmuje około 20–25 minut. Ćwiczenia planistyczne i pełna biblioteka narzędzi pozostają dodatkami.
