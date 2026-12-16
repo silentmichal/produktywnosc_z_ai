@@ -96,7 +96,7 @@
       const payload = await api('/api/admin/content', {method:'PUT', body:JSON.stringify({content:working})});
       showEditor(payload.content, payload.storage, payload); setStatus('Zmiany zapisane. Publiczny warsztat korzysta już z nowej treści.', 'ok');
     } catch (error) { setStatus(error.message, 'error'); }
-    finally { button.disabled = false; }
+    finally { button.disabled = contentStale || !dirty; }
   });
   $('#reset-poll').addEventListener('click', async () => {
     if (!confirm('Wyzerować wszystkie głosy? Tego działania nie można cofnąć.')) return;
