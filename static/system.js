@@ -126,7 +126,7 @@
     if (to>state.maxStep) return;
     state.step=to;
     if (to !== 3 && resetInterval) stopResetTimer();
-    $('.stage').forEach(node => { node.hidden=Number(node.dataset.panel)!==to; });
+    document.querySelectorAll('.stage').forEach(node => { node.hidden=Number(node.dataset.panel)!==to; });
     $$('[data-step]').forEach(button => {
       const current=Number(button.dataset.step);
       button.disabled=current>state.maxStep;
