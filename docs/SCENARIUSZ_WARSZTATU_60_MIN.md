@@ -69,9 +69,9 @@ To prosta reguła warsztatowa do rozpoczęcia rozmowy. Nie zastępuje polityki b
 ## Pomiar: co liczymy
 
 **Czas bez AI:** wykonanie zadania według ustalonych kryteriów.  
-**Czas z AI:** generowanie + czytanie + weryfikacja + poprawki + przygotowanie do użycia.
+**Czas z AI:** przygotowanie kontekstu i promptu + generowanie + czytanie + weryfikacja + poprawki + przygotowanie do użycia.
 
-Oszczędność netto = czas bez AI − (generowanie + weryfikacja + poprawki)
+Oszczędność netto = czas bez AI − (przygotowanie promptu + generowanie + czytanie/weryfikacja + poprawki)
 
 Przykład dydaktyczny (nie wynik badania):
 - bez AI: 20 minut, jakość 4/5;
