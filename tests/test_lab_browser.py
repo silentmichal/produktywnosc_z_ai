@@ -426,6 +426,93 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         )
         self.page.screenshot(path=str(ARTIFACTS / "system-complete-mobile.png"), full_page=True)
 
+    def test_ai_experiment_measures_full_task_and_exports_complete_card(self):
+        self.page.goto(f"{self.base}/experiment.html")
+        self.page.locator("#load-sample").click()
+        self.assertIn("odpowiedzi na pytanie klienta", self.page.locator("#task-name").input_value())
+        self.page.locator('[data-next="2"]').click()
+        self.assertTrue(self.page.locator('[data-stage="2"]').is_visible())
+        self.page.locator('[data-next="3"]').click()
+        self.assertTrue(self.page.locator('[data-stage="3"]').is_visible())
+        self.page.locator("#build-prompt").click()
+        prompt = self.page.locator("#prompt-output").input_value()
+        self.assertIn("Nie wymyślaj", prompt)
+        self.assertIn("1 899 PLN", prompt)
+        self.page.locator('[data-next="4"]').click()
+        self.page.locator("#ai-output").fill("Szkic odpowiedzi klienta: potwierdzamy model Luma 7 i cenę zgodną z materiałem.")
+        for key in ["facts", "unknowns", "completeness", "format", "privacy"]:
+            self.page.locator(f'[data-review="{key}"]').check()
+        self.page.locator('[data-next="5"]').click()
+        self.page.locator("#ai-quality").select_option("4")
+        self.page.locator("#ai-ready").select_option("yes")
+        self.page.locator("#calculate-result").click()
+        self.assertIn("realną oszczędność", self.page.locator("#result-card").inner_text())
+        self.assertIn("6 min", self.page.locator("#result-card").inner_text())
+        self.page.locator('[data-next="6"]').click()
+        self.page.locator("#next-step").fill("Przetestuję prompt przy kolejnym podobnym zapytaniu.")
+        self.page.locator("#test-frequency").select_option("Trzy razy w tym tygodniu")
+        self.page.locator("#success-criteria").fill("Jakość co najmniej 4/5 i brak błędów w faktach.")
+        self.page.locator("#review-date").fill("2026-12-23")
+        self.page.locator("#human-boundary").fill("Człowiek zatwierdza odpowiedź przed wysłaniem.")
+        with self.page.expect_download() as download_info:
+            self.page.locator("#download-report").click()
+        download = download_info.value
+        target = ARTIFACTS / "ai-experiment-report.md"
+        download.save_as(str(target))
+        report = target.read_text(encoding="utf-8")
+        self.assertIn("Punkt wyjścia", report)
+        self.assertIn("Weryfikacja", report)
+        self.assertIn("Plan na 7 dni", report)
+        self.page.reload()
+        self.assertEqual(self.page.locator("#task-name").input_value(), "Przygotowanie odpowiedzi na pytanie klienta o zamówienie")
+
+    def test_ai_experiment_risk_gate_and_three_error_exercise(self):
+        self.page.goto(f"{self.base}/experiment.html")
+        self.page.locator("#task-name").fill("Test zadania z danymi kadrowymi")
+        self.page.locator("#task-goal").fill("Przygotować syntetyczny przykład")
+        self.page.locator("#risk-level").select_option("red")
+        self.assertTrue(self.page.locator("#risk-confirm-wrap").is_visible())
+        self.page.locator('[data-next="2"]').click()
+        self.assertIn("zatwierdzone środowisko", self.page.locator("#status").inner_text())
+        self.page.locator("#risk-confirm").check()
+        self.page.locator("#baseline-minutes").fill("10")
+        self.page.locator("#baseline-quality").select_option("3")
+        self.page.locator("#done-criteria").fill("Wynik zgodny z kryteriami.")
+        self.page.locator('[data-next="2"]').click()
+        self.page.locator('[data-next="3"]').click()
+        self.page.locator("#source-context").fill("Tylko dane fikcyjne.")
+        self.page.locator("#task-constraints").fill("Nie używaj danych prawdziwych.")
+        self.page.locator("#build-prompt").click()
+        self.page.locator('[data-next="4"]').click()
+        self.page.locator(".error-exercise summary").click()
+        for key in ["price", "delivery", "warranty"]:
+            self.page.locator(f'[data-error="{key}"]').check()
+        self.page.locator("#check-errors").click()
+        self.assertIn("Wszystkie trzy", self.page.locator("#error-feedback").inner_text())
+
+    def test_ai_experiment_mobile_has_no_horizontal_overflow(self):
+        self.context.close()
+        self.context = self.browser.new_context(
+            viewport={"width": 390, "height": 844},
+            is_mobile=True, has_touch=True, device_scale_factor=2
+        )
+        self.page = self.context.new_page()
+        self.errors = []
+        self.page.on("pageerror", lambda error: self.errors.append(str(error)))
+        self.page.goto(f"{self.base}/experiment.html")
+        self.assertTrue(self.page.locator("#task-name").is_visible())
+        self.assertTrue(
+            self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"),
+            "AI experiment page should not overflow horizontally on mobile"
+        )
+        self.page.locator("#load-sample").click()
+        self.page.locator('[data-next="2"]').click()
+        self.assertTrue(self.page.locator('[data-stage="2"]').is_visible())
+        self.assertTrue(
+            self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"),
+            "AI experiment second step should not overflow horizontally on mobile"
+        )
+
     def test_evidence_library_filters_sources_and_mobile(self):
         self.page.goto(f"{self.base}/evidence.html")
         self.page.locator(".study").first.wait_for(state="visible")
