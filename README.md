@@ -102,11 +102,11 @@ Dane znajdują się w `static/content/ai-tools.json`. To katalog **statyczny**, 
 
 **Kontrola jakości:** `python -m unittest discover -s tests -v` oraz `node --check static/ai-tools.js`.
 
-## Główna ścieżka: „Mój system produktywności 2027”
+## Główna ścieżka warsztatu: „Produktywność z AI — od uwagi do mierzalnego efektu”
 
-**Adres:** `/system.html` · sześć etapów · jeden wynik do wykorzystania po warsztacie.
+**Adres:** `/` → `/experiment.html` · pełny warsztat 45–60 minut, w tym 20–25-minutowy eksperyment praktyczny.
 
-W tej wersji `/system.html` jest **główną** drogą uczestnika. Pozostałe moduły (`/lab.html`, `/ai-tools.html`, aukcja uwagi, delegowanie, ćwiczenia mentalne) pozostają dostępne jako **ćwiczenia dodatkowe**, bez usuwania dotychczasowych funkcji panelu administratora i głosowania.
+Główna ścieżka prowadzi od wyboru zadania i oceny ryzyka, przez pomiar AS-IS, przygotowanie promptu, wykonanie zadania w wybranym modelu AI, weryfikację, pomiar całkowitego czasu i jakości, aż do planu testu na siedem dni. Aukcja uwagi otwiera warsztat, a narzędziownik, ćwiczenia mentalne i katalog AI są materiałami wspierającymi. `/system.html` pozostaje rozszerzonym, opcjonalnym modułem budowania osobistego systemu produktywności.
 
 ### Sześć etapów i ich praktyczne rezultaty
 
