@@ -398,7 +398,7 @@
       if (state.partnerMode==='none')return;
       copyText(partnerInstruction(),'Instrukcja Partnera Postępu skopiowana. DOT i harmonogram nie zostały utworzone.');
     });
-    $('input[name="partner-mode"]').forEach(radio=>radio.addEventListener('change',()=>{
+    document.querySelectorAll('input[name="partner-mode"]').forEach(radio=>radio.addEventListener('change',()=>{
       state.partnerMode=radio.value;persist();refresh();
     }));
     $('#reset-done').addEventListener('change',()=>{
