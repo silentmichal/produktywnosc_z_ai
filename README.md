@@ -192,3 +192,14 @@ Aplikacja **nie wywołuje modelu AI**. Prompt jest kopiowany do wybranego narzę
 
 
 Scenariusz prowadzącego: [docs/SCENARIUSZ_WARSZTATU_60_MIN.md](docs/SCENARIUSZ_WARSZTATU_60_MIN.md).
+
+
+## Wersjonowanie treści i synchronizacja Redis
+
+Treść warsztatu ma jawny numer rewizji `contentVersion`. Jeśli zapis w Redis/Upstash jest starszy niż wersja w repozytorium:
+- publiczny warsztat wyświetla aktualną treść z repozytorium, zamiast po cichu serwować stary tekst;
+- panel administratora nadal pokazuje starszy zapis i oznacza go jako nieaktualny;
+- administrator może pobrać kopię JSON, następnie wczytać aktualną treść początkową i zapisać ją;
+- zapis starszej rewizji jest blokowany, aby nie oznaczyć przypadkiem starych tekstów jako aktualnych.
+
+**Ważne:** nie ma bezpiecznego automatycznego sposobu odróżnienia ręcznej zmiany administratora od starej wartości domyślnej, jeśli historyczna wersja bazowa nie została zapisana. Dlatego przed synchronizacją należy wyeksportować kopię, a własne zmiany odtworzyć świadomie.
