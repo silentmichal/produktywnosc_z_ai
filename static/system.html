@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f6">
+  <meta name="description" content="Zbuduj własny, prosty system produktywności: wizja, środowisko, rytuały, usprawnienie procesu, AI i plan na 7 dni.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/system.css">
+  <script defer src="/system.js"></script>
+  <title>Mój system produktywności 2027 · NAVI</title>
+</head>
+<body>
+  <a class="skip" href="#workspace">Przejdź do ćwiczenia</a>
+  <header class="topbar">
+    <a class="logo" href="/"><span aria-hidden="true">N</span> NAVI / PRODUKTYWNOŚĆ 2027</a>
+    <nav aria-label="Pozostałe materiały">
+      <a href="/lab.html">Mikrostart 90 sekund</a>
+      <a href="/ai-tools.html">Katalog narzędzi</a>
+      <a href="/">Wszystkie ćwiczenia</a>
+    </nav>
+  </header>
+  <main class="page" id="workspace">
+    <div class="hero">
+      <p class="eyebrow">Główna ścieżka warsztatu · 6 etapów · 1 rezultat</p>
+      <h1>Zbuduj <em>swój własny system.</em></h1>
+      <p class="lead">Nie kolejny zbiór aplikacji i promptów. Zacznij od tego, co chcesz zmienić, uporządkuj środowisko, zaprojektuj prostszy sposób pracy i przetestuj go przez siedem dni.</p>
+      <p class="privacy"><strong>Twoje notatki zostają w tej przeglądarce.</strong> Bez konta, bez wysyłania odpowiedzi do AI, Notion czy kalendarza. Eksport zapisuje plik na Twoim urządzeniu. Nie wpisuj danych klientów ani informacji poufnych.</p>
+    </div>
+    <div class="layout">
+      <aside class="sidebar" aria-label="Postęp budowania systemu">
+        <p class="side-title">Twoja droga</p>
+        <nav class="step-nav" aria-label="Etapy">
+          <button type="button" data-step="1" class="step-tab active" aria-current="step"><span>01</span><strong>Wizja i diagnoza</strong><small>Po co to robię?</small></button>
+          <button type="button" data-step="2" class="step-tab" disabled><span>02</span><strong>Środowisko</strong><small>Gdzie trzymam informacje?</small></button>
+          <button type="button" data-step="3" class="step-tab" disabled><span>03</span><strong>Rytuał dnia</strong><small>Jak działam konsekwentnie?</small></button>
+          <button type="button" data-step="4" class="step-tab" disabled><span>04</span><strong>Proces pracy</strong><small>Co warto uprościć?</small></button>
+          <button type="button" data-step="5" class="step-tab" disabled><span>05</span><strong>AI i narzędzia</strong><small>Co naprawdę pomaga?</small></button>
+          <button type="button" data-step="6" class="step-tab" disabled><span>06</span><strong>Plan 7 dni</strong><small>Z czym wychodzę?</small></button>
+        </nav>
+        <div class="progress-info"><span id="step-label">Etap 1 z 6</span><strong id="progress-pct">17%</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="Postęp" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1"><div id="progress-fill"></div></div>
+        <button type="button" class="clear" id="clear-system">Usuń moje notatki</button>
+      </aside>
+      <div class="work-area">
+        <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+        <section class="stage" data-panel="1" aria-labelledby="title-1">
+          <p class="kicker">Etap 01 / Fundament</p>
+          <h2 id="title-1">Zacznij od celu, nie od aplikacji.</h2>
+          <p class="hint-head">Określ jedną zmianę, która faktycznie poprawiłaby Twój sposób pracy lub życia. Nie musisz rozwiązać wszystkiego.</p>
+          <label for="goal">Co chciał(a)bym osiągnąć?</label>
+          <textarea id="goal" maxlength="500" rows="3" placeholder="Np. spokojnie odpowiadać na powtarzalne pytania klientów i nie szukać każdej odpowiedzi od nowa."></textarea>
+          <label for="problem">Co dziś konkretnie nie działa?</label>
+          <textarea id="problem" maxlength="500" rows="3" placeholder="Np. odpowiedzi są rozproszone w mailach; tracę czas na szukanie i powtarzam te same kroki."></textarea>
+          <label for="evidence">Skąd poznam, że jest lepiej? <span class="optional">(opcjonalnie)</span></label>
+          <input id="evidence" maxlength="280" placeholder="Np. odpowiedź z poprawnego szablonu w mniej niż 5 minut">
+          <div class="tip"><strong>Dobra praktyka:</strong> nie zaczynaj od kupowania narzędzi. Najpierw umiej nazwać problem i rezultat w jednym zdaniu.</div>
+          <div class="actions"><button type="button" class="button quiet" id="example-button">Wczytaj fikcyjny przykład</button><button type="button" class="button primary" data-next="1">Przygotuj środowisko →</button></div>
+        </section>
+        <section class="stage" data-panel="2" aria-labelledby="title-2" hidden>
+          <p class="kicker">Etap 02 / Minimalne środowisko</p>
+          <h2 id="title-2">Trzy obszary. Jedno miejsce na wiedzę.</h2>
+          <p class="hint-head">Ogranicz liczbę głównych kategorii. „Do uporządkowania” to tymczasowa skrzynka wejściowa, nie czwarty obszar życia.</p>
+          <div class="folder-layout" aria-label="Przykładowa struktura">
+            <div class="folder-top"><span aria-hidden="true">▣</span> MOJE CENTRUM</div>
+            <div class="folder-inbox">↳ Do uporządkowania <span>— nowe rzeczy do przejrzenia</span></div>
+            <div class="folder-line"><span aria-hidden="true">▸</span> <span id="preview-area-1">01 — Praca</span></div>
+            <div class="folder-line"><span aria-hidden="true">▸</span> <span id="preview-area-2">02 — Dom</span></div>
+            <div class="folder-line"><span aria-hidden="true">▸</span> <span id="preview-area-3">03 — Rozwój i odpoczynek</span></div>
+          </div>
+          <p class="field-heading">Nazwy Twoich trzech głównych obszarów</p>
+          <div class="three-col"><div><label for="area1">01</label><input id="area1" maxlength="70" value="Praca"></div><div><label for="area2">02</label><input id="area2" maxlength="70" value="Dom"></div><div><label for="area3">03</label><input id="area3" maxlength="70" value="Rozwój i odpoczynek"></div></div>
+          <label for="hub">Gdzie będzie Twoje centrum wiedzy i projektów?</label>
+          <select id="hub"><option value="">Wybierz jedno miejsce</option><option>Notion</option><option>OneNote</option><option>Obsidian</option><option>Google Drive / Dokumenty</option><option>OneDrive / Microsoft 365</option><option>Papierowy notes</option><option>Inne obecne narzędzie</option></select>
+          <label for="hub-rule">Jaka jedna zasada utrzyma tu porządek?</label>
+          <input id="hub-rule" maxlength="250" placeholder="Np. wszystkie ważne ustalenia trafiają do jednego notatnika; raz w tygodniu czyszczę skrzynkę.">
+          <div class="tip"><strong>Nie musisz wszystkiego synchronizować.</strong> Jeden główny zbiór aktualnych informacji to cel. Dostęp ChatGPT/Claude/Gemini do niego może być ręczny lub przez dozwolony konektor — dopiero po sprawdzeniu uprawnień.</div>
+          <div class="actions"><button type="button" class="button quiet" data-back="2">← Wróć</button><button type="button" class="button primary" data-next="2">Ustal codzienny rytuał →</button></div>
+        </section>
+        <section class="stage" data-panel="3" aria-labelledby="title-3" hidden>
+          <p class="kicker">Etap 03 / Konsekwencja</p>
+          <h2 id="title-3">Zasady, które da się naprawdę utrzymać.</h2>
+          <p class="hint-head">Zacznij od krótkiego, powtarzalnego systemu. Poniższe czasy są przykładami — możesz je zmienić.</p>
+          <div class="routine">
+            <div class="routine-tag">RANO · propozycja: 5 min</div>
+            <label for="morning">Jak zacznę dzień?</label>
+            <input id="morning" maxlength="260" placeholder="Np. sprawdzę kalendarz i wybiorę jeden priorytet.">
+          </div>
+          <div class="routine">
+            <div class="routine-tag">WIECZOREM · propozycja: 3 min</div>
+            <label for="evening">Jak zamknę dzień?</label>
+            <input id="evening" maxlength="260" placeholder="Np. oznaczę wykonane sprawy i przeniosę najwyżej jedną zaległość.">
+          </div>
+          <div class="routine">
+            <div class="routine-tag">RAZ W TYGODNIU · propozycja: 15 min</div>
+            <label for="weekly">Jak zrobię przegląd?</label>
+            <input id="weekly" maxlength="260" placeholder="Np. uporządkuję skrzynkę, ocenię projekty i zaplanuję ważny blok.">
+          </div>
+          <div class="tip"><strong>Test prostoty:</strong> gdy nie masz siły lub dostępu do AI, ten system nadal powinien działać.</div>
+          <div class="actions"><button type="button" class="button quiet" data-back="3">← Wróć</button><button type="button" class="button primary" data-next="3">Uprość jeden proces →</button></div>
+        </section>
+        <section class="stage" data-panel="4" aria-labelledby="title-4" hidden>
+          <p class="kicker">Etap 04 / AS-IS → TO-BE</p>
+          <h2 id="title-4">Najpierw zrozum pracę. Potem ją ulepsz.</h2>
+          <p class="hint-head">Weź tylko jeden powtarzalny proces, np. przygotowanie odpowiedzi na częste pytania. Nie zaczynaj od pełnej automatyzacji.</p>
+          <div class="process-cols">
+            <div class="process-panel"><span class="process-tag">TERAZ · AS-IS</span><label for="as-is">Jak ten proces przebiega dziś?</label><textarea id="as-is" maxlength="600" rows="5" placeholder="Np. mail → szukanie informacji w kilku plikach → pisanie od początku → wysyłka."></textarea></div>
+            <div class="process-panel proposed"><span class="process-tag">PO ZMIANIE · TO-BE</span><label for="to-be">Jak mógłby przebiegać prościej?</label><textarea id="to-be" maxlength="600" rows="5" placeholder="Np. pytanie → odpowiedź z zatwierdzonej bazy FAQ → sprawdzenie przez człowieka → wysyłka."></textarea></div>
+          </div>
+          <label for="bottleneck">Co jest największym wąskim gardłem?</label>
+          <input id="bottleneck" maxlength="250" placeholder="Np. brak aktualnych, wspólnych odpowiedzi.">
+          <label for="human-check">Co zawsze wymaga decyzji lub kontroli człowieka?</label>
+          <input id="human-check" maxlength="250" placeholder="Np. poprawność faktów, ton i zatwierdzenie wysyłki.">
+          <div class="tip"><strong>Wartość:</strong> nawet dobrze uporządkowane FAQ bez automatyzacji może być skutecznym usprawnieniem.</div>
+          <div class="actions"><button type="button" class="button quiet" data-back="4">← Wróć</button><button type="button" class="button primary" data-next="4">Dobierz AI do potrzeb →</button></div>
+        </section>
+        <section class="stage" data-panel="5" aria-labelledby="title-5" hidden>
+          <p class="kicker">Etap 05 / Dopasowanie</p>
+          <h2 id="title-5">Tyle AI, ile rzeczywiście potrzebujesz.</h2>
+          <p class="hint-head">Wybierz poziom odpowiadający Twoim umiejętnościom, czasowi i gotowości do testowania. Nie musisz zaczynać od agentów.</p>
+          <fieldset class="level-options"><legend>Na jakim poziomie chcesz zacząć?</legend>
+            <label><input type="radio" name="ai-level" value="manual" checked><span><strong>Poziom 1 · Ręcznie</strong><small>Asystent przygotowuje propozycję; samodzielnie przenoszę zatwierdzony rezultat.</small></span></label>
+            <label><input type="radio" name="ai-level" value="connector"><span><strong>Poziom 2 · Konektor</strong><small>Połączone narzędzie korzysta z uprawnionych danych, jeśli ta funkcja jest dostępna.</small></span></label>
+            <label><input type="radio" name="ai-level" value="automation"><span><strong>Poziom 3 · Automatyzacja</strong><small>Konfiguruję wyzwalacz, reguły, logi błędów i zatwierdzanie działań.</small></span></label>
+          </fieldset>
+          <div class="two-col">
+            <div><label for="assistant">Główny asystent (jeden)</label><select id="assistant"><option value="">Jeszcze nie wybieram</option><option>ChatGPT</option><option>Claude</option><option>Gemini</option><option>Microsoft Copilot</option><option>Inny</option></select></div>
+            <div><label for="action-place">Gdzie trafi zatwierdzony wynik?</label><select id="action-place"><option value="">Wybierz docelowe miejsce</option><option>Moja baza wiedzy</option><option>Lista zadań</option><option>Kalendarz</option><option>Dokument lub arkusz</option><option>Inne</option></select></div>
+          </div>
+          <label for="handoff">Jak przekażę wynik do docelowego miejsca?</label>
+          <input id="handoff" maxlength="350" placeholder="Np. skopiuję zatwierdzoną odpowiedź do Notion.">
+          <div class="mode-explainer" id="mode-explainer" role="status" aria-live="polite"></div>
+          <div class="links"><a href="/ai-tools.html" target="_blank" rel="noopener noreferrer">Katalog narzędzi i gotowych połączeń <span aria-hidden="true">↗</span></a><a href="/lab.html" target="_blank" rel="noopener noreferrer">Dodatkowe ćwiczenie z priorytetem i mikrostartem <span aria-hidden="true">↗</span></a></div>
+          <div class="tip"><strong>Ważne:</strong> wskazanie konektora lub automatyzacji jest planem, nie aktywacją. Aplikacja nie łączy kont ani nie zapisuje wyników w innych usługach.</div>
+          <div class="actions"><button type="button" class="button quiet" data-back="5">← Wróć</button><button type="button" class="button primary" data-next="5">Ułóż eksperyment na 7 dni →</button></div>
+        </section>
+        <section class="stage" data-panel="6" aria-labelledby="title-6" hidden>
+          <p class="kicker">Etap 06 / Wdrożenie</p>
+          <h2 id="title-6">Nie idealny system. Pierwszy działający tydzień.</h2>
+          <p class="hint-head">Zapisz konkretny, mały test. Nie obiecuj automatycznej transformacji — zbierasz własne obserwacje.</p>
+          <label for="first-action">Jeden pierwszy krok, który faktycznie wykonam</label>
+          <input id="first-action" maxlength="280" placeholder="Np. zapiszę w bazie pięć najczęstszych pytań i poprawne odpowiedzi.">
+          <label for="when">Kiedy wykonam ten krok?</label>
+          <input id="when" maxlength="200" placeholder="Np. jutro po porannej kawie, przez 15 minut.">
+          <div class="two-col"><div><label for="if">Jeśli pojawi się przeszkoda…</label><input id="if" maxlength="230" placeholder="Np. zabraknie mi czasu"></div><div><label for="then">…to zrobię…</label><input id="then" maxlength="230" placeholder="Np. uzupełnię tylko jedno pytanie"></div></div>
+          <label for="week-check">Po 7 dniach sprawdzę…</label>
+          <input id="week-check" maxlength="280" placeholder="Np. czy udało mi się użyć przygotowanej bazy przynajmniej dwa razy.">
+          <div class="ready-state" id="ready-state" role="status" aria-live="polite"></div>
+          <div class="summary" aria-labelledby="summary-title">
+            <div class="summary-heading"><h3 id="summary-title">Moja karta systemu produktywności</h3><span>Osobisty rezultat warsztatu</span></div>
+            <div id="summary-content"></div>
+          </div>
+          <div class="export-actions">
+            <button type="button" class="button primary" id="download-txt">Pobierz kartę (.txt)</button>
+            <button type="button" class="button outline" id="download-md">Do Notion (.md)</button>
+            <button type="button" class="button outline" id="print-card">Drukuj / zapisz PDF</button>
+            <button type="button" class="button quiet" id="copy-card">Kopiuj tekst</button>
+          </div>
+          <p class="fine-print">Zapis jest lokalny na tym urządzeniu. Eksport nie tworzy bazy ani przypomnienia. Plan to hipoteza do sprawdzenia, nie gwarancja oszczędności czasu.</p>
+          <div class="actions"><button type="button" class="button quiet" data-back="6">← Wróć i popraw</button><a class="button outline" href="/ai-tools.html">Zobacz materiały dodatkowe</a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">NAVI · Najpierw człowiek i proces, potem technologia · <a href="/">Pozostałe ćwiczenia</a></footer>
+</body>
+</html>
