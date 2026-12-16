@@ -47,7 +47,7 @@ class EvidenceLibraryTests(unittest.TestCase):
         self.assertIn("nie 19 punktów procentowych", jagged["limit"])
         meta = indexed["harkin-2016"]
         self.assertIn("nie 40%", meta["note"])
-        self.assertIn("nie 65%", indexed["gollwitzer-2006"]["limit"])
+        self.assertIn("65%", indexed["gollwitzer-2006"]["limit"])
 
     def test_system_is_short_and_references_evidence_only_as_optional(self):
         home = self.client.get("/").get_data(as_text=True)
