@@ -1,7 +1,7 @@
 {
   "version": 2,
   "builds": [
-    { "src": "app.py", "use": "@vercel/python" }
+    { "src": "app.py", "use": "@vercel/python", "config": { "includeFiles": "scorm/dist/NAVI-kurs.html" } }
   ],
   "routes": [
     { "src": "/(.*)", "dest": "app.py" }
