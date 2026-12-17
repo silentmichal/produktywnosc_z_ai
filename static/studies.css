@@ -1,0 +1,22 @@
+.study-bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 16px;padding:6px 12px;background:#e6f1eb;color:#143f36;font:600 13px/1.4 Manrope,system-ui,sans-serif}
+.study-bar strong{text-align:center}
+.study-dialog{margin:auto;max-width:min(680px,94vw);width:100%;max-height:88vh;max-height:88dvh;border:none;border-radius:16px;padding:0;background:#fbfcf7;color:#163e34;font:400 16px/1.55 Manrope,system-ui,sans-serif;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere;box-shadow:0 16px 60px #07201d40}
+.study-dialog::backdrop{background:#081e1b99}
+.study-top,.study-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.study-top{justify-content:space-between;position:sticky;top:0;padding:12px 5%;border-bottom:1px solid #c4d7cd;background:#fbfcf7;z-index:1}
+.study-inner{padding:18px 5% 25px}
+.study-dialog p,.study-dialog h3{margin:8px 0 14px;color:inherit;font:inherit;white-space:pre-line}
+.study-dialog h3{margin:20px 0 6px;font-size:19px;font-weight:800}
+.study-dialog button,button.study-open,button.study-exit{cursor:pointer;border:1px solid #86a99d;font:700 14px/1.35 Manrope,system-ui,sans-serif;color:#124b3b;background:white;border-radius:8px;padding:8px 12px;min-height:36px;height:auto;white-space:normal}
+.study-dialog button:hover,button.study-open:hover,button.study-exit:hover{color:#07362c;background:#dcf2d0}
+.study-dialog button[aria-pressed=true],.study-dialog .study-launch{background:#103e36;color:white}
+.study-dialog .study-note{font-size:14px;color:#45665b}
+.study-dialog a,.study-dialog summary{color:#075e48;font-weight:700;cursor:pointer}
+.study-dialog details{margin:18px 0;border-block:1px solid #bed2c6}
+.study-dialog summary{padding:14px 0}
+.study-row{padding:15px 0;border-top:1px solid #ceddd5}
+.study-row p{margin:6px 0 9px}
+.study-dialog button:focus-visible,.study-open:focus-visible,.study-exit:focus-visible{outline:3px solid #b8640a;outline-offset:2px}
+@media(max-width:650px){.study-bar span{display:none}.study-bar{gap:5px;padding:5px}.study-bar strong{order:3;width:100%;font-size:12px}.study-bar button{font-size:12px;padding:6px 7px}.study-actions button{flex:1}.study-dialog{font-size:15px}}
+@media(max-height:480px){.study-bar{padding:1px}.study-bar strong{display:none}.study-bar button{font-size:12px;min-height:28px;padding:4px}}
+.study-open{scroll-margin-block:35vh}

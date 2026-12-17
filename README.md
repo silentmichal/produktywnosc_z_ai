@@ -1,5 +1,7 @@
 # NAVI — „Produktywność z AI: od uwagi do mierzalnego efektu”
 
+[Marta i Adam — dwa pokazy, instrukcja prowadzenia i pomoc przy pustych polach](docs/STUDIA_PRZYPADKOW.md)
+
 Interaktywny warsztat po polsku o odzyskiwaniu uwagi, bezpiecznym wykorzystaniu AI, weryfikacji wyników i mierzeniu rzeczywistego efektu pracy. Projekt korzysta z Flask oraz zwykłego HTML, CSS i JavaScript. Uczestnik może przejść warsztat bez zakładania konta; odpowiedzi pozostają w pamięci jego przeglądarki.
 
 ## Co zawiera

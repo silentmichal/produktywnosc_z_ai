@@ -11,7 +11,8 @@ def js(v):return json.dumps(v,ensure_ascii=False).replace('</','<\\/')
 fonts=''
 for n,wt in [(1,400),(3,600),(5,800),(0,500)]:
  fonts+='@font-face{font-family:'+('Manrope' if n else 'Lora')+';font-weight:'+str(wt)+';font-style:'+('normal' if n else 'italic')+';font-display:swap;src:url('+data(f'../static/navi/f{n}.ttf' if n else 'assets/f0.ttf','font/ttf')+') format("truetype")}\n'
-css=fonts+text('style.css')
+css=fonts+text('style.css')+'\n'+text('../static/studies.css')
+studies=text('../static/studies.js')
 pics=[3,4,8,9,12]
 photos={str(i):data('../static/navi/p9.jpg' if i==9 else 'assets/p%d.jpg'%i,'image/jpeg') for i in pics}
 credits='Zdjęcia • Unsplash License • https://unsplash.com/license\n'+'\n'.join(['https://images.unsplash.com/photo-'+text('photos').splitlines()[j] for j in pics])+'\n\nManrope\n'+text('../static/navi/manrope.txt')+'\nLora\n'+text('assets/lora.txt')
@@ -25,7 +26,7 @@ for g in src['toolbox']['groups']:
   for k,v in tool.get('sampleData',{}).items():tool['sampleData'][k]=v.replace('; ',', ')
 for code in ['lessons','runtime','base','course','practice','card','ui']:
  assert '</script' not in text(code+'.js').lower()
-code='\n'.join(text(f+'.js') for f in ['lessons','runtime','base','course','practice','card','ui'])
+code=studies+'\n'+'\n'.join(text(f+'.js') for f in ['lessons','runtime','base','course','practice','card','ui'])
 root='<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>NAVI · Odzyskaj uwagę</title>'
 body='<div id="app"></div><dialog id="panel" aria-labelledby="panelTitle"></dialog><div id="toast" hidden role="status"></div><noscript>Włącz JavaScript, aby przejść kurs.</noscript>'
 instructions="""NAVI  /  ODZYSKAJ UWAGĘ
@@ -33,6 +34,9 @@ Produktywność z AI • instrukcja dla administratora i prowadzącego
 
 IMPORT
 Wybierz jedną paczkę ZIP. Dla Moodle użyj SCORM 1.2. W systemie zgodnym z SCORM 2004 4th Edition możesz wybrać drugi wariant. Wgraj cały plik jako aktywność SCORM. Nie rozpakowuj go i nie zagnieżdżaj w kolejnym archiwum. Zasób ma jeden SCO, uruchamiany przez index.html. Otwórz go w dużym oknie lub w pełnej szerokości. Jeśli platforma narzuca dodatkową nawigację, warto ją ukryć. Zezwól na obsługę JavaScript, pamięć przeglądarki i pobieranie plików z ramki kursu. Kurs nie potrzebuje konta u dostawcy AI. Linki w bibliografii są opcjonalne.
+
+PRZYKŁADY
+Wybierz „Przykłady krok po kroku” i postać. Pokaz używa danych symulowanych. Aby zapisać własny wynik, wybierz „Wróć do własnych danych”. Scenariusz prowadzącego znajduje się w pliku studia.md w pakiecie.
 
 ZALICZENIE
 Test na ekranie 30 ma 10 pytań po 10 punktów. Próg wynosi 80/100. Ćwiczenia, kolejność ekranów i przeglądy po 7 i 30 dniach są dobrowolne. Próby w obrębie kursu można ponawiać. Liczy się najwyższy wynik. Do raportowania zaliczenia w LMS wybierz status „passed” lub próg 80%, nie sam fakt ukończenia. W wersji 1.2 raportowany jest lesson_status incomplete / failed / passed. W wersji 2004 wysłanie testu kończy podejście (completed), a success_status rozróżnia failed i passed. W przeglądzie lub podglądzie LMS wynik nie jest nadpisywany. Nowa próba uruchomiona przez LMS może mieć własny stan.
@@ -87,7 +91,7 @@ for old in [True,False]:
  shutil.copytree(schemas,folder,dirs_exist_ok=True)
  parts=['source.js','lessons.js','runtime.js','base.js','course.js','practice.js','card.js','ui.js']
  web=root+'<link rel="stylesheet" href="style.css"></head><body>'+body+''.join(f'<script src="{x}"></script>' for x in parts)+'</body></html>'
- files={'index.html':web,'style.css':css,'source.js':start(ver)+'const photos='+js(photos)+',credits='+js(credits)+';\nconst source='+json.dumps(src,indent=2,ensure_ascii=False)+';','licences.txt':credits,'instrukcja.txt':instructions}
+ files={'index.html':web,'style.css':css,'source.js':start(ver)+studies+'\n'+'const photos='+js(photos)+',credits='+js(credits)+';\nconst source='+json.dumps(src,indent=2,ensure_ascii=False)+';','licences.txt':credits,'instrukcja.txt':instructions,'studia.md':text('../docs/STUDIA_PRZYPADKOW.md')}
  for k in parts[1:]:files[k]=text(k)
  files['imsmanifest.xml']=manifest(old,files.keys())
  for f,v in files.items():(folder/f).write_text(v)

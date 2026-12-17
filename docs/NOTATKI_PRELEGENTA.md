@@ -1,5 +1,7 @@
 # Notatki prowadzącego — Produktywność z AI
 
+[Marta i Adam — dwa pokazy, instrukcja prowadzenia i pomoc przy pustych polach](STUDIA_PRZYPADKOW.md)
+
 **Wersja 1.0 · 60 minut · prezentacja 16:9**  
 **Aplikacja ćwiczeniowa:** `/experiment.html`  
 **Biblioteka badań:** `/evidence.html`
@@ -63,7 +65,7 @@ Mierz cały proces od startu do wyniku gotowego do użycia. Ustal kryteria jako�
 Dobre polecenie zawiera cel, kontekst, ograniczenia, kryteria i format. Dodaj instrukcję: brak danych oznacz, nie wymyślaj.
 
 ### 14. Demo: odpowiedź klientowi · 00:28–00:33
-Pracuj na fikcyjnych danych: rower Luma 7, cena 1 899 PLN, dostawa do 5 dni, gwarancja 24 miesiące. Koszt dostawy i zasady zwrotu są niepotwierdzone. Udostępnij ekran, wklej brief i prompt, pokaż odpowiedź i sprawdź każdą liczbę względem źródła. Przy awarii narzędzia użyj lokalnej kopii.
+Pracuj na fikcyjnych danych: rower Luma 7, cena 1 899 PLN, dostawa do 5 dni roboczych, gwarancja 24 miesiące. Koszt dostawy i zasady zwrotu są niepotwierdzone. Udostępnij ekran, wklej brief i prompt, pokaż odpowiedź i sprawdź każdą liczbę względem źródła. Przy awarii narzędzia użyj lokalnej kopii.
 
 ### 15. Granica możliwości AI · 00:33–00:34
 Dell’Acqua et al.: 758 konsultantów BCG. W zadaniach wewnątrz granicy AI uczestnicy ukończyli 12,2% więcej zadań i pracowali 25,1% szybciej. W jednym zadaniu poza granicą mieli o 19 punktów procentowych mniejszą szansę poprawnej odpowiedzi. To GPT-4 i specyficzny eksperyment, nie uniwersalna ocena obecnych modeli. Źródło: https://doi.org/10.1287/orsc.2025.21838
@@ -78,7 +80,7 @@ Lee et al.: ankieta 319 pracowników i 936 przykładów. Większa pewność co d
 40% respondentów ankiety w USA deklarowało otrzymanie workslop w ostatnim miesiącu; średni deklarowany czas obsługi incydentu wynosił 1 h 56 min. To ankieta, nie eksperyment. Zapytaj: „Czy AI czasem przenosi pracę z autora na odbiorcę?”. Źródło: https://www.betterup.com/workslop
 
 ### 19. TO-BE · 00:39–00:42
-Przykład dydaktyczny: 20 min bez AI, 5 min generowania + 7 min kontroli i poprawek = 12 min. Oszczędność netto 8 min przy tej samej jakości. To fikcyjne liczby, nie wynik badania. Uczestnicy uzupełniają kartę w aplikacji; nie wymyślają brakujących wyników.
+Przykład dydaktyczny: Marta poświęca 12 min bez AI. Z AI przygotowanie trwa 2 min, generowanie 1 min, kontrola 3 min i poprawki 2 min. Oszczędność na zadaniu wynosi 4 min przy tej samej jakości. To fikcyjne liczby, nie wynik badania. Uczestnicy uzupełniają kartę w aplikacji; nie wymyślają brakujących wyników.
 
 ### 20. Decyzja o wdrożeniu · 00:42–00:43
 Jeśli jest szybciej i jakość nie spadła, powtórz test. Jeśli szybciej, ale gorzej — nie wdrażaj bez poprawy. Jeśli czas bez zmian, sprawdź, czy wzrosła jakość lub spadło ryzyko.

@@ -1,5 +1,7 @@
 # Scenariusz warsztatu: Produktywność z AI — od uwagi do mierzalnego efektu
 
+[Marta i Adam — dwa pokazy, instrukcja prowadzenia i pomoc przy pustych polach](STUDIA_PRZYPADKOW.md)
+
 **Wersja robocza:** 16 grudnia 2026  
 **Czas:** 45–60 minut  
 **Główna praktyka:** jeden kompletny eksperyment AI, od wyboru zadania do pomiaru i decyzji.  
@@ -74,9 +76,9 @@ To prosta reguła warsztatowa do rozpoczęcia rozmowy. Nie zastępuje polityki b
 Oszczędność netto = czas bez AI − (przygotowanie promptu + generowanie + czytanie/weryfikacja + poprawki)
 
 Przykład dydaktyczny (nie wynik badania):
-- bez AI: 20 minut, jakość 4/5;
-- AI: generowanie 5 minut + kontrola 4 minuty + poprawki 3 minuty = 12 minut;
-- różnica: 8 minut; jakość po AI nadal 4/5.
+- bez AI: 12 minut, jakość 4/5;
+- AI: przygotowanie 2 minuty + generowanie 1 minuta + kontrola 3 minuty + poprawki 2 minuty = 8 minut;
+- różnica: 4 minuty; jakość po AI nadal 4/5.
 
 Interpretacja:
 - krócej i jakość nie spadła — warto powtórzyć test;

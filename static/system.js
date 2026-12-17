@@ -42,6 +42,7 @@
   let resetRemaining = 60;
 
   function readSaved() {
+    if (NaviCases.id) {Object.assign(state,NaviCases.example.personal,{maxStep:6,step:NaviCases.step});return}
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
       if (!saved || Array.isArray(saved) || typeof saved !== 'object') return;
@@ -59,6 +60,7 @@
   }
 
   function persist() {
+    if (NaviCases.id) return;
     try {
       localStorage.setItem(KEY,JSON.stringify(state));
     } catch (_error) {
@@ -180,7 +182,7 @@
   ];
 
   function cardMarkdown() {
-    const lines=['# Mój osobisty system produktywności 2027','',
+    const lines=[...(NaviCases.id?[NaviCases.mode()]:[]), '# Mój osobisty system produktywności 2027','',
       'To jest plan do przetestowania, nie gwarancja poprawy produktywności.'];
     for (const [heading,entries] of sectionRows()) {
       lines.push('', '## '+heading);
@@ -339,27 +341,7 @@
     },250);
   }
 
-  const SAMPLE = {
-    goal:'Szybciej i spójniej odpowiadać na częste pytania klientów.',
-    problem:'Odpowiedzi są porozrzucane po mailach, więc szukam ich i piszę od początku.',
-    evidence:'Zmierzę czas przygotowania 5 przykładowych odpowiedzi.',
-    area1:'Praca',area2:'Dom',area3:'Rozwój i odpoczynek',
-    hub:'Notion',hubRule:'Jedna baza aktualnych odpowiedzi i cotygodniowy przegląd zmian.',
-    morning:'Sprawdzam plan i wybieram jedną najważniejszą czynność.',
-    evening:'Zamykam wykonane sprawy i zostawiam jedną ważną na jutro.',
-    weekly:'Porządkuję nowe notatki i przeglądam bazę FAQ przez 15 minut.',
-    asIs:'Wiadomość → przeszukiwanie starej poczty → pisanie odpowiedzi od początku → wysyłka.',
-    toBe:'Wiadomość → odpowiedź z zatwierdzonego FAQ → sprawdzenie faktów i tonu → wysyłka przez człowieka.',
-    bottleneck:'Nie mam jednego, aktualnego źródła odpowiedzi.',
-    humanCheck:'Sprawdzam poprawność informacji, obietnice i zatwierdzam wiadomość.',
-    aiLevel:'manual',assistant:'ChatGPT',actionPlace:'Moja baza wiedzy',
-    handoff:'Kopiuję szkic z ChatGPT i zapisuję po weryfikacji do Notion.',
-    firstAction:'Zapiszę pięć najczęściej zadawanych pytań.',
-    when:'Jutro po pierwszej kawie, 15 minut.',
-    ifBarrier:'Nie będę miał czasu na pięć pytań.',
-    thenAction:'Zapiszę tylko jedno pytanie i poprawną odpowiedź.',
-    weekCheck:'Sprawdzę, czy przy dwóch wiadomościach użyłem bazy FAQ zamiast szukać od nowa.'
-  };
+  const SAMPLE = {...NaviCases.sample('marta').personal,partnerMode:'none',partnerCadence:'manual',resetNeed:''};
 
   function bind() {
     for (const [key,id] of Object.entries(IDS)) {
@@ -375,13 +357,13 @@
     $$('[data-back]').forEach(button=>button.addEventListener('click',()=>stageGo(Number(button.dataset.back)-1)));
     $$('[data-step]').forEach(button=>button.addEventListener('click',()=>stageGo(Number(button.dataset.step))));
     $('#example-button').addEventListener('click',()=>{
-      if ((trimmed(state.goal)||trimmed(state.problem))&&!window.confirm('Zastąpić bieżące dane fikcyjnym przykładem?'))return;
+      if (Object.keys(DEFAULTS).some(k=>state[k]!==DEFAULTS[k])&&!window.confirm('Zastąpić bieżące dane fikcyjnym przykładem?'))return;
       state={...DEFAULTS,...SAMPLE,step:1,maxStep:1};
       populate();persist();stageGo(1);show('Wczytano fikcyjny przykład. Możesz edytować każdą odpowiedź.');
     });
     $('#clear-system').addEventListener('click',()=>{
       if (!window.confirm('Usunąć wszystkie odpowiedzi z tego systemu zapisane na tym urządzeniu?'))return;
-      try{localStorage.removeItem(KEY);}catch(_error){}
+      try{if (!NaviCases.id) localStorage.removeItem(KEY);}catch(_error){}
       state={...DEFAULTS};stopResetTimer();populate();stageGo(1);
       show('Notatki systemu zostały wyczyszczone na tym urządzeniu.');
     });

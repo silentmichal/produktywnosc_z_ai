@@ -51,18 +51,18 @@ if(lms.status==='passed')s.best=Math.max(80,s.best||0);
 if(!Number.isInteger(s.i)||s.i<0||s.i>last)s.i=0;
 let d=locget('.d',{}), keyNames=locget('.names',{}),counter;
 const short=x=>String(x||'').trim();
-const keep=()=>{locset('.d',d);locset('.names',keyNames);info()};
+const keep=()=>{if(NaviCases.id)return;locset('.d',d);locset('.names',keyNames);info()};
 function info(){
  const el=$('#sync');if(!el)return;
- const msg=!localOK?'Pamięć niedostępna. Pobierz kartę.':lms.broken?'Błąd zapisu w LMS':lms.readonly?'Tryb przeglądu':lms.active?'SCORM '+edition+' · LMS':edition==='web'?'Zapis lokalny':'Tryb lokalny bez LMS';
+ const msg=NaviCases.id?'Pokaz bez zapisu':!localOK?'Pamięć niedostępna. Pobierz kartę.':lms.broken?'Błąd zapisu w LMS':lms.readonly?'Tryb przeglądu':lms.active?'SCORM '+edition+' · LMS':edition==='web'?'Zapis lokalny':'Tryb lokalny bez LMS';
  el.textContent=msg;el.classList.toggle('bad',!localOK||lms.broken||(!lms.active&&edition!=='web'));
 }
-function save(){if(lms.active)lms.save(s);else locset('.p',s);info()}
+function save(){if(NaviCases.id)return;if(lms.active)lms.save(s);else locset('.p',s);info()}
 function mark(){if(!s.seen.includes(s.i))s.seen.push(s.i);save()}
-window.addEventListener('pagehide',e=>{if(!e.persisted)lms.finish(s);else save()});
-window.addEventListener('unload',()=>lms.finish(s));
+window.addEventListener('pagehide',e=>{if(!e.persisted)lms.finish(personalSession?.s||s);else save()});
+window.addEventListener('unload',()=>lms.finish(personalSession?.s||s));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!lms.ended)save()});
-function endSession(){lms.finish(s);$('#app').innerHTML=`<div class="wrap"><h1>${lms.broken?'Sprawdź zapis w LMS':'Sesja zakończona'}</h1><p>${lms.broken?'Platforma nie potwierdziła zapisu. Sprawdź wynik w systemie szkoleniowym.':'Możesz zamknąć to okno i wrócić do platformy.'}</p></div>`}
+function endSession(){lms.finish(personalSession?.s||s);$('#app').innerHTML=`<div class="wrap"><h1>${lms.broken?'Sprawdź zapis w LMS':'Sesja zakończona'}</h1><p>${lms.broken?'Platforma nie potwierdziła zapisu. Sprawdź wynik w systemie szkoleniowym.':'Możesz zamknąć to okno i wrócić do platformy.'}</p></div>`}
 function flash(msg){const n=$('#toast');n.textContent=msg;n.hidden=false;clearTimeout(counter);counter=setTimeout(()=>n.hidden=true,3300)}
 function dl(name,str,type){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([str],{type}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),12000)}
 async function copy(t){try{await navigator.clipboard.writeText(t);flash('Skopiowano do schowka.')}catch{let a=document.createElement('textarea');a.value=t;($('#panel').open?$('#panel'):document.body).append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();if(ok)flash('Skopiowano do schowka.');else popup('Skopiuj zaznaczony tekst','<textarea id="manual" rows="9">'+esc(t)+'</textarea>'),$('#manual').select()}}

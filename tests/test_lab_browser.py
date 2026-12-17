@@ -52,6 +52,76 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.assertEqual(self.errors, [], f"Browser JavaScript errors: {self.errors}")
         self.context.close()
 
+
+    def test_case_demos_do_not_replace_participant_data(self):
+        p = self.page
+        p.set_default_timeout(4500)
+        p.goto(self.base + "/experiment.html")
+        p.fill("#task-name", "Moje zadanie")
+        p.click(".study-bar .study-open")
+        p.click(".study-actions button:last-child")
+        p.locator(".study-row button").first.click()
+        self.assertEqual(p.input_value("#task-name"), "Moje zadanie")
+        self.assertIn("zero", p.input_value("#task-goal"))
+        snapshot = p.evaluate("JSON.stringify(localStorage)")
+        for name, expected in [("marta", "+4 min"), ("adam", "-6 min")]:
+            p.goto(self.base + "/experiment.html?demo=" + name)
+            p.click('[data-go="4"]')
+            self.assertTrue(p.input_value("#ai-output"))
+            self.assertEqual(p.locator("[data-review]:checked").count(), 0)
+            for box in p.locator("[data-review]").all():
+                box.check()
+            p.click('[data-next="5"]')
+            p.click("#calculate-result")
+            self.assertIn(expected, p.inner_text("#result-card"))
+            p.click('[data-next="6"]')
+            self.assertTrue(p.input_value("#next-step"))
+            self.assertEqual(snapshot, p.evaluate("JSON.stringify(localStorage)"))
+        p.click(".study-exit")
+        self.assertEqual(p.input_value("#task-name"), "Moje zadanie")
+
+    def test_case_tool_templates_and_course_switching(self):
+        p = self.page
+        p.set_default_timeout(4500)
+        p.goto(self.base + "/scorm")
+        p.evaluate("render(2)")
+        p.fill('[data-k="f0"]', 'Moja prywatna notatka')
+        for index, result in [(0, '10 min'), (1, '-40 min')]:
+            p.click(".study-bar .study-open")
+            p.locator(".study-actions button").nth(index).click()
+            p.click(".study-launch")
+            self.assertNotIn("prywatna", p.input_value('[data-k="f0"]'))
+            p.evaluate("render(25)")
+            self.assertEqual(p.inner_text("#calc .big"),result)
+            for j in range(12):
+                p.evaluate("i=>openTool(i)", j)
+                self.assertTrue(p.evaluate("[...document.querySelectorAll('#tf textarea')].every(el=>el.value.trim())"))
+                p.evaluate("document.querySelector('#panel').close()")
+            p.click(".study-exit")
+            self.assertEqual(p.input_value('[data-k="f0"]'), "Moja prywatna notatka")
+
+    def test_case_mobile_modules(self):
+        p = self.page
+        p.set_default_timeout(5000)
+        p.set_viewport_size({"width": 360, "height": 800})
+        for path in ("", "system.html", "lab.html", "ai-tools.html", "evidence.html", "scorm"):
+            p.goto(self.base + "/" + path + "?demo=adam")
+            if not path:
+                p.wait_for_selector("#hero-title:not(:empty)")
+                p.click(".extras-nav summary")
+                p.click('[data-view-target="toolbox"]')
+                p.locator(".toolbox-core [data-tool-start]").first.click()
+                self.assertTrue(p.locator("#toolbox-entry-form textarea").first.input_value())
+            if path == "system.html":
+                self.assertIn("zero",p.input_value("#goal"))
+            if path == "lab.html":
+                self.assertIn("raportu",p.input_value("#tasks"))
+            p.click(".study-bar .study-open")
+            self.assertIn("METR",p.inner_text(".study-dialog"))
+            self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth + 2 && document.querySelector('.study-dialog').scrollWidth <= innerWidth"))
+            p.keyboard.press('Escape')
+
+
     def test_admin_editor_edits_nested_fields_and_escapes_titles(self):
         content = json.loads((ROOT / 'static/content/default.json').read_text(encoding='utf-8'))
         content['exercises']['items'][0]['title'] = '<img src=x onerror=alert(1)>'
@@ -477,7 +547,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.assertIn("Weryfikacja", report)
         self.assertIn("Eksperyment na 7 dni", report)
         self.page.reload()
-        self.assertEqual(self.page.locator("#task-name").input_value(), "Przygotowanie odpowiedzi na pytanie klienta o zamówienie")
+        self.assertEqual(self.page.locator("#task-name").input_value(), "Przygotowanie odpowiedzi na pytanie klienta o rower Luma 7")
 
     def test_ai_experiment_risk_gate_and_three_error_exercise(self):
         self.page.goto(f"{self.base}/experiment.html")

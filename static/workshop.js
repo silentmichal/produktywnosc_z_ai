@@ -21,6 +21,7 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
   function loadLocalState() {
+    if (NaviCases.id) { Object.assign(userState,NaviCases.example.workshop); return; }
     try {
       const saved = JSON.parse(localStorage.getItem(stateKey) || '{}');
       if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return;
@@ -38,6 +39,7 @@
   }
 
   function saveLocalState() {
+    if (NaviCases.id) return;
     try { localStorage.setItem(stateKey, JSON.stringify(userState)); }
     catch (_) { showToast('Nie udało się zapisać w tej przeglądarce. Możesz pobrać kartę na końcu.'); }
   }
@@ -65,6 +67,8 @@
   }
 
   function showView(name) {
+    const menu=document.querySelector('.extras-nav');
+    if(menu) menu.open=false;
     $$('.view').forEach(view => {
       const active = view.dataset.view === name;
       view.hidden = !active;
@@ -172,7 +176,8 @@
     panel.innerHTML = `<div class="card-heading"><div><p class="eyebrow">${entry ? 'Edytujesz zapisany wpis' : esc(tool.groupLabel)}</p><h2>${entry ? 'Edytuj wpis' : `${esc(content.toolbox.newEntryTitle)}: ${esc(tool.label)}`}</h2></div><button type="button" class="copy-button" data-tool-cancel>zamknij</button></div>
       <p class="tool-guide-summary">${esc(tool.summary)}</p><p class="tool-guide-when"><strong>Kiedy użyć:</strong> ${esc(tool.when)}</p>
       <div class="tool-guide-columns"><div><h3>Jak przejść przez narzędzie</h3><ol>${tool.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div><div><div class="tool-example-heading"><h3>Przykład</h3><div class="tool-example-actions"><button type="button" class="button button-outline" data-tool-example>Pokaż przykład</button><button type="button" class="button button-quiet" data-tool-clear>Wyczyść</button></div></div><p>${esc(tool.example)}</p></div></div>
-      <form id="toolbox-entry-form"><label class="toolbox-entry-title-label" for="toolbox-entry-title">${esc(content.toolbox.entryTitleLabel)}</label><input id="toolbox-entry-title" name="entryTitle" required maxlength="120" value="${esc(entry?.title || '')}" placeholder="${esc(content.toolbox.entryTitlePlaceholder)}"><div class="toolbox-field-grid">${tool.fields.map(field => `<label for="tool-field-${esc(field.id)}">${esc(field.label)}<textarea id="tool-field-${esc(field.id)}" name="${esc(field.id)}" rows="3" placeholder="${esc(field.placeholder)}">${esc(data[field.id] || '')}</textarea></label>`).join('')}</div><div class="toolbox-form-actions"><button type="button" class="button button-quiet" data-tool-cancel>${esc(content.toolbox.cancelButton)}</button><button type="submit" class="button button-primary">${esc(entry ? content.toolbox.updateButton : content.toolbox.saveButton)}</button></div></form>`;
+      <form id="toolbox-entry-form" data-case-tool="${esc(tool.id)}">${NaviCases.toolButton}<label class="toolbox-entry-title-label" for="toolbox-entry-title">${esc(content.toolbox.entryTitleLabel)}</label><input id="toolbox-entry-title" name="entryTitle" required maxlength="120" value="${esc(entry?.title || '')}" placeholder="${esc(content.toolbox.entryTitlePlaceholder)}"><div class="toolbox-field-grid">${tool.fields.map(field => `<label for="tool-field-${esc(field.id)}">${esc(field.label)}<textarea id="tool-field-${esc(field.id)}" name="${esc(field.id)}" rows="3" placeholder="${esc(field.placeholder)}">${esc(data[field.id] || '')}</textarea></label>`).join('')}</div><div class="toolbox-form-actions"><button type="button" class="button button-quiet" data-tool-cancel>${esc(content.toolbox.cancelButton)}</button><button type="submit" class="button button-primary">${esc(entry ? content.toolbox.updateButton : content.toolbox.saveButton)}</button></div></form>`;
+    if (!entry) NaviCases.seedTool($("#toolbox-entry-form"));
   }
 
   function renderToolEntries() {
@@ -261,6 +266,7 @@
   }
 
   async function submitPollVote() {
+    if (NaviCases.id) return;
     const selected = $('input[name="attention-poll"]:checked');
     if (!selected || !pollVoterId) return;
     const button = $('#poll-vote'); button.disabled = true;
@@ -540,7 +546,7 @@
   }
 
   function downloadNotes() {
-    const lines = [content.hero.title, '', $('#final-sentence').textContent, '', '## Aukcja uwagi'];
+    const lines = [...(NaviCases.id?[NaviCases.mode()]:[]),content.hero.title, '', $('#final-sentence').textContent, '', '## Aukcja uwagi'];
     if (userState.fixed.length) lines.push('Zobowiązania nieprzesuwalne: ' + userState.fixed.join('; '));
     lines.push('Mój wybór: ' + distributionText(userState.desired), 'Typowy tydzień: ' + distributionText(userState.current));
     lines.push('', '## Decyzja o delegowaniu', 'Zadanie do oddania AI: ' + (userState.delegateOne || '—'), 'Pierwszy krok: ' + (userState.firstAction || '—'));
@@ -574,7 +580,12 @@
     renderContent();
     bindInteraction();
     renderDevil();
-    await refreshPoll();
+    if (NaviCases.id) {
+      const requested=new URLSearchParams(location.search).get('view');
+      if ($$('.view').some(el=>el.dataset.view===requested)) showView(requested);
+      $('#poll-options').textContent='Głosowanie jest wyłączone podczas pokazu.';
+      $('#poll-options').closest('section').querySelectorAll('button').forEach(el=>el.disabled=true);
+    } else await refreshPoll();
     resetTimer();
   }
 

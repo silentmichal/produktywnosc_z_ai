@@ -6,21 +6,12 @@
   let currentStage = 1;
   let highestStage = 1;
   const fields = ['task-name','task-goal','task-frequency','risk-level','risk-confirm','baseline-minutes','baseline-quality','done-criteria','source-context','task-constraints','output-format','prompt-output','ai-output','ai-prep-minutes','ai-generation-minutes','ai-review-minutes','ai-fix-minutes','ai-quality','ai-ready','next-step','test-frequency','success-criteria','review-date','human-boundary','partner-prompt'];
-  const sample = {
-    'task-name':'Przygotowanie odpowiedzi na pytanie klienta o zamówienie',
-    'task-goal':'Przygotować krótką, uprzejmą odpowiedź, która podaje wyłącznie potwierdzone informacje i wskazuje, czego jeszcze nie wiemy.',
-    'task-frequency':'2–3 razy w tygodniu',
-    'risk-level':'green',
-    'baseline-minutes':'12',
-    'baseline-quality':'4',
-    'done-criteria':'Wszystkie liczby i warunki zgodne ze źródłem; brak dopowiedzianych informacji; uprzejmy ton; odpowiedź gotowa do zatwierdzenia.',
-    'source-context':'Fikcyjne zamówienie: rower miejski Luma 7. Cena: 1 899 PLN. Dostawa: do 5 dni roboczych. Gwarancja: 24 miesiące. Nie mamy potwierdzonych informacji o kosztach dostawy ani zasadach zwrotu.',
-    'task-constraints':'Nie wymyślaj kosztów dostawy ani zasad zwrotu. Jeśli brakuje informacji, napisz, że trzeba je potwierdzić. Nie zmieniaj nazw, kwot ani terminów.',
-    'output-format':'E-mail z tematem, treścią i zakończeniem'
-  };
+  const sample = NaviCases.sample('marta').experiment;
+  const starterFields=fields.slice(0,fields.indexOf('prompt-output'));
   function value(id){const el=$('#'+id);return el?.type==='checkbox'?el.checked:(el?.value??'').trim();}
   function setValue(id,v){const el=$('#'+id);if(!el)return;if(el.type==='checkbox')el.checked=Boolean(v);else el.value=v??'';}
   function save(){
+    if(NaviCases.id)return;
     const data={};fields.forEach(id=>data[id]=value(id));
     data.reviewChecks={};$$('[data-review]').forEach(el=>data.reviewChecks[el.dataset.review]=el.checked);
     data.errorChecks={};$$('[data-error]').forEach(el=>data.errorChecks[el.dataset.error]=el.checked);
@@ -29,13 +20,14 @@
   }
   function load(){
     try{
-      const data=JSON.parse(localStorage.getItem(KEY)||'{}');
+      const data=NaviCases.example?.experiment||JSON.parse(localStorage.getItem(KEY)||'{}');
       fields.forEach(id=>{if(Object.prototype.hasOwnProperty.call(data,id))setValue(id,data[id]);});
       $$('[data-review]').forEach(el=>el.checked=Boolean(data.reviewChecks?.[el.dataset.review]));
       $$('[data-error]').forEach(el=>el.checked=Boolean(data.errorChecks?.[el.dataset.error]));
       highestStage=Math.max(1,Math.min(6,Number(data.highestStage)||1));
       currentStage=Math.max(1,Math.min(highestStage,Number(data.currentStage)||1));
-    }catch(_){localStorage.removeItem(KEY);}
+    }catch(_){if(!NaviCases.id)localStorage.removeItem(KEY);}
+    if(NaviCases.id){highestStage=6;currentStage=Math.min(4,NaviCases.step);buildPrompt();}
     updateRisk();setStage(currentStage);
   }
   function showStatus(message){const node=$('#status');node.textContent=message;node.hidden=false;window.clearTimeout(showStatus.timer);showStatus.timer=window.setTimeout(()=>node.hidden=true,3800);}
@@ -110,7 +102,7 @@
     const qualityDelta=aiQ-baseQ;
     let cls='warning',heading='Brak przewagi czasowej w tej próbie.',explanation='AI nie skróciło całego procesu. Możesz poprawić polecenie, uprościć kontrolę lub wybrać inne zadanie.';
     if(!ready||qualityDelta<0){cls='alert';heading='Nie wdrażaj jeszcze tego wyniku.';explanation='Wynik nie jest gotowy albo jego jakość spadła. Popraw polecenie i ponownie sprawdź rezultat. Nie licz oszczędności kosztem jakości.';}
-    else if(saved>0&&qualityDelta>=0){cls='success';heading='W tej próbie AI dało realną oszczędność czasu.';explanation='Cały proces z AI był krótszy, a oceniona jakość nie spadła. Powtórz test na kilku podobnych zadaniach, zanim uznasz to za stały efekt.';}
+    else if(saved>0&&qualityDelta>=0){cls='success';heading=NaviCases.id?'Symulacja pokazuje krótszy czas pracy.':'W tej próbie AI dało realną oszczędność czasu.';explanation='Cały proces z AI był krótszy, a oceniona jakość nie spadła. Powtórz test na kilku podobnych zadaniach, zanim uznasz to za stały efekt.';}
     else if(qualityDelta>0){cls='success';heading='AI poprawiło jakość, ale nie skróciło czasu.';explanation='To może być wartościowe, jeśli wyższa jakość jest ważniejsza niż czas. Sprawdź, czy dodatkowy koszt jest uzasadniony.';}
     const percent=baseline>0?Math.round(saved/baseline*100):0;
     $('#result-card').className='result-card '+cls;
@@ -120,7 +112,7 @@
   function reportText(){
     const result=calculate();
     return [
-      '# Mój eksperyment produktywności z AI','',
+      ...(NaviCases.id?[NaviCases.mode()]:[]),'# Mój eksperyment produktywności z AI','',
       '## 1. Zadanie','- Zadanie: '+value('task-name'),'- Rezultat: '+value('task-goal'),'- Częstotliwość: '+value('task-frequency'),'- Ryzyko: '+value('risk-level'),'',
       '## 2. Punkt wyjścia','- Czas bez AI: '+result.baseline+' min','- Jakość bez AI: '+result.baseQ+'/5','- Kryteria dobrej pracy: '+value('done-criteria'),'',
       '## 3. Materiał i polecenie','### Kontekst',value('source-context'),'### Ograniczenia',value('task-constraints'),'### Prompt',value('prompt-output'),'',
@@ -146,7 +138,11 @@
       setStage(n);}));
     $('#risk-level').addEventListener('change',()=>{updateRisk();save();});
     $('#risk-confirm').addEventListener('change',save);
-    $('#load-sample').addEventListener('click',()=>{Object.entries(sample).forEach(([id,v])=>setValue(id,v));updateRisk();save();showStatus('Wczytano fikcyjny przykład. Zmień go, jeśli chcesz pracować na własnym zadaniu.');});
+    $('#load-sample').addEventListener('click',()=>{if(fields.some(k=>k!=='output-format'&&value(k))&&!confirm('Zastąpić dane zadania przykładem i wyczyścić poprzednie pomiary?'))return;
+      fields.forEach(k=>setValue(k,''));
+      $$('[data-review],[data-error]').forEach(el=>el.checked=false);
+      highestStage=1;setStage(1);
+      starterFields.forEach(id=>setValue(id,sample[id]));updateRisk();save();showStatus('Wczytano fikcyjny przykład. Zmień go, jeśli chcesz pracować na własnym zadaniu.');});
     $('#build-prompt').addEventListener('click',()=>{if(!value('task-name')||!value('source-context')||!value('task-constraints')||!value('done-criteria')){showStatus('Uzupełnij zadanie, kontekst, ograniczenia i kryteria jakości.');return;}buildPrompt();showStatus('Polecenie gotowe. Skopiuj je do wybranego AI.');});
     $('#copy-prompt').addEventListener('click',()=>{const prompt=value('prompt-output')||buildPrompt();copyText(prompt);});
     $('#check-errors').addEventListener('click',()=>{const checked=$$('[data-error]:checked').map(el=>el.dataset.error).sort();const correct=['delivery','price','warranty'];const good=checked.length===3&&correct.every((x,i)=>x===checked[i]);const feedback=$('#error-feedback');feedback.className='feedback '+(good?'good':'bad');feedback.textContent=good?'Dobrze. Wszystkie trzy rozbieżności znalezione: cena, termin dostawy i okres gwarancji.':'Jeszcze nie. Porównaj każdą liczbę ze źródłem: 1 899 PLN, do 5 dni roboczych, 24 miesiące gwarancji.';save();});
@@ -173,7 +169,7 @@
     $('#copy-partner-prompt').addEventListener('click',()=>copyText(value('partner-prompt')||'Najpierw kliknij „Przygotuj instrukcję”.'));
     $('#download-report').addEventListener('click',downloadReport);
     $('#copy-report').addEventListener('click',()=>copyText(reportText()));
-    $('#clear-data').addEventListener('click',()=>{if(!window.confirm('Wyczyścić wszystkie odpowiedzi zapisane w tej przeglądarce?'))return;localStorage.removeItem(KEY);window.location.reload();});
+    $('#clear-data').addEventListener('click',()=>{if(!window.confirm('Wyczyścić wszystkie odpowiedzi zapisane w tej przeglądarce?'))return;if(!NaviCases.id)localStorage.removeItem(KEY);window.location.reload();});
     fields.forEach(id=>{const el=$('#'+id);if(el)el.addEventListener('input',()=>{if(id==='prompt-output')return;save();});});
     $$('[data-review],[data-error]').forEach(el=>el.addEventListener('change',save));
   }

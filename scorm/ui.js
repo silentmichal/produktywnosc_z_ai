@@ -20,7 +20,7 @@ function render(i,focus=true){
  if(s.i!==i)stop();s.i=i;mark();
  let home=i===0,j=chapter(i);
  $('#app').innerHTML=`<header class="top"><button type="button" class="brand" data-action="go:0" aria-label="NAVI, strona tytułowa"><span>✳︎</span>NAVI</button><div class="bar"></div>${btn(icon('menu')+'<span>Spis treści</span>','menu','plain','aria-label="Spis treści"')}<div class="space"></div>${btn(icon('grid')+'<span>Narzędziownik</span>','tools','plain','aria-label="Narzędziownik"')}${btn(icon('book')+'<span>Moja karta</span>','notes','plain','aria-label="Moja karta"')}${btn('?','help','help','aria-label="Pomoc i zapis"')}${document.fullscreenEnabled?btn(icon('expand'),'full','plain','aria-label="Przełącz pełny ekran"'):''}</header>
- <main tabindex="-1" class="${home?'cover':'page'}">${home?lesson(0):`<article class="wrap"><div class="kicker">${label('Moduł '+pad(j+1)+' &nbsp; / &nbsp; '+chapters[j])}<span>${pad(i+1)} / ${title.length}</span></div><h1>${title[i]}</h1>${lesson(i)}<div class="endspace"></div></article>`}</main>
+ ${NaviCases.bar()}<main data-lesson="${i}" tabindex="-1" class="${home?'cover':'page'}">${home?lesson(0):`<article class="wrap"><div class="kicker">${label('Moduł '+pad(j+1)+' &nbsp; / &nbsp; '+chapters[j])}<span>${pad(i+1)} / ${title.length}</span></div><h1>${title[i]}</h1>${lesson(i)}<div class="endspace"></div></article>`}</main>
  <footer><div class="rail" aria-label="Pozycja w kursie">${chapters.map((t,j)=>btn('<i style="width:'+Math.min(100,Math.max(0,(i-begins[j]+1)/((begins[j+1]||title.length)-begins[j])*100))+'%"></i>','go:'+begins[j],'segment','title="'+esc(t)+'" aria-label="Moduł '+(j+1)+'. '+esc(t)+'"')).join('')}</div>
  <div class="foot">${home?'<div class="stats">8 modułów <i></i> 31 ekranów <i></i> 5 przykładów</div>':btn(icon('prev')+'Wstecz','go:'+(i-1),'plain')}<div class="space"></div><button id="sync" aria-label="Stan zapisu i pomoc" data-action="help" type="button"></button>${home?btn('Plan kursu '+icon('menu'),'menu','plain'):i===last?btn('Spis treści','menu','green'):btn((i===29&&!s.done?'Sprawdź wynik':i===28?'Do testu':'Dalej')+icon('next'),i===29&&!s.done?'grade':'go:'+(i+1),'green')}</div></footer>`;
  document.title=title[i]+' · NAVI';info();drawTimer();if(focus)$('main').focus({preventScroll:true});
@@ -61,7 +61,7 @@ document.addEventListener('click',e=>{
  case 'zero':remaining=90;stop();break;
  case 'step':case 'sample':case 'zeros':{
  if(act==='step'){let a=board(k);if(a[x]+(+y)<0||sum(k)+(+y)>10)break;a[x]+=+y;d[k]=a}
- else if(act==='sample'){d.wish=[3,2,1,2,1,1];d.week=[1,1,0,3,4,1]}else{delete d.wish;delete d.week}
+ else if(act==='sample'){if((sum('wish')||sum('week'))&&!confirm('Zastąpić obecny podział żetonów przykładem?'))break;d.wish=NaviCases.story.wish.slice();d.week=NaviCases.story.weekTokens.slice()}else{delete d.wish;delete d.week}
  keep();$('.auction').outerHTML=auction();let ref=$('[data-action="'+b.dataset.action+'"]');if(ref?.disabled)ref=$('[data-action="step:'+k+':'+x+':'+(-y)+'"]');ref?.focus({preventScroll:true});break}
  case 'pick':{d['c'+k]=+x;keep();let q=b.closest('.question'),container=document.createElement('div');container.innerHTML=lesson(p());q.replaceWith(container.querySelector('.question'));$('[data-action="'+b.dataset.action+'"]').focus({preventScroll:true});$('.answer').scrollIntoView({block:'nearest'});break}
  case 'example':if(pFields.some((v,j)=>d['pr'+j]))confirmDialog('Zastąpić pola przykładem?','Pięć wpisanych wartości zostanie zastąpionych.','fill');else fillExample();break;
@@ -77,10 +77,24 @@ document.addEventListener('click',e=>{
  case 'exit':$('#panel').close();endSession();break;
  }
 });
-function fillExample(){pFields.forEach(([,x],j)=>d['pr'+j]=x);keep();render(14)}
+function fillExample(){pFields.forEach(([,x],j)=>d['pr'+j]=NaviCases.sample(NaviCases.id||'marta').course['pr'+j]);keep();render(14)}
 document.addEventListener('keydown',e=>{
- if(lms.ended||$('#panel').open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('textarea,input,select,summary'))return;
+ if(document.querySelector('.study-dialog[open]')||lms.ended||$('#panel').open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('textarea,input,select,summary'))return;
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();render(p()+(e.key==='ArrowRight'?1:-1))}
 });
-render(s.i,false);
+let personalSession=null;
+function present(id){
+  if(id){
+    personalSession??={s,d,keyNames};
+    s={i:s.i,seen:[],best:null,attempts:0,q:[],done:false};
+    d=NaviCases.example.course;
+    keyNames={};
+  }else{
+    ({s,d,keyNames}=personalSession);
+    personalSession=null;
+  }
+  remaining=90;stop();render(s.i,false);
+}
+NaviCases.register(present);
+if(NaviCases.id)present(NaviCases.id);else render(s.i,false);
 

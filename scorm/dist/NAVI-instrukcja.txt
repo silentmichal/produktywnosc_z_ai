@@ -4,6 +4,9 @@ Produktywność z AI • instrukcja dla administratora i prowadzącego
 IMPORT
 Wybierz jedną paczkę ZIP. Dla Moodle użyj SCORM 1.2. W systemie zgodnym z SCORM 2004 4th Edition możesz wybrać drugi wariant. Wgraj cały plik jako aktywność SCORM. Nie rozpakowuj go i nie zagnieżdżaj w kolejnym archiwum. Zasób ma jeden SCO, uruchamiany przez index.html. Otwórz go w dużym oknie lub w pełnej szerokości. Jeśli platforma narzuca dodatkową nawigację, warto ją ukryć. Zezwól na obsługę JavaScript, pamięć przeglądarki i pobieranie plików z ramki kursu. Kurs nie potrzebuje konta u dostawcy AI. Linki w bibliografii są opcjonalne.
 
+PRZYKŁADY
+Wybierz „Przykłady krok po kroku” i postać. Pokaz używa danych symulowanych. Aby zapisać własny wynik, wybierz „Wróć do własnych danych”. Scenariusz prowadzącego znajduje się w pliku studia.md w pakiecie.
+
 ZALICZENIE
 Test na ekranie 30 ma 10 pytań po 10 punktów. Próg wynosi 80/100. Ćwiczenia, kolejność ekranów i przeglądy po 7 i 30 dniach są dobrowolne. Próby w obrębie kursu można ponawiać. Liczy się najwyższy wynik. Do raportowania zaliczenia w LMS wybierz status „passed” lub próg 80%, nie sam fakt ukończenia. W wersji 1.2 raportowany jest lesson_status incomplete / failed / passed. W wersji 2004 wysłanie testu kończy podejście (completed), a success_status rozróżnia failed i passed. W przeglądzie lub podglądzie LMS wynik nie jest nadpisywany. Nowa próba uruchomiona przez LMS może mieć własny stan.
 

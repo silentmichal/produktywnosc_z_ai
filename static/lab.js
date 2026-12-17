@@ -30,6 +30,7 @@
   let timerInterval = null;
 
   function loadState() {
+    if (NaviCases.id) {Object.assign(state,NaviCases.example.lab,{maxStep:5,currentStep:Math.min(5,NaviCases.step)});return}
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
@@ -45,6 +46,7 @@
   }
 
   function saveState() {
+    if (NaviCases.id) return;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     catch (_error) { showStatus('Nie udało się zapisać danych w przeglądarce. Możesz nadal pobrać kartę na końcu.', true); }
   }
@@ -198,7 +200,7 @@
     const minutes = clamp(state.minutes, 10, 480, 90);
     const buffer = Math.max(2, Math.round(minutes * 0.2));
     const lines = [
-      '# Mój eksperyment produktywności — 7 dni', '',
+      ...(NaviCases.id?[NaviCases.mode()]:[]), '# Mój eksperyment produktywności — 7 dni', '',
       '## Punkt wyjścia',
       '- Wybrany problem: ' + (state.aiProblem || 'Nie wybrano'),
       '- Liczba spisanych spraw: ' + tasks.length,
@@ -368,13 +370,8 @@
       copyText(rolePrompt(button.dataset.copyRole), 'Prompt skopiowany. Przeczytaj go i usuń dane prywatne przed wklejeniem do zewnętrznego AI.');
     }));
     $('#demo-button').addEventListener('click', () => {
-      if (clean(state.tasks) && !window.confirm('Zastąpić dotychczasowe zadania przykładem?')) return;
-      state.tasks = [
-        'Przygotować trzy slajdy do prezentacji', 'Odpisać na zaległe wiadomości',
-        'Umówić spotkanie z klientem', 'Przejrzeć domowe rachunki',
-        'Zrobić zakupy', 'Przygotować plan następnego tygodnia',
-        'Dokończyć ważną ofertę', 'Posprzątać pulpit komputera'
-      ].join('\n');
+      if (Object.keys(DEFAULTS).some(k=>state[k]!==DEFAULTS[k]) && !window.confirm('Zastąpić dotychczasowe zadania przykładem?')) return;
+      state.tasks = NaviCases.sample('marta').lab.tasks;
       state.priority = '';
       state.maxStep = 1;
       inputsFromState();
@@ -384,7 +381,7 @@
     });
     $('#clear-button').addEventListener('click', () => {
       if (!window.confirm('Usunąć wszystkie notatki tego laboratorium z tej przeglądarki?')) return;
-      try { localStorage.removeItem(STORAGE_KEY); } catch (_error) {}
+      try { if (!NaviCases.id) localStorage.removeItem(STORAGE_KEY); } catch (_error) {}
       state = {...DEFAULTS};
       inputsFromState();
       resetTimer();

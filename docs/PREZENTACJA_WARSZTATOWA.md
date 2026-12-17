@@ -1,5 +1,7 @@
 # Prezentacja warsztatowa — Produktywność z AI
 
+[Marta i Adam — dwa pokazy, instrukcja prowadzenia i pomoc przy pustych polach](STUDIA_PRZYPADKOW.md)
+
 **Wersja:** 1.0 · **Czas:** 60 minut (+ dodatki) · **Format:** PowerPoint 16:9  
 **Pliki dla prowadzącego:** prezentacja PPTX i notatki DOCX są dostarczane jako załączniki do rozmowy.  
 **Główna ścieżka aplikacji:** `/experiment.html` · **Biblioteka badań:** `/evidence.html`.
@@ -50,7 +52,7 @@ Uczestnik wybiera jedno powtarzalne zadanie, określa ryzyko, mierzy stan wyjśc
 - Dell’Acqua: wynik poza granicą możliwości to **19 punktów procentowych** mniejsza szansa poprawnej odpowiedzi w jednym badanym zadaniu, nie „19% w każdej pracy”.
 - Workslop: 40% to odsetek respondentów ankiety w USA, którzy deklarowali otrzymanie workslop w ostatnim miesiącu; nie odsetek całej zawartości AI.
 - METR: wynik wczesnego badania z 2025 r. nie jest uniwersalnym werdyktem. Aktualizacja z 24.02.2026 r. wskazuje na poważne ograniczenia selekcji i pomiaru.
-- Przykładowy pomiar 20 min bez AI vs 12 min z AI jest wyłącznie ilustracją dydaktyczną, nie wynikiem badania.
+- Przykładowy pomiar Marty (12 min bez AI i 8 min z AI) oraz Adama (30 min bez AI i 36 min z AI) jest wyłącznie ilustracją dydaktyczną, nie wynikiem badania.
 - Aukcja 10 żetonów, reset 60 sekund, trzy główne obszary organizacji i Partner Postępu są autorskimi metodami warsztatowymi, nie przebadanymi interwencjami.
 
 ## Bibliografia podstawowa
