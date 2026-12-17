@@ -54,3 +54,17 @@ W obu symulacjach końcowa jakość wynosi 4/5. Po korekcie nie pozostały błę
 ## Kiedy ktoś nie wie, co wpisać
 
 Daj 30 sekund na dokończenie zdania „Wczoraj po raz kolejny musiałem lub musiałam…”. Jeśli to nie pomaga, pokaż **Przykłady krok po kroku**. Uczestnik wybiera jedną podpowiedź, używa **Wstaw do pustego pola** i zmienia odbiorcę, źródło oraz kryterium jakości. Może też przejść całość na fikcyjnych danych w pokazie. Jeśli brakuje pomiaru, zostaw pole puste i umów pomiar przy najbliższym zadaniu.
+
+## Człowiek i AI • ekran 13 i blok delegowania
+
+[Otwórz ćwiczenie](https://produktywnosczai.vercel.app/#human) lub pokaż [Martę](https://produktywnosczai.vercel.app/?demo=marta#human) i [Adama](https://produktywnosczai.vercel.app/?demo=adam#human). W wariancie godzinnym wybierz jedno pytanie w bloku 19–29 minut. Jeśli grupa chce pogłębić temat, przeznacz na poniższą rundę cztery minuty z tego bloku.
+
+**Minuta 1. Obawa.** Powiedz „Możesz opisać obawę bohatera albo pominąć to pytanie”. Marta boi się złożyć fałszywą obietnicę. Adam obawia się utraty umiejętności samodzielnego diagnozowania błędów. Zapiszcie po jednej ochronie. Marta użyje fikcyjnego zamówienia bez wysyłki. Adam samodzielnie zapisze przypadki testowe. Jeśli padnie pytanie o zwolnienia, nie obiecuj bezpieczeństwa zatrudnienia. Ustalcie, kto w organizacji odpowie na pytanie o przyszły zakres pracy.
+
+**Minuta 2. Twórczość.** Daj po 30 sekund na własny pomysł i porównanie z propozycją asystenta. Marta może zapytać o odbiór osobisty zamiast ponownie redagować wiadomość. Adam może wskazać użytkownikowi brakujące pole zamiast zgadywać jego wartość. Zapytaj „Co jeszcze możemy zmienić w samym procesie?”.
+
+**Minuta 3. Emocje.** Dodaj do historii wypowiedź klienta „To prezent na piątek” lub użytkownika „Teraz muszę sprawdzić cały tydzień”. Nie przypisuj im złości ani paniki. Poproś grupę o jedno zdanie potwierdzające, co usłyszeli, i jedno wykonalne zobowiązanie. Odpowiedź Marty może brzmieć „Rozumiem, że ważny jest piątek. Sprawdzę dostępność odbioru osobistego”. Adam może powiedzieć „Dziękuję za zgłoszenie. Sprawdzę, które raporty wymagają ponownej kontroli”.
+
+**Minuta 4. Kierunek.** Zapytaj „Gdyby jutro dało się obsłużyć tę sprawę jednym kliknięciem, kto powinien móc je zablokować?”. Ustalcie cel, uprawnienia i warunek przerwania próby. Zespół może wyłączyć automatyczną wysyłkę. Opiekun wydania może wymagać dwóch testów przed publikacją. To decyzje o sposobie użycia narzędzia.
+
+**Dodatkowy wariant liczbowy.** Pierwszy tydzień Marty daje 10 minut oszczędności. Załóżmy teraz, że dwa niejasne maile wymagają dodatkowo po 3 minuty pracy Marty i po 4 minuty klienta. Łączny bilans wynosi 10 − 2 × (3 + 4) = −4 minuty. To osobny scenariusz. W realnym pomiarze podaj czas odbiorcy osobno i wpisz „brak danych”, jeżeli go nie znasz. Nie doliczaj ponownie minut ujętych już w poprawkach.

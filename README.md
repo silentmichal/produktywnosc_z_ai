@@ -155,11 +155,13 @@ Oficjalne materiały OpenAI:
 Testy: `python -m unittest discover -s tests -v` i `node --check static/system.js`. Nadal wymagany pilotaż na 2–3 osobach nietechnicznych, w tym sprawdzenie, czy odróżniają **kopiowanie instrukcji** od **wykonania operacji w Notion / utworzenia DOT**.
 
 
+[Człowiek i AI](https://produktywnosczai.vercel.app/#human) • ekran 13 kursu SCORM • [ćwiczenie z Martą i Adamem](docs/STUDIA_PRZYPADKOW.md)
+
 ## Badania naukowe — rzetelne uzasadnienie ćwiczeń
 
 **Biblioteka:** `/evidence.html` · dane: `static/content/evidence.json` · metodyka i scenariusze dla trenera: [docs/BADANIA_NAUKOWE.md](docs/BADANIA_NAUKOWE.md).
 
-- 11 źródeł i raportów (Noy i Zhang; Brynjolfsson i in.; Dell’Acqua i in.; Lee i in.; METR; Albulescu i in.; Harkin i in.; Gollwitzer i Sheeran; Wu i in.; Wang i in. / MCII; BetterUp Labs i Stanford Social Media Lab / Workslop).
+- 14 źródeł i raportów (Lin i Parker, Doshi i Hauser, Yin i in., Noy i Zhang; Brynjolfsson i in.; Dell’Acqua i in.; Lee i in.; METR; Albulescu i in.; Harkin i in.; Gollwitzer i Sheeran; Wu i in.; Wang i in. / MCII; BetterUp Labs i Stanford Social Media Lab / Workslop).
 - Każda karta zawiera: autorów, rok, publikację, grupę badaną, wynik w odpowiednich jednostkach, ograniczenia, ćwiczenie, pytanie do uczestnika i link do źródła.
 - Podpowiedzi naukowe zostały umieszczone jako **zwijane, opcjonalne bloki** w istniejących etapach `/system.html`. Nie zwiększamy liczby obowiązkowych ekranów.
 - W etapie środowiska jawnie zaznaczamy, że **trzy foldery to uproszczenie projektowe**, a nie twierdzenie o naukowo optymalnej liczbie folderów.
@@ -188,7 +190,7 @@ Aplikacja **nie wywołuje modelu AI**. Prompt jest kopiowany do wybranego narzę
 
 **Eksport karty warsztatowej:** zawiera aukcję uwagi, zobowiązania nieprzesuwalne, zadanie do delegowania, pierwszy krok, refleksje oraz zapisane wpisy z Narzędziownika.
 
-**Badania:** biblioteka zawiera 11 źródeł. Dodano metaanalizę MCII/WOOP (Wang i in., 2021) i ankietę Workslop (BetterUp / Stanford Social Media Lab, 2025); zaktualizowano kartę METR o metodologiczną aktualizację z 24 lutego 2026 r. Rozróżniaj eksperyment, metaanalizę i ankietę.
+**Badania:** biblioteka zawiera 14 źródeł. Dodano metaanalizę MCII/WOOP (Wang i in., 2021) i ankietę Workslop (BetterUp / Stanford Social Media Lab, 2025); zaktualizowano kartę METR o metodologiczną aktualizację z 24 lutego 2026 r. Rozróżniaj eksperyment, metaanalizę i ankietę.
 
 **Czas:** główny warsztat planowany na 45–60 minut; sam eksperyment AI zajmuje około 20–25 minut. Ćwiczenia planistyczne i pełna biblioteka narzędzi pozostają dodatkami.
 

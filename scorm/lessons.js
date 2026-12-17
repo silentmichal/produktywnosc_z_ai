@@ -2,7 +2,7 @@ const chapters=['Punkt wyjścia','Aukcja uwagi','Realny plan','Współpraca z AI
 const title=['Odzyskaj uwagę','Co zabierzesz z kursu?','Jakie zadanie warto zmienić?','Jak wygląda zwykły tydzień?',
 'Podziel dziesięć żetonów','Co pokazuje różnica?','Które zadanie można odpuścić?','Pierwsze 90 sekund',
 'List z przyszłości','WOOP i plan na przeszkodę','Antyplan na najbliższy tydzień','Pojedynek planistów',
-'Gdzie kończy się rola AI?','Jak chronić informacje?','Zbuduj własne polecenie','Cztery pytania przed wysłaniem',
+'Kto nadaje kierunek pracy z AI?','Jak chronić informacje?','Zbuduj własne polecenie','Cztery pytania przed wysłaniem',
 'Plan tygodnia z rezerwą','Odpowiedź na pytanie klienta','Ustalenia po spotkaniu','Kalendarz publikacji','Warunki z dokumentu',
 'Co powoduje opóźnienia?','Kto odpowiada za wynik?','Co zrobić w niepewnej sytuacji?','Po czym poznasz zmianę?',
 'Ile czasu zostaje po poprawkach?','Twój eksperyment na siedem dni','Wracamy po 7 i 30 dniach','Podstawy metody i źródła',

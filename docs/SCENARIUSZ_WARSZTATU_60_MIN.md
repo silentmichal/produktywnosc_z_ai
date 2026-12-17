@@ -34,6 +34,10 @@ Po warsztacie uczestnik:
 | 45–52 min | Mental i plan 7 dni | Wybiera przeszkodę, plan „jeśli–to”, pierwszy krok i datę przeglądu. | Łączy WOOP z małym, wykonalnym eksperymentem. |
 | 52–60 min | Omówienie i Q&A | Formułuje jedną rzecz, którą przetestuje. | Podsumowuje wnioski, nie wymusza deklaracji wdrożenia. |
 
+### Człowiek i AI w ramach 60 minut
+
+W bloku wyboru zadania przeznacz minutę na [obawę i zabezpieczenie](https://produktywnosczai.vercel.app/#human). Przed napisaniem polecenia daj 30 sekund na samodzielny pomysł. Podczas kontroli zapytaj o emocje, które odbiorca wyraził własnymi słowami, i o osobę odpowiedzialną za złożoną obietnicę. W podsumowaniu dolicz pracę, którą błędna odpowiedź przenosi na innych. [Przykłady dla prowadzącego](STUDIA_PRZYPADKOW.md).
+
 ### Wariant 45-minutowy
 
 Skróć aukcję do 5 minut, demonstrację do 7 minut, a omówienie do 3 minut. Nie usuwaj pomiaru ani weryfikacji — to one odróżniają warsztat produktywności z AI od pokazu promptów.

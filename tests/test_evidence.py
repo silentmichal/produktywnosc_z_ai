@@ -25,9 +25,9 @@ class EvidenceLibraryTests(unittest.TestCase):
 
     def test_research_cards_have_verifiable_source_and_limitations(self):
         entries = self.document["studies"]
-        self.assertEqual(len(entries), 11)
+        self.assertEqual(len(entries), 14)
         self.assertEqual(len({entry["id"] for entry in entries}), len(entries))
-        self.assertEqual(self.document["revision"], "2026-12-16")
+        self.assertEqual(self.document["revision"], "2026-12-17")
         for study in entries:
             with self.subTest(study=study["id"]):
                 for key in ("title", "authors", "publication", "type", "sample",

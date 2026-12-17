@@ -98,11 +98,11 @@ const NaviCases = (() => {
       'done-criteria':done,'source-context':c.source,'task-constraints':c.limit,'output-format':c.format,'ai-output':c.output,
       'ai-prep-minutes':t[0],'ai-generation-minutes':t[1],'ai-review-minutes':t[2],'ai-fix-minutes':t[3],'ai-quality':'4','ai-ready':'yes',
       'next-step':c.plan,'test-frequency':'Przy każdym podobnym zadaniu przez 7 dni','success-criteria':c.target,'review-date':date(7),'human-boundary':done};
-    const reflections={letter:c.letter,woop:c.reaction,antyplan:c.other.join('\n'),pojedynak:c.mini};
+    const reflections={...humanAnswers(id),letter:c.letter,woop:c.reaction,antyplan:c.other.join('\n'),pojedynak:c.mini};
     const levels=a=>Object.fromEntries(['relacje','zdrowie','odpoczynek','praca','obowiazki','rozwoj'].map((v,i)=>[v,a[i]]));
     const workshop={fixed:['Sen i podstawowe potrzeby','Praca z ustalonym grafikiem'],desired:levels(c.wish),current:levels(c.weekTokens),reflections,
       devilAnswer:c.reaction,delegateOne:c.delegate,firstAction:c.first,finalDelegate:c.delegate,finalVerify:c.check,finalTime:c.focus};
-    const course={wish:c.wish.slice(),week:c.weekTokens.slice(),fixed0:true,fixed1:true,f0:c.goal,f1:c.customer,f2:c.source,f3:c.problem,f4:c.first,
+    const course={...humanAnswers(id),wish:c.wish.slice(),week:c.weekTokens.slice(),fixed0:true,fixed1:true,f0:c.goal,f1:c.customer,f2:c.source,f3:c.problem,f4:c.first,
       measurement:c.task+'. Pięć podobnych zadań. Błąd oznacza niespełnienie kryterium po kontroli.',cost:c.reaction,limit:c.delegate,
       first:c.first,trace:c.mini,letter:c.letter,now:c.first,w0:c.goal,w1:c.letter,w2:c.obstacle,w3:c.reaction,stop:reflections.antyplan,safe:c.plan,
       weak:c.problem,minimum:c.mini,pr0:c.goal,pr1:c.source,pr2:c.limit,pr3:c.format,pr4:done,
@@ -213,7 +213,7 @@ const NaviCases = (() => {
       node('p','Możesz wstawić tekst do pustego pola i dopasować go do siebie. Własne czasy, oceny i daty wpisz samodzielnie.',inner,'study-note');
       for(const [el,v] of fields){
         const row=node('div','',inner,'study-row');
-        const label=el.getAttribute('aria-label')||el.labels?.[0]?.innerText?.split('\n')[0]||el.placeholder||el.name;
+        const label=labels[el.dataset.reflection||el.dataset.k]||el.getAttribute('aria-label')||el.labels?.[0]?.innerText?.split('\n')[0]||el.placeholder||el.name;
         node('strong',label,row);
         node('p',el.tagName==='SELECT'?Array.from(el.options).find(o=>o.value===String(v))?.text||v:v,row);
         if(!el.value.trim()&&['text','textarea','search'].includes(el.type)){
@@ -257,7 +257,7 @@ const NaviCases = (() => {
     }
     for(const [key,txt] of [['search',studies[active].evidence],['tool-search','ChatGPT']]){
       const input=document.getElementById(key);
-      if(input)input.value=txt;
+      if(input&&!(key==='search'&&location.hash))input.value=txt;
     }
     for(const a of document.querySelectorAll('a[href]')){
       const url=new URL(a.href,location.href);
@@ -267,7 +267,48 @@ const NaviCases = (() => {
     }
   }
   document.addEventListener('DOMContentLoaded',init);
-  return {get step(){
+  const labels={
+    riskPlan:'Jak ograniczysz jedno ryzyko przed próbą?',
+    ownIdea:'Jaki jest Twój pomysł i czym różni się od propozycji AI?',
+    care:'Jak odpowiesz na potrzebę odbiorcy bez zgadywania jego uczuć?',
+    direction:'Kto decyduje i kiedy przerwie próbę?'
+  };
+  function humanAnswers(id){
+    return id==='marta'?{
+      riskPlan:'Obawiam się, że obiecam dostawę bez potwierdzenia. Użyję fikcyjnego zapytania, a szkic zostawię bez wysyłki.',
+      ownIdea:'Najpierw zapytam magazyn, czy możliwy jest odbiór osobisty. AI proponuje jedynie krótszą wersję e-maila. Wolę sprawdzić dodatkową opcję.',
+      care:'Pisze Pan, że rower jest prezentem na piątek. Nie mam jeszcze potwierdzenia terminu. Sprawdzę w magazynie, czy możliwy jest odbiór osobisty.',
+      direction:'Marta decyduje o wysyłce. Zatrzyma szkic z niepotwierdzoną obietnicą. Po tygodniu policzy czas wraz z kontaktem z magazynem i liczbę sprostowań.'
+    }:{
+      riskPlan:'Obawiam się, że przestanę samodzielnie wykrywać błędy. Przed otwarciem czatu zapiszę dwa przypadki testowe i spodziewane wyniki.',
+      ownIdea:'Chcę zablokować obliczenie i wskazać brakujące pole. AI proponuje uzupełnienie zerem. Odrzucam tę opcję, bo ukrywa brak danych.',
+      care:'Piszesz, że przez wynik raportu musisz ponownie sprawdzić tydzień pracy. Dziękuję za zgłoszenie. Sprawdzę, jak raport traktuje puste pola.',
+      direction:'Adam przedstawia wyniki testów opiekunowi wydania. Opiekun wstrzyma publikację, jeśli raport pomyli puste pole z zerem. Po tygodniu porównają czas z poprawkami.'
+    };
+  }
+  function human(field){
+    const adam=active==='adam';
+    const sections=[
+      ['riskPlan','Obawa przed zmianą','Co Cię powstrzymuje? Błąd, ocena przez innych, utrata umiejętności albo pracy? Jeśli obawiasz się pomyłki, możesz odkładać start lub wielokrotnie sprawdzać ten sam szkic. Zmierz czas tych czynności. Możesz pracować na fikcyjnej historii. Wybierz małą, odwracalną próbę. Pytanie o przyszłość stanowiska skieruj do osoby odpowiedzialnej za zmiany w organizacji.',
+       'W sondażu Pew (2025) 52% badanych w USA odczuwało niepokój o przyszłe użycie AI w pracy. Sondaż nie mierzył wydajności.','pew-2025','Zanim użyję AI, sprawdzę…'],
+      ['ownIdea','Kreatywność i własny pomysł','Przez 30 sekund wymyśl własne rozwiązanie. Potem poproś AI o inne podejście. Zapytaj „Które założenie zmieniasz i jaki jest koszt tej zmiany?”. Wybierz wariant według potrzeb odbiorcy.',
+       'Doshi i Hauser (2024) zaobserwowali wyższe oceny kreatywności opowiadań z pomocą AI, a zarazem większe podobieństwo tekstów.','doshi-2024','Mój pomysł… AI proponuje… Wybieram… ponieważ…'],
+      ['care','Prawdziwe emocje i słowa wsparcia','Człowiek przeżywa emocje i zna własne intencje. Model może ułożyć życzliwą odpowiedź. Jej ton nie dowodzi, że model cokolwiek odczuwa. Zamiast „Wiem dokładnie, co czujesz” odnieś się do słów odbiorcy. Zaproponuj tylko takie działanie, które wykonasz.',
+       'Yin, Jia i Wakslak (2024) wykazali, że odpowiedzi AI mogą dawać poczucie bycia wysłuchanym. Przypisanie odpowiedzi AI osłabiało ten efekt.','yin-2024','Piszesz, że… Mogę sprawdzić…'],
+      ['direction','Wygoda obsługi i odpowiedzialność','Gdy narzędzie podpowiada gotową odpowiedź jednym kliknięciem, łatwo pominąć pytanie o cel. Ludzie wybierają, co narzędzie ma ułatwiać i jakich decyzji nie wolno mu podejmować. Wskaż osobę, która może zatrzymać działanie.',
+       'Lee i in. (2025) zebrali 936 przykładów od 319 osób. Większe zaufanie do AI wiązało się z mniejszym deklarowanym wysiłkiem krytycznym. To związek statystyczny.','lee-2025','Ostateczną decyzję podejmie… Zatrzymamy próbę, jeśli…']
+    ];
+    return `<section class="human-work"><h2>Człowiek i AI w codziennej pracy</h2>
+      <p>${adam?'Adam czyta zgłoszenie „Przez ten raport muszę jeszcze raz sprawdzić cały tydzień”. Asystent proponuje automatyczne wstawianie zer.':'Klient pisze do Marty „To prezent na piątek”. Asystent podsuwa „Proszę się nie martwić, rower dotrze na czas”.'} Co zrobisz przed kliknięciem „Akceptuj”?</p>
+      <p>Wybierz jedno pytanie na minutę albo przejdź wszystkie cztery. Odpowiedzi są opcjonalne i trafią do Twojej karty pracy. Pomiń dane osobiste.</p>
+      <button type="button" class="study-open">Zobacz przykłady Marty i Adama</button>
+      <div class="human-grid">${sections.map(([key,title,body,fact,id,hint],i)=>`
+        <article><h3>0${i+1} · ${title}</h3><p>${body}</p>
+        ${field(key,labels[key],hint,'area')}
+        <details><summary>Co pokazuje badanie?</summary><p>${fact}</p>${courseSwitch?'Źródła i ograniczenia znajdziesz poniżej.':'<a target="_blank" rel="noopener" href="/evidence.html#'+id+'">Zobacz badanie i ograniczenia ↗</a>'}</details></article>`).join('')}</div>
+      <p><strong>Po 7 dniach</strong> policz minuty od początku do akceptacji, liczbę sprostowań i ponownych zgłoszeń. Jeśli szkic powstaje szybciej, a odbiorca musi wracać z tym samym pytaniem, dolicz czas obu stron.</p></section>`;
+  }
+  return {human,labels,get step(){
     const step=Number(new URLSearchParams(location.search).get('step'));
     return active&&Number.isInteger(step)&&step>=1&&step<=6?step:1;
   },get story(){return studies[active||'marta']},get id(){return active},get example(){return active?data(active):null},mode,bar,toolButton,

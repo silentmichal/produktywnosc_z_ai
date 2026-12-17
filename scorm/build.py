@@ -18,6 +18,7 @@ photos={str(i):data('../static/navi/p9.jpg' if i==9 else 'assets/p%d.jpg'%i,'ima
 credits='Zdjęcia • Unsplash License • https://unsplash.com/license\n'+'\n'.join(['https://images.unsplash.com/photo-'+text('photos').splitlines()[j] for j in pics])+'\n\nManrope\n'+text('../static/navi/manrope.txt')+'\nLora\n'+text('assets/lora.txt')
 src=json.loads(text('../static/content/default.json'))
 src={k:src[k] for k in ['toolbox','live','foundation','exercises','delegation']}
+src['human']=[x for x in json.loads(text('../static/content/evidence.json'))['studies'] if x['group']=='Człowiek i AI' or x['id']=='lee-2025']
 for g in src['toolbox']['groups']:
  for tool in g['tools']:
   if tool['id']=='raci':

@@ -20,3 +20,14 @@
 @media(max-width:650px){.study-bar span{display:none}.study-bar{gap:5px;padding:5px}.study-bar strong{order:3;width:100%;font-size:12px}.study-bar button{font-size:12px;padding:6px 7px}.study-actions button{flex:1}.study-dialog{font-size:15px}}
 @media(max-height:480px){.study-bar{padding:1px}.study-bar strong{display:none}.study-bar button{font-size:12px;min-height:28px;padding:4px}}
 .study-open{scroll-margin-block:35vh}
+.human-work{margin:0 auto 24px;line-height:1.55;overflow-wrap:anywhere}
+.human-work p{margin:.7em 0 1em}
+.human-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:16px;margin:18px 0}
+.human-grid article{padding:clamp(16px,2vw,26px);border:1px solid #bdd7cc;background:#f5faf7;color:#123f36;border-radius:18px;min-width:0}
+.human-grid h3{font-size:1.18rem;line-height:1.32;margin:0}
+.human-grid label{display:block;font-weight:700}
+.human-grid textarea{display:block;background:white;color:#123f36;width:100%;box-sizing:border-box;padding:12px;margin:8px 0;border:1px solid #789b8f;border-radius:10px;font:400 16px/1.5 system-ui}
+.human-grid details{margin-top:14px}
+.human-grid summary{cursor:pointer;font-weight:600}
+.human-grid a,.human-link a{color:#14604a;text-decoration:underline}
+.human-link{margin:12px 0;font-size:.94rem}

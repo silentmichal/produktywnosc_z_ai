@@ -1,6 +1,6 @@
 # Dowody naukowe w warsztacie „Produktywność 2027 z AI”
 
-**Opracowano i zweryfikowano: 16 grudnia 2026 r.**  
+**Opracowano i zweryfikowano: 17 grudnia 2026 r.**
 **Dla prowadzącego:** zamiast 20 slajdów statystyk wykorzystaj najwyżej 6 wniosków naukowych w momentach, w których uczestnicy wykonują ćwiczenia.  
 **Aplikacja:** [biblioteka badań](/evidence.html) · [główna ścieżka](/system.html) · dane źródłowe: `static/content/evidence.json`.
 
@@ -73,3 +73,14 @@ Ważne: `d = 0,40` lub `d = 0,65` to **standaryzowana wielkość efektu, nie 40%
 - Przed kolejną edycją warsztatu sprawdzaj, czy w źródłach nie ma poprawek, nowych publikacji lub nowszych wyników.
 - Do reklam nie przenoś danych z eksperymentów na obietnicę rezultatu uczestnika.
 - Liczba trzech głównych obszarów, reset 60 sekund i architektura sześciu etapów to **nasze rozwiązania dydaktyczne**, nie metody, których skuteczność potwierdziły wymienione badania.
+
+## Człowiek i AI • materiały do ekranu 13
+
+| Źródło | Co zmierzono | Granica wniosku |
+|---|---|---|
+| [Lin i Parker, Pew Research Center, 2025](https://www.pewresearch.org/social-trends/2025/02/25/workers-views-of-ai-use-in-the-workplace/) | W [analizie 5273 pracujących osób w USA](https://www.pewresearch.org/social-trends/2025/02/25/u-s-workers-are-more-worried-than-hopeful-about-future-ai-use-in-the-workplace/) 52% odczuwało niepokój o przyszłe użycie AI w pracy, a 36% nadzieję. Można było wskazać kilka uczuć. | Sondaż z października 2024 r. nie określa wpływu lęku na produktywność. |
+| [Doshi i Hauser, Science Advances, 2024](https://doi.org/10.1126/sciadv.adn5290) | W eksperymencie z krótkimi opowiadaniami dostęp do pomysłów AI poprawiał oceny kreatywności tekstów. Historie były przy tym bardziej podobne do siebie. | Nie wiadomo, czy identyczny efekt wystąpi w obsłudze klienta lub w programowaniu. |
+| [Yin, Jia i Wakslak, PNAS, 2024](https://doi.org/10.1073/pnas.2319112121) | Oddzielono faktyczne autorstwo odpowiedzi od tego, komu przypisał ją odbiorca. Wiadomości AI dawały silniejsze poczucie bycia wysłuchanym, ale przypisanie ich AI osłabiało to odczucie. | Badano reakcje ludzi. Badanie nie rozstrzyga o świadomości systemu ani nie uzasadnia ukrywania autorstwa. |
+| [Lee i in., CHI, 2025](https://doi.org/10.1145/3706598.3713778) | W 936 przykładach od 319 osób większa pewność co do AI wiązała się z mniejszym deklarowanym wysiłkiem krytycznym. | Samoopis i korelacja. Nie badano tu, czy prostszy interfejs powoduje spadek umiejętności. |
+
+**Do sprawdzenia w swoim zespole.** Porównaj podobne zadania wykonane z pomocą i bez pomocy AI. Zanotuj czas do rozpoczęcia pracy, czas kontroli, liczbę powrotów sprawy i błędy. Dopytaj, czy odbiorca wie, co zrobić dalej. Własny pomysł przed otwarciem czatu i oddzielna decyzja o wysyłce to propozycje warsztatowe. Ocena ich skuteczności wymaga pomiaru w danym procesie.

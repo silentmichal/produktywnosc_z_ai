@@ -6,6 +6,10 @@
 **Aplikacja ćwiczeniowa:** `/experiment.html`  
 **Biblioteka badań:** `/evidence.html`
 
+## Wariant rozmowy o strachu i sprawczości
+
+Przy wyborze zadania daj grupie minutę na [jedno pytanie z ćwiczenia](https://produktywnosczai.vercel.app/#human). Powiedz „Narzędzie może napisać gotową wiadomość, zanim ustalimy, czego potrzebuje klient. Co chcemy poprawić dla tej osoby?”. Pozwól na pominięcie osobistej odpowiedzi. [Instrukcja dla Marty i Adama](STUDIA_PRZYPADKOW.md) zawiera wariant czterominutowy i przykład, w którym dodatkowa praca odbiorcy zmienia bilans.
+
 ## Harmonogram
 
 | Czas | Blok | Rezultat |

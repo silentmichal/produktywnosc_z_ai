@@ -10,6 +10,14 @@
 
 Uczestnik wybiera jedno powtarzalne zadanie, określa ryzyko, mierzy stan wyjściowy, wykonuje je z AI, weryfikuje odpowiedź, porównuje cały czas i jakość, a następnie planuje siedmiodniowy test.
 
+## Człowiek i AI • trzy pytania do slajdów 9, 13 i 14
+
+1. **Co budzi obawę?** Wybierz ryzyko fikcyjnej postaci. Jak przetestować narzędzie bez ryzyka wysłania błędnej odpowiedzi?
+2. **Jaki masz własny pomysł?** Zapisz go przed pierwszą sugestią modelu. Poproś o rozwiązanie oparte na innym założeniu i wybierz lepsze dla odbiorcy.
+3. **Kto odpowiada za słowa?** „To prezent na piątek” mówi o potrzebie klienta. „Na pewno zdążymy” to zobowiązanie. Jak okazać troskę i zachować zgodność z faktami?
+
+[Interaktywne ćwiczenie](https://produktywnosczai.vercel.app/#human) odpowiada ekranowi 13 w kursie SCORM. [Cztery badania i granice wniosków](BADANIA_NAUKOWE.md) pomagają omówić odpowiedzi.
+
 ## Układ slajdów
 
 | Nr | Blok | Slajd / temat |

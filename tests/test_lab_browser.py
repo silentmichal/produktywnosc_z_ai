@@ -53,6 +53,31 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.context.close()
 
 
+    def test_human_decisions_in_workshop_and_scorm(self):
+        p = self.page
+        p.set_default_timeout(5000)
+        p.goto(self.base + "/#human")
+        p.fill('[data-reflection="riskPlan"]', 'Sprawdzę w parach')
+        p.reload()
+        p.wait_for_selector('.human-grid')
+        self.assertEqual(p.input_value('[data-reflection="riskPlan"]'), 'Sprawdzę w parach')
+        p.click(".human-work .study-open")
+        p.locator(".study-actions button").last.click()
+        self.assertEqual(p.locator(".study-row").count(), 4)
+        self.assertEqual(p.locator(".study-row button").count(), 3)
+        p.locator(".study-row button").first.click()
+        self.assertIn('zerem',p.input_value('[data-reflection="ownIdea"]'))
+        p.set_viewport_size({"width":360,"height":800})
+        p.goto(self.base + "/scorm?demo=marta")
+        p.evaluate("render(12)")
+        self.assertIn("prezentem",p.input_value('[data-k="care"]'))
+        self.assertTrue(p.evaluate("document.querySelector('main').scrollWidth<=innerWidth"))
+        self.assertEqual(p.evaluate("source.human.length"),4)
+        p.goto(self.base + "/evidence.html")
+        p.select_option("#group",label="Człowiek i AI")
+        p.wait_for_selector("#pew-2025")
+        self.assertEqual(p.locator(".study").count(),3)
+
     def test_case_demos_do_not_replace_participant_data(self):
         p = self.page
         p.set_default_timeout(4500)
@@ -599,7 +624,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
     def test_evidence_library_filters_sources_and_mobile(self):
         self.page.goto(f"{self.base}/evidence.html")
         self.page.locator(".study").first.wait_for(state="visible")
-        self.assertEqual(self.page.locator(".study").count(), 11)
+        self.assertEqual(self.page.locator(".study").count(), 14)
         self.assertIn("Źródła pierwotne", self.page.locator(".hero").inner_text())
 
         self.page.locator("#group").select_option("Mental i regeneracja")

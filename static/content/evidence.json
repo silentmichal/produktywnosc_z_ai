@@ -1,9 +1,9 @@
 {
-  "revision": "2026-12-16",
+  "revision": "2026-12-17",
   "title": "Biblioteka badań — Produktywność 2027 z AI",
   "intro": "Każda karta łączy wyniki badania, jego ograniczenia i jedno ćwiczenie. Liczby opisują konkretne badane grupy; nie stanowią obietnicy dla uczestnika warsztatu.",
   "metadata": {
-    "studyCount": 11,
+    "studyCount": 14,
     "primarySources": true,
     "citationPolicy": "Preferuj ostateczną publikację zamiast wcześniejszej wersji roboczej. Nie przeliczaj wielkości efektu d na procenty.",
     "notStudied": "DOT, 60-sekundowy reset i sześciostopniowa aplikacja nie były przedmiotem tych badań; są naszymi propozycjami dydaktycznymi."
@@ -228,6 +228,62 @@
       "doi": "",
       "strength": "Ankieta — nie eksperyment",
       "note": "BetterUp i Stanford Social Media Lab: ankieta internetowa N = 1 150 pełnoetatowych pracowników umysłowych w USA, wrzesień 2025. BetterUp podaje 40% odbiorców workslop w ostatnim miesiącu i około 1 h 56 min na rozwiązanie incydentu. Dane są samoopisowe."
+    },
+    {
+      "id": "pew-2025",
+      "title": "Skąd obawy przed AI w pracy?",
+      "authors": "Luona Lin i Kim Parker",
+      "year": 2025,
+      "publication": "Pew Research Center",
+      "type": "Sondaż",
+      "stat": "52% odczuwało niepokój",
+      "sample": "5273 pracujące osoby dorosłe w USA, październik 2024 r.",
+      "finding": "52% badanych niepokoiło przyszłe wykorzystanie AI w pracy. 36% wiązało z nim nadzieję.",
+      "limit": "Nie pytano tu wyłącznie o utratę pracy. Wynik nie mierzy wpływu lęku na wydajność ani opinii pracowników w Polsce.",
+      "practice": "Wybierz obawę fikcyjnej postaci i ustal, jak bezpiecznie sprawdzić jedno ryzyko.",
+      "question": "Co wymaga rozmowy z przełożonym przed rozpoczęciem próby?",
+      "note": "Można było wskazać więcej niż jedno odczucie. Raport opublikowano w 2025 r.",
+      "url": "https://www.pewresearch.org/social-trends/2025/02/25/workers-views-of-ai-use-in-the-workplace/",
+      "group": "Człowiek i AI",
+      "stage": 5
+    },
+    {
+      "id": "doshi-2024",
+      "title": "Kreatywność i różnorodność pomysłów",
+      "authors": "Anil R. Doshi i Oliver P. Hauser",
+      "year": 2024,
+      "publication": "Science Advances",
+      "type": "Eksperyment internetowy",
+      "stat": "Wyższe oceny, większe podobieństwo",
+      "sample": "Autorzy krótkich opowiadań pisali samodzielnie lub z dostępem do pomysłów generowanych przez model językowy. Inne osoby oceniały teksty.",
+      "finding": "Opowiadania z dostępem do podpowiedzi oceniano jako bardziej kreatywne. Szczególnie korzystali autorzy z niższym wyjściowym wynikiem kreatywności. Historie ze wsparciem AI były do siebie bardziej podobne.",
+      "limit": "Ocena opowiadań nie rozstrzyga o innowacyjności zespołu ani o jakości kodu.",
+      "practice": "Zapisz własny pomysł przed otwarciem czatu. Poproś o alternatywę opartą na innym założeniu.",
+      "question": "Która propozycja zmienia sposób działania, a która tylko słowa?",
+      "note": "Własny pomysł na początku to ćwiczenie warsztatowe. Badanie nie testowało skuteczności tej kolejności.",
+      "url": "https://doi.org/10.1126/sciadv.adn5290",
+      "group": "Człowiek i AI",
+      "stage": 5,
+      "doi": "10.1126/sciadv.adn5290"
+    },
+    {
+      "id": "yin-2024",
+      "title": "Emocje i poczucie bycia wysłuchanym",
+      "authors": "Yidan Yin, Nan Jia i Cheryl J. Wakslak",
+      "year": 2024,
+      "publication": "PNAS",
+      "type": "Eksperyment i badanie uzupełniające",
+      "stat": "Znaczenie miało też przypisane autorstwo",
+      "sample": "Odbiorcy odpowiedzi na osobiste wypowiedzi oraz niezależne osoby oceniające jakość wsparcia.",
+      "finding": "Odpowiedzi wygenerowane przez AI dawały średnio silniejsze poczucie bycia wysłuchanym. Przekonanie, że wiadomość pochodzi od AI, osłabiało ten efekt.",
+      "limit": "Oceniano doświadczenie odbiorcy. Z brzmienia tekstu nie można wnioskować o przeżywaniu emocji przez model.",
+      "practice": "Zamień przypisanie emocji na odniesienie do słów odbiorcy i zaproponuj działanie, za które możesz odpowiadać.",
+      "question": "Co rzeczywiście powiedział odbiorca, a co dopowiada autor?",
+      "note": "Badacze rozdzielili faktyczne źródło odpowiedzi od tego, komu przypisywał ją odbiorca.",
+      "url": "https://doi.org/10.1073/pnas.2319112121",
+      "group": "Człowiek i AI",
+      "stage": 5,
+      "doi": "10.1073/pnas.2319112121"
     }
   ]
 }

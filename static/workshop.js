@@ -388,6 +388,8 @@
   }
 
   function renderDelegation() {
+    $('#human').innerHTML=NaviCases.human((key,label,placeholder)=>
+      `<label>${esc(label)}<textarea rows="3" maxlength="2000" data-reflection="${key}" placeholder="${esc(placeholder)}">${esc(userState.reflections[key]||'')}</textarea></label>`);
     const sides = [['personal', content.delegation.personal], ['business', content.delegation.business]];
     $('#delegation-grid').innerHTML = sides.map(([type, item]) => `<article class="delegation-card ${type}"><p class="eyebrow">${type === 'personal' ? 'Sprawy prywatne' : 'Sprawy biznesowe'}</p><h2>${esc(item.title)}</h2><p>${esc(item.description)}</p><div class="first-task"><strong>Pierwsze konkretne zadanie</strong>${esc(item.firstTask)}</div><div class="prompt-box"><div class="prompt-box-heading"><span>Prompt do skopiowania</span><button type="button" class="copy-button" data-delegation-prompt="${type}">Kopiuj prompt</button></div><pre>${esc(item.prompt)}</pre></div></article>`).join('');
     $('#check-items').innerHTML = content.delegation.checkItems.map(item => `<div class="check-item">${esc(item)}</div>`).join('');
@@ -500,7 +502,7 @@
       if (devilButton && devilData()) copyText($('#devil-prompt').textContent);
     });
 
-    $('#exercise-grid').addEventListener('input', event => {
+    document.addEventListener('input', event => {
       const box = event.target.closest('[data-reflection]');
       if (!box) return;
       userState.reflections[box.dataset.reflection] = box.value; saveLocalState();
@@ -554,7 +556,7 @@
     lines.push('', '## Moje notatki z ćwiczeń');
     Object.entries(userState.reflections).forEach(([id, answer]) => {
       const item = content.exercises.items.find(row => row.id === id);
-      if (answer) lines.push('', item?.title || id, answer);
+      if (answer) lines.push('', item?.title || NaviCases.labels[id] || id, answer);
     });
     if (userState.devilAnswer) lines.push('', 'Adwokat diabła', userState.devilAnswer);
     if (userState.toolEntries.length) {
@@ -580,6 +582,8 @@
     renderContent();
     bindInteraction();
     renderDevil();
+    if (location.hash==='#human') showView('delegate');
+    window.addEventListener('hashchange',()=>{if(location.hash==='#human') showView('delegate')});
     if (NaviCases.id) {
       const requested=new URLSearchParams(location.search).get('view');
       if ($$('.view').some(el=>el.dataset.view===requested)) showView(requested);
