@@ -2,6 +2,16 @@
 
 [Marta i Adam — dwa pokazy, instrukcja prowadzenia i pomoc przy pustych polach](STUDIA_PRZYPADKOW.md)
 
+## Prowadzenie aktualnego warsztatu
+
+[Pełny scenariusz PDF](NAVI-prowadzenie.pdf) · [Wersja edytowalna Word](NAVI-prowadzenie.docx) · [Plan na jedną stronę](NAVI-plan.pdf) · [Karta uczestnika](NAVI-karta.pdf)
+
+Na zajęciach 60-minutowych prowadź uczestników przez [Eksperyment AI](https://produktywnosczai.vercel.app/experiment.html). Na stronie 9 scenariusza znajdziesz mapę 31 ekranów SCORM. Strony 3–8 zawierają wypowiedzi, ćwiczenia i odpowiedzi dla prowadzącego.
+
+## Wariant prezentacyjny
+
+Poniższe notatki dotyczą wcześniejszego układu 30 slajdów. Numeracja różni się od kursu SCORM.
+
 **Wersja 1.0 · 60 minut · prezentacja 16:9**  
 **Aplikacja ćwiczeniowa:** `/experiment.html`  
 **Biblioteka badań:** `/evidence.html`
