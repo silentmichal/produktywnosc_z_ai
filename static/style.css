@@ -39,3 +39,36 @@ h1,h2,h3,p{margin-top:0}.hero-copy h1{font:800 clamp(40px,5.6vw,65px)/1.04 var(-
 @media(max-width:900px){.site-header{padding:12px 18px;gap:12px;flex-wrap:wrap}.main-nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}.nav-tab{white-space:nowrap}.admin-link{margin-left:auto}.app-shell{padding:22px 18px}.hero-grid{padding:34px 32px;gap:15px}.attention-visual{height:260px}.entry-grid{gap:10px}.entry-card{padding:18px}.entry-card p{min-height:66px}}
 @media(max-width:650px){body{font-size:15px}.site-header{padding:11px 14px}.app-shell{padding:18px 13px}.hero-grid{grid-template-columns:1fr;padding:30px 22px 15px;gap:0}.hero-copy h1{font-size:42px}.hero-subtitle{font-size:16px}.attention-visual{height:225px}.visual-core{width:126px;height:126px}.visual-core strong{font-size:49px}.insight-card{padding:17px;margin:14px 0 37px;grid-template-columns:34px 1fr;gap:12px}.entry-grid,.auction-grid,.exercise-grid,.delegation-grid{grid-template-columns:1fr}.entry-card{min-height:0}.entry-card p{min-height:0}.view-heading{margin-top:6px}.view-heading h1{font-size:34px}.step-badge{width:52px;height:52px;border-radius:14px}.card{padding:17px;border-radius:15px}.auction-board{padding:17px}.allocation-row{grid-template-columns:minmax(0,1fr) auto auto;padding:8px}.allocation-meta small{max-width:190px}.compare-row{grid-template-columns:1fr auto;gap:6px}.compare-label{grid-column:1/2}.compare-delta{grid-column:2/3;grid-row:1/2}.compare-bars{grid-column:1/3}.compare-numbers{grid-column:1/3}.exercise-content{padding-left:19px}.review-card{grid-template-columns:1fr;gap:10px}.check-list{grid-template-columns:1fr}.site-footer{flex-direction:column;gap:4px}.admin-shell{padding:18px 14px 50px}.admin-intro h1{font-size:31px}.editor-toolbar{align-items:flex-start;flex-direction:column}.admin-savebar{align-items:stretch;flex-direction:column-reverse}.admin-savebar .button{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* A single primary learning journey; previous exercises remain available on demand. */
+.main-nav .nav-primary{display:inline-flex;align-items:center;text-decoration:none;color:#d8fff1;background:rgba(40,142,112,.2);border:1px solid rgba(83,199,147,.4);font-weight:800;white-space:nowrap}
+.main-nav .nav-primary:hover{background:rgba(40,142,112,.34);color:#fff}
+.extras-nav{position:relative;align-self:center;z-index:9}
+.extras-nav>summary{list-style:none;cursor:pointer;color:var(--body);font-size:13px;font-weight:700;padding:9px 13px;border:1px solid var(--line);border-radius:9px;white-space:nowrap}
+.extras-nav>summary::-webkit-details-marker{display:none}
+.extras-nav>summary::after{content:"  ▾";color:var(--muted)}
+.extras-nav[open]>summary{background:rgba(154,140,255,.13)}
+.extras-panel{position:absolute;top:calc(100% + 8px);right:0;background:#13192a;border:1px solid var(--line-strong);border-radius:13px;padding:10px;box-shadow:0 20px 40px #0005;display:grid;grid-template-columns:repeat(2,minmax(150px,1fr));gap:5px;min-width:min(370px,calc(100vw - 30px))}
+.extras-panel>.nav-tab{text-align:left;white-space:normal;display:flex;align-items:center;text-decoration:none;min-height:39px}
+.system-start{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:22px 25px;margin:2px 0 24px;background:linear-gradient(110deg,rgba(48,160,116,.17),rgba(98,219,230,.06));border:1px solid rgba(104,210,153,.29);border-radius:17px}
+.system-start h2{font:750 19px/1.3 var(--display);letter-spacing:-.018em;margin:0 0 7px}
+.system-start p:last-child{font-size:13px;color:var(--body);margin:0}
+.system-start .eyebrow{color:#8deac5;margin-bottom:6px}
+.system-start .button{flex-shrink:0;white-space:normal}
+@media(max-width:900px){.extras-panel{left:0;right:auto}.system-start{align-items:flex-start;flex-direction:column}}
+@media(max-width:650px){.extras-nav{position:static}.extras-panel{position:relative;left:auto;top:8px;right:auto;grid-template-columns:1fr;min-width:min(320px,calc(100vw - 32px))}.system-start{padding:18px 17px}.system-start .button{width:100%}}
+
+/* Four entry points: one clear route from reflection to a measured AI experiment. */
+.entry-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1050px){.entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.entry-grid{grid-template-columns:1fr}}
+.toolbox-core{margin:0 0 18px;padding:18px;border:1px solid rgba(104,210,153,.28);border-radius:15px;background:rgba(48,160,116,.07)}
+.toolbox-core h2{font:750 19px var(--display);margin:0 0 5px}
+.toolbox-core>p{font-size:13px;color:var(--muted);margin:0 0 13px}
+.toolbox-extra{margin:12px 0 20px;border:1px solid var(--line);border-radius:14px;background:rgba(16,20,32,.48);overflow:hidden}
+.toolbox-extra>summary{cursor:pointer;padding:15px 17px;font-weight:750;color:var(--body);font-size:13px;list-style:none}
+.toolbox-extra>summary::-webkit-details-marker{display:none}
+.toolbox-extra>summary::after{content:'＋';float:right;color:var(--accent-bright)}
+.toolbox-extra[open]>summary::after{content:'−'}
+.toolbox-extra .toolbox-groups{padding:0 15px 14px}

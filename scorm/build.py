@@ -10,11 +10,11 @@ def data(f,t):return 'data:'+t+';base64,'+b64encode((W/f).read_bytes()).decode()
 def js(v):return json.dumps(v,ensure_ascii=False).replace('</','<\\/')
 fonts=''
 for n,wt in [(1,400),(3,600),(5,800),(0,500)]:
- fonts+='@font-face{font-family:'+('Manrope' if n else 'Lora')+';font-weight:'+str(wt)+';font-style:'+('normal' if n else 'italic')+';font-display:swap;src:url('+data(f'assets/f{n}.ttf','font/ttf')+') format("truetype")}\n'
+ fonts+='@font-face{font-family:'+('Manrope' if n else 'Lora')+';font-weight:'+str(wt)+';font-style:'+('normal' if n else 'italic')+';font-display:swap;src:url('+data(f'../static/navi/f{n}.ttf' if n else 'assets/f0.ttf','font/ttf')+') format("truetype")}\n'
 css=fonts+text('style.css')
 pics=[3,4,8,9,12]
-photos={str(i):data('assets/p%d.jpg'%i,'image/jpeg') for i in pics}
-credits='Zdjęcia • Unsplash License • https://unsplash.com/license\n'+'\n'.join(['https://images.unsplash.com/photo-'+text('photos').splitlines()[j] for j in pics])+'\n\nManrope\n'+text('assets/manrope.txt')+'\nLora\n'+text('assets/lora.txt')
+photos={str(i):data('../static/navi/p9.jpg' if i==9 else 'assets/p%d.jpg'%i,'image/jpeg') for i in pics}
+credits='Zdjęcia • Unsplash License • https://unsplash.com/license\n'+'\n'.join(['https://images.unsplash.com/photo-'+text('photos').splitlines()[j] for j in pics])+'\n\nManrope\n'+text('../static/navi/manrope.txt')+'\nLora\n'+text('assets/lora.txt')
 src=json.loads(text('../static/content/default.json'))
 src={k:src[k] for k in ['toolbox','live','foundation','exercises','delegation']}
 for g in src['toolbox']['groups']:

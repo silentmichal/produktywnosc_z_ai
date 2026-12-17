@@ -4,3 +4,5 @@ __pycache__/
 .env
 data/workshop.local.json
 data/poll.local.json
+
+test-results/

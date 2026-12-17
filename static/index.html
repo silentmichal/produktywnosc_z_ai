@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/attention-theme.css">
   <script defer src="/workshop.js"></script>
+  <link rel="stylesheet" href="/navi.css">
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -18,12 +19,22 @@
     <a class="wordmark" href="/" aria-label="NAVI, strona główna"><span class="wordmark-mark">N</span><span id="brand-name">NAVI / WARSZTAT</span></a>
     <nav class="main-nav" aria-label="Nawigacja warsztatu">
       <button class="nav-tab active" data-view-target="overview">Start</button>
-      <button class="nav-tab" data-view-target="foundation">Jak zaczynamy</button>
-      <button class="nav-tab" data-view-target="toolbox">Narzędzia</button>
-      <button class="nav-tab" data-view-target="auction">Odzyskaj uwagę</button>
-      <button class="nav-tab" data-view-target="plans">Przetestuj plan</button>
-      <button class="nav-tab" data-view-target="delegate">Oddaj zadanie</button>
-      <button class="nav-tab" data-view-target="commit">Mój eksperyment</button>
+      <a class="nav-tab nav-primary" href="/experiment.html">Eksperyment AI</a>
+      <details class="extras-nav">
+        <summary>Materiały</summary>
+        <div class="extras-panel">
+          <button class="nav-tab" data-view-target="foundation">Jak zaczynamy</button>
+          <button class="nav-tab" data-view-target="toolbox">Narzędziownik</button>
+          <button class="nav-tab" data-view-target="auction">Aukcja uwagi</button>
+          <button class="nav-tab" data-view-target="plans">Pojedynek planistów</button>
+          <button class="nav-tab" data-view-target="delegate">Delegowanie zadania</button>
+          <button class="nav-tab" data-view-target="commit">Eksperyment</button>
+          <a class="nav-tab" href="/system.html">Mój system · 6 etapów</a>
+          <a class="nav-tab" href="/lab.html">Mikrostart i priorytety</a>
+          <a class="nav-tab" href="/ai-tools.html">Katalog narzędzi AI</a>
+          <a class="nav-tab" href="/evidence.html">Badania i źródła</a>
+        </div>
+      </details>
     </nav>
     <a class="admin-link" href="/admin">Admin</a>
   </header>
@@ -38,19 +49,24 @@
           <h1 id="hero-title"></h1>
           <p class="hero-subtitle" id="hero-subtitle"></p>
           <div class="hero-actions">
-            <button class="button button-primary" data-view-target="auction">Zacznij od aukcji</button>
-            <span class="duration"><span class="duration-dot"></span><span id="hero-duration"></span></span>
+            <a class="button button-primary" href="/experiment.html">Przetestuj AI na jednym zadaniu →</a>
+            <a class="button button-outline" href="/scorm">Rozpocznij interaktywny kurs →</a>
+            <span class="duration"><span class="duration-dot"></span><span id="hero-duration"></span> · kurs 90–120 min</span>
           </div>
-        </div>
-        <div class="attention-visual" aria-label="Uwaga to ograniczony zasób, którym możesz świadomie dysponować">
-          <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
-          <div class="visual-core"><span>UWAGA</span><strong>10</strong><small>żetonów</small></div>
-          <span class="orbit-label label-one">wybór</span><span class="orbit-label label-two">czas</span><span class="orbit-label label-three">energia</span>
         </div>
       </div>
 
+      <section class="system-start" aria-label="Opcjonalna ścieżka uczestnika">
+        <div>
+          <p class="eyebrow">Dodatkowe ćwiczenie · 6 kroków</p>
+          <h2>Jak zaplanować tydzień z AI?</h2>
+          <p>Określ cel, uporządkuj miejsce pracy i wybierz czynność, którą przetestujesz z AI przez siedem dni.</p>
+        </div>
+        <a class="button button-primary" href="/system.html">Zaplanuj tydzień →</a>
+      </section>
+
       <div class="insight-card">
-        <div class="insight-icon" aria-hidden="true">↗</div>
+        <div class="insight-icon" aria-hidden="true">→</div>
         <div><p class="eyebrow">Punkt wyjścia</p><h2 id="insight-title"></h2><p id="insight-text"></p></div>
       </div>
 
@@ -64,13 +80,14 @@
 
       <div class="section-heading">
         <p class="eyebrow">Wybierz wejście</p>
-        <h2>Nie kolejny katalog narzędzi. Jeden lepszy wybór.</h2>
+        <h2>Od czego chcesz zacząć?</h2>
         <p>Możesz przejść warsztat krok po kroku albo zacząć od tego, co dziś najbardziej Cię blokuje.</p>
       </div>
       <div class="entry-grid">
-        <article class="entry-card entry-featured"><div class="entry-number">01</div><div class="entry-icon">◌</div><h3>Odzyskaj uwagę</h3><p>Aukcja, porównanie z typowym tygodniem i krótki test planu.</p><button class="text-button" data-view-target="auction">Wejdź do ćwiczenia <span>↗</span></button></article>
-        <article class="entry-card"><div class="entry-number">02</div><div class="entry-icon">⌁</div><h3>Przetestuj plan</h3><p>List z przyszłości, WOOP, antyplan i pojedynek planistów.</p><button class="text-button" data-view-target="plans">Otwórz ćwiczenia <span>↗</span></button></article>
-        <article class="entry-card"><div class="entry-number">03</div><div class="entry-icon">✳</div><h3>Oddaj jedno zadanie</h3><p>Zacznij od konkretnego użycia AI w domu albo w pracy.</p><button class="text-button" data-view-target="delegate">Zobacz pomysły <span>↗</span></button></article>
+        <article class="entry-card entry-featured"><div class="entry-number">01</div><div class="entry-icon">◌</div><h3>Odzyskaj uwagę</h3><p>Aukcja, porównanie z typowym tygodniem i krótki test planu.</p><button class="text-button" data-view-target="auction">Wejdź do ćwiczenia <span>→</span></button></article>
+        <article class="entry-card"><div class="entry-number">02</div><div class="entry-icon">⌁</div><h3>Przetestuj plan</h3><p>List z przyszłości, WOOP, antyplan i pojedynek planistów.</p><button class="text-button" data-view-target="plans">Otwórz ćwiczenia <span>→</span></button></article>
+        <article class="entry-card"><div class="entry-number">03</div><div class="entry-icon">✳</div><h3>Oddaj jedno zadanie</h3><p>Wybierz powtarzalną czynność, którą warto wesprzeć AI.</p><button class="text-button" data-view-target="delegate">Zobacz pomysły <span>→</span></button></article>
+        <article class="entry-card entry-featured"><div class="entry-number">04</div><div class="entry-icon">→</div><h3>Zmierz efekt AI</h3><p>Wykonaj zadanie, zweryfikuj wynik i porównaj cały czas pracy.</p><a class="text-button" href="/experiment.html">Uruchom eksperyment <span>→</span></a></article>
       </div>
       <div class="quiet-note"><span class="quiet-mark">i</span><p>Nie musisz wklejać prywatnego kalendarza. Zapisujesz jedynie ogólne odpowiedzi w tej przeglądarce.</p></div>
     </section>
@@ -84,7 +101,7 @@
     </section>
 
     <section class="view" id="view-toolbox" data-view="toolbox" hidden>
-      <div class="view-heading"><div><p class="eyebrow" id="toolbox-eyebrow"></p><h1 id="toolbox-title"></h1><p id="toolbox-intro"></p></div><div class="step-badge"><span>05</span><small>Ramy</small></div></div>
+      <div class="view-heading"><div><p class="eyebrow" id="toolbox-eyebrow"></p><h1 id="toolbox-title"></h1><p id="toolbox-intro"></p></div><div class="step-badge"><span>+</span><small>Dodatek</small></div></div>
       <div class="privacy-banner"><span aria-hidden="true">◇</span><p id="toolbox-privacy"></p></div>
       <div id="toolbox-groups" class="toolbox-groups"></div>
       <section id="toolbox-workspace" class="card toolbox-workspace" hidden></section>

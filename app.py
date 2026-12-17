@@ -3,13 +3,13 @@ import hmac
 import json
 import os
 import re
+import threading
 import urllib.parse
 import urllib.request
 from datetime import timedelta
 from pathlib import Path
 
 from flask import Flask, abort, jsonify, request, send_file, session
-import redis
 
 
 ROOT = Path(__file__).resolve().parent
@@ -35,6 +35,7 @@ IS_VERCEL = bool(os.environ.get("VERCEL"))
 ADMIN_ENABLED = bool(ADMIN_PASSWORD) and (bool(SESSION_SECRET) or not IS_VERCEL)
 app.secret_key = SESSION_SECRET or hashlib.sha256(b"navi-workshop-local-development-only").hexdigest()
 _REDIS_CLIENT = None
+_LOCAL_POLL_LOCK = threading.Lock()
 
 
 def _read_default():
@@ -60,6 +61,7 @@ def _redis_command(*args):
         raise RuntimeError("Nie skonfigurowano trwałego magazynu Redis.")
     if config["kind"] == "native":
         if _REDIS_CLIENT is None:
+            import redis
             _REDIS_CLIENT = redis.Redis.from_url(
                 config["url"],
                 decode_responses=True,
@@ -87,17 +89,42 @@ def storage_mode():
     return "local" if not IS_VERCEL else "none"
 
 
+def load_saved_content():
+    mode = storage_mode()
+    default = _read_default()
+    default_version = int(default.get("contentVersion", 1))
+    parsed = None
+    if mode == "redis":
+        raw = _redis_command("GET", CONTENT_KEY)
+        if raw:
+            parsed = json.loads(raw)
+    elif mode == "local" and LOCAL_CONTENT_PATH.exists():
+        with LOCAL_CONTENT_PATH.open(encoding="utf-8") as f:
+            parsed = json.load(f)
+    if parsed is None:
+        return default, mode, False, default_version, default_version, False
+    if not isinstance(parsed, dict):
+        raise ValueError("Zapisana treść warsztatu nie jest prawidłowym obiektem JSON.")
+    try:
+        saved_version = int(parsed.get("contentVersion", 0))
+    except (TypeError, ValueError):
+        saved_version = 0
+    # A missing version means the content predates explicit versioning.
+    parsed["contentVersion"] = saved_version
+    validated = _validate_content(parsed)
+    stale = saved_version < default_version
+    return validated, mode, stale, saved_version, default_version, True
+
+
 def load_content():
     mode = storage_mode()
     try:
-        if mode == "redis":
-            raw = _redis_command("GET", CONTENT_KEY)
-            if raw:
-                parsed = json.loads(raw)
-                return _validate_content(parsed), mode
-        elif mode == "local" and LOCAL_CONTENT_PATH.exists():
-            with LOCAL_CONTENT_PATH.open(encoding="utf-8") as f:
-                return _validate_content(json.load(f)), mode
+        content, mode, stale, _, _, exists = load_saved_content()
+        if exists and stale:
+            # Participants always see the current repository content. The
+            # older admin copy remains intact and can be exported before sync.
+            return _read_default(), f"{mode}-stale"
+        return content, mode
     except Exception:
         app.logger.exception("Nie udało się odczytać zapisanej treści warsztatu")
     return _read_default(), mode
@@ -135,6 +162,10 @@ def _merge_validate(default, value, path=""):
         if len(value) > 80 or not all(isinstance(item, str) for item in value):
             raise ValueError(f"Lista musi zawierać do 80 tekstów: {path}")
         return [item[:12000] for item in value]
+    if path == "contentVersion":
+        if type(value) is not int or value < 0:
+            raise ValueError("Nieprawidłowy numer rewizji.")
+        return value
     if isinstance(default, str):
         if not isinstance(value, str):
             raise ValueError(f"Pole musi być tekstem: {path}")
@@ -152,6 +183,17 @@ def _validate_content(value):
 
 
 def save_content(value):
+    default_version = int(_read_default().get("contentVersion", 1))
+    try:
+        submitted_version = int(value.get("contentVersion", 0))
+    except (AttributeError, TypeError, ValueError):
+        submitted_version = 0
+    if submitted_version < default_version:
+        raise ValueError(
+            "Edytujesz starszą wersję treści. Najpierw pobierz kopię JSON, "
+            "następnie wczytaj treść początkową z repozytorium i zapisz ją. "
+            "Własne zmiany ze starszej wersji możesz odtworzyć z kopii."
+        )
     validated = _validate_content(value)
     payload = json.dumps(validated, ensure_ascii=False)
     mode = storage_mode()
@@ -196,7 +238,8 @@ def poll_results(voter_id=None):
         total = sum(int(counts.get(option["id"], 0)) for option in options)
         has_voted = bool(voter_id and _redis_command("SISMEMBER", POLL_VOTERS_KEY, voter_id))
     elif mode == "local":
-        data = _load_local_poll()
+        with _LOCAL_POLL_LOCK:
+            data = _load_local_poll()
         counts = data["counts"]
         total = sum(int(counts.get(option["id"], 0)) for option in options)
         has_voted = bool(voter_id and voter_id in data["voters"])
@@ -211,17 +254,23 @@ def cast_poll_vote(voter_id, option_id):
         raise ValueError("Wybierz jedną z dostępnych odpowiedzi.")
     mode = storage_mode()
     if mode == "redis":
-        added = _redis_command("SADD", POLL_VOTERS_KEY, voter_id)
+        # One Redis operation prevents a failure between recording the voter and
+        # incrementing the result, and also handles simultaneous submissions.
+        added = _redis_command("EVAL", """
+            if redis.call('SADD', KEYS[1], ARGV[1]) == 0 then return 0 end
+            redis.call('HINCRBY', KEYS[2], ARGV[2], 1)
+            return 1
+        """, 2, POLL_VOTERS_KEY, POLL_COUNTS_KEY, voter_id, option_id)
         if int(added or 0) != 1:
             raise ValueError("Z tej przeglądarki oddano już głos.")
-        _redis_command("HINCRBY", POLL_COUNTS_KEY, option_id, 1)
     elif mode == "local":
-        data = _load_local_poll()
-        if voter_id in data["voters"]:
-            raise ValueError("Z tej przeglądarki oddano już głos.")
-        data["voters"].append(voter_id)
-        data["counts"][option_id] = int(data["counts"].get(option_id, 0)) + 1
-        _save_local_poll(data)
+        with _LOCAL_POLL_LOCK:
+            data = _load_local_poll()
+            if voter_id in data["voters"]:
+                raise ValueError("Z tej przeglądarki oddano już głos.")
+            data["voters"].append(voter_id)
+            data["counts"][option_id] = int(data["counts"].get(option_id, 0)) + 1
+            _save_local_poll(data)
     else:
         raise RuntimeError("Głosowanie wymaga podłączonej bazy Redis.")
 
@@ -255,14 +304,19 @@ def admin_page():
 @app.get("/api/workshop")
 def workshop_content():
     content, mode = load_content()
-    response = jsonify({"content": content, "storage": mode})
+    response = jsonify({"content": content, "storage": mode, "contentVersion": int(_read_default().get("contentVersion", 1))})
     response.headers["Cache-Control"] = "no-store"
     return response
 
 
 @app.get("/api/admin/status")
 def admin_status():
-    return jsonify({"enabled": ADMIN_ENABLED, "admin": is_admin(), "storage": storage_mode()})
+    return jsonify({
+        "enabled": ADMIN_ENABLED,
+        "admin": is_admin(),
+        "storage": storage_mode(),
+        "defaultVersion": int(_read_default().get("contentVersion", 1))
+    })
 
 
 @app.post("/api/admin/login")
@@ -271,7 +325,10 @@ def admin_login():
         return jsonify({"message": "Panel wymaga ustawienia ADMIN_PASSWORD i SESSION_SECRET."}), 403
     if not same_origin_request():
         abort(403)
-    submitted = str((request.get_json(silent=True) or {}).get("password", ""))
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"message": "Oczekiwano obiektu JSON."}), 400
+    submitted = str(payload.get("password", ""))
     if hmac.compare_digest(submitted, ADMIN_PASSWORD):
         session.clear()
         session.permanent = True
@@ -286,11 +343,34 @@ def admin_logout():
     return jsonify({"status": "success"})
 
 
+@app.get("/api/admin/content")
+def admin_get_content():
+    if not is_admin():
+        abort(403)
+    try:
+        content, mode, stale, saved_version, default_version, exists = load_saved_content()
+        response = jsonify({
+            "content": content,
+            "storage": mode,
+            "stale": stale,
+            "savedVersion": saved_version,
+            "defaultVersion": default_version,
+            "hasSavedContent": exists
+        })
+        response.headers["Cache-Control"] = "no-store"
+        return response
+    except Exception as exc:
+        app.logger.exception("Nie udało się odczytać treści administratora")
+        return jsonify({"message": str(exc)}), 503
+
+
 @app.put("/api/admin/content")
 def admin_save_content():
     if not is_admin() or not same_origin_request():
         abort(403)
-    payload = request.get_json(silent=True) or {}
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"message": "Oczekiwano obiektu JSON."}), 400
     try:
         saved = save_content(payload.get("content"))
     except ValueError as exc:
@@ -298,7 +378,7 @@ def admin_save_content():
     except Exception as exc:
         app.logger.exception("Nie udało się zapisać treści warsztatu")
         return jsonify({"message": str(exc)}), 503
-    return jsonify({"status": "success", "content": saved, "storage": storage_mode()})
+    return jsonify({"status": "success", "content": saved, "storage": storage_mode(), "stale": False, "savedVersion": int(saved.get("contentVersion", 1)), "defaultVersion": int(_read_default().get("contentVersion", 1))})
 
 
 @app.get("/api/poll")
@@ -316,7 +396,9 @@ def get_poll():
 def submit_poll_vote():
     if not same_origin_request():
         abort(403)
-    payload = request.get_json(silent=True) or {}
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"message": "Oczekiwano obiektu JSON."}), 400
     voter_id = str(payload.get("voter", ""))
     if not re.fullmatch(r"[a-f0-9-]{20,50}", voter_id):
         return jsonify({"message": "Nieprawidłowy identyfikator głosującego."}), 400
@@ -339,7 +421,8 @@ def reset_poll():
         if mode == "redis":
             _redis_command("DEL", POLL_COUNTS_KEY, POLL_VOTERS_KEY)
         elif mode == "local":
-            _save_local_poll(_empty_poll())
+            with _LOCAL_POLL_LOCK:
+                _save_local_poll(_empty_poll())
         else:
             raise RuntimeError("Głosowanie wymaga podłączonej bazy Redis.")
         return jsonify({"status": "success"})

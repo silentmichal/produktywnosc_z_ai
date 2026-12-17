@@ -1,0 +1,45 @@
+name: Test Productivity Lab
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: productivity-lab-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  browser-and-smoke-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install app and browser test dependencies
+        run: pip install -r requirements.txt playwright
+      - name: Install Chromium for Playwright
+        run: python -m playwright install --with-deps chromium
+      - name: Run Flask smoke tests and real browser tests
+        run: python -m unittest discover -s tests -v
+      - name: Check JavaScript syntax
+        run: |
+          node --check static/experiment.js
+          node --check static/lab.js
+          node --check static/system.js
+          node --check static/ai-tools.js
+          node --check static/evidence.js
+          node --check static/admin.js
+          node --check static/workshop.js
+      - name: Save desktop and mobile evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: productivity-lab-browser-shots
+          path: test-results/
+          if-no-files-found: ignore

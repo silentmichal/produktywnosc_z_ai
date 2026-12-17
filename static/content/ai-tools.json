@@ -1,0 +1,540 @@
+{
+  "updated": "2026-12-03",
+  "purpose": "Katalog dydaktyczny dla uczestnika warsztatu. Opisywane połączenia są propozycjami procesów, a nie twierdzeniem, że aplikacje są skonfigurowane na tym koncie.",
+  "categories": [
+    {
+      "id": "wszystkie",
+      "label": "Wszystkie"
+    },
+    {
+      "id": "asystent",
+      "label": "Asystenci i analiza"
+    },
+    {
+      "id": "wiedza",
+      "label": "Wiedza i research"
+    },
+    {
+      "id": "organizacja",
+      "label": "Planowanie i zadania"
+    },
+    {
+      "id": "tworzenie",
+      "label": "Dokumenty i kreacja"
+    },
+    {
+      "id": "automatyzacja",
+      "label": "Automatyzacje"
+    }
+  ],
+  "tools": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "category": "asystent",
+      "type": "Asystent AI",
+      "beginner": true,
+      "summary": "Priorytety, analiza problemów, plan dnia, szkice dokumentów i rozmowa z trzema rolami AI.",
+      "best": "Gdy masz nieuporządkowany problem i chcesz przejść od rozmowy do konkretnego rezultatu.",
+      "input": "Lista spraw, cel, ograniczenia, przykład oczekiwanego efektu.",
+      "output": "Wybrany priorytet, propozycja planu, szablon, checklista.",
+      "connect": "Wersja prosta: kopiuj wynik do Todoist lub Notion. Z obsługiwaną wtyczką i uprawnieniami możliwe są działania w połączonych aplikacjach.",
+      "risk": "Sprawdzaj daty, liczby, fakty i rzeczywiste potwierdzenie wykonania akcji.",
+      "url": "https://chatgpt.com/",
+      "source": "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "category": "asystent",
+      "type": "Asystent AI",
+      "beginner": true,
+      "summary": "Praca na obszernych materiałach, analiza, redakcja, procesy dokumentowe i współpraca z aplikacjami.",
+      "best": "Gdy potrzebujesz porównania dokumentów lub dopracowania treści na podstawie źródeł.",
+      "input": "Dokument, komentarze, wytyczne i kryteria jakości.",
+      "output": "Poprawiony tekst, plan, zestaw zmian i pytania do weryfikacji.",
+      "connect": "Ręcznie: Claude → dokument. Alternatywnie: oficjalne konektory Google Workspace lub Notion po ich włączeniu.",
+      "risk": "Nie myl propozycji redakcyjnej z zatwierdzoną decyzją lub opublikowaną zmianą.",
+      "url": "https://claude.ai/",
+      "source": "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini w Google Workspace",
+      "category": "asystent",
+      "type": "AI w pakiecie biurowym",
+      "beginner": true,
+      "summary": "Asysta przy Gmailu, Dokumentach, Arkuszach, Dysku i spotkaniach w ekosystemie Google.",
+      "best": "Gdy większość codziennej pracy prowadzisz w Gmailu i plikach Google.",
+      "input": "Uprawniony kontekst z dokumentu, poczty, arkusza lub spotkania.",
+      "output": "Szkic, podsumowanie, struktura tabeli lub proponowane działania.",
+      "connect": "W obrębie Google Workspace można ograniczyć przełączanie między programami. Konkretne funkcje i zapisy zależą od planu oraz ustawień.",
+      "risk": "Sprawdź, czy AI widzi właściwy plik i czy przed zapisem lub wysyłką uzyskujesz kontrolę.",
+      "url": "https://workspace.google.com/solutions/ai/",
+      "source": "https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/google-workspace-with-gemini"
+    },
+    {
+      "id": "copilot",
+      "name": "Microsoft 365 Copilot",
+      "category": "asystent",
+      "type": "AI w Microsoft 365",
+      "beginner": false,
+      "summary": "Pomoc w Outlooku, Wordzie, Excelu, PowerPoincie, Teams i organizacyjnych materiałach.",
+      "best": "Gdy pracujesz w Microsoft 365 i masz firmowe uprawnienia.",
+      "input": "Dokumenty, korespondencja, spotkania i kontekst, do którego konto ma dostęp.",
+      "output": "Podsumowania, szkice, tabele, propozycje odpowiedzi i ustalenia.",
+      "connect": "Najprościej wewnątrz aplikacji Microsoft 365; szersze przepływy zależą od licencji, administratora i uprawnień.",
+      "risk": "Nie zakładaj, że każda funkcja działa w każdym planie lub ma dostęp do całej firmy.",
+      "url": "https://www.microsoft.com/microsoft-365/copilot",
+      "source": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-overview"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "category": "wiedza",
+      "type": "Wyszukiwanie i research",
+      "beginner": true,
+      "summary": "Punkt startowy do wyszukiwania tematów i porównania źródeł w internecie.",
+      "best": "Gdy potrzebujesz ustalić aktualne informacje i zebrać źródła.",
+      "input": "Dokładne pytanie, zakres dat, branża lub rynek.",
+      "output": "Robocza odpowiedź z odnośnikami do materiałów.",
+      "connect": "Przekaż sprawdzone źródła do NotebookLM lub innego narzędzia analitycznego; dalej opracuj dokument.",
+      "risk": "Otwieraj źródła i weryfikuj, czy faktycznie potwierdzają przywołane tezy.",
+      "url": "https://www.perplexity.ai/",
+      "source": "https://www.perplexity.ai/"
+    },
+    {
+      "id": "notebooklm",
+      "name": "NotebookLM",
+      "category": "wiedza",
+      "type": "Praca ze źródłami",
+      "beginner": true,
+      "summary": "Rozmowa z własnym zbiorem materiałów, analiza tekstów źródłowych i pomoc w nauce.",
+      "best": "Gdy masz wiele PDF-ów, artykułów lub notatek i chcesz pozostać blisko ich treści.",
+      "input": "Wybrane źródła, dokumenty, linki lub notatki.",
+      "output": "Streszczenia, pytania, powiązania i odpowiedzi z odniesieniami do źródeł.",
+      "connect": "Research w Perplexity → wybór i sprawdzenie źródeł → NotebookLM → szkic w ChatGPT/Claude.",
+      "risk": "Nie myl odpowiedzi ze źródeł z niezależnym sprawdzeniem aktualności danych.",
+      "url": "https://notebooklm.google.com/",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/google-labs/notebooklm-discover-sources/"
+    },
+    {
+      "id": "notion",
+      "name": "Notion AI",
+      "category": "organizacja",
+      "type": "Baza wiedzy i organizacja",
+      "beginner": true,
+      "summary": "Wspólne miejsce na projekty, dokumentację, notatki, zadania oraz wyszukiwanie wiedzy.",
+      "best": "Gdy materiały i procesy gubią się między rozmowami i plikami.",
+      "input": "Notatki, decyzje, opisy zadań i dokumenty.",
+      "output": "Uporządkowana baza, podsumowanie, następne kroki i powiązania.",
+      "connect": "Przenieś zatwierdzone ustalenia z ChatGPT/Claude; automatyzuj dopisywanie nowych rekordów przez Make, n8n lub Zapier.",
+      "risk": "Ustal jedno źródło prawdy; AI nie powinno nadpisywać decyzji bez weryfikacji.",
+      "url": "https://www.notion.com/product/ai",
+      "source": "https://www.notion.com/product/notion-ai-for-work"
+    },
+    {
+      "id": "todoist",
+      "name": "Todoist",
+      "category": "organizacja",
+      "type": "Menedżer zadań z AI",
+      "beginner": true,
+      "summary": "Konkretne zadania, terminy, projekty i zamiana dużego celu na następne kroki.",
+      "best": "Gdy potrzebujesz niezawodnej listy działań, a nie kolejnego zbioru notatek.",
+      "input": "Zadania, terminy, priorytety, projekt i odpowiedzialność.",
+      "output": "Przejrzysta lista działań i status wykonania.",
+      "connect": "ChatGPT/Claude → Todoist przez ręczny zapis lub oficjalny konektor, jeśli jest dostępny i połączony.",
+      "risk": "Sprawdzaj, czy zadanie zostało faktycznie zapisane, oraz czy termin nie jest wymyślony.",
+      "url": "https://todoist.com/",
+      "source": "https://www.todoist.com/ai-tools"
+    },
+    {
+      "id": "reclaim",
+      "name": "Reclaim.ai",
+      "category": "organizacja",
+      "type": "Planowanie kalendarza",
+      "beginner": false,
+      "summary": "Pomoc w ochronie bloków skupienia, organizowaniu spotkań i dopasowaniu planu do kalendarza.",
+      "best": "Gdy masz dużo spotkań, konflikty w kalendarzu i problem z czasem na pracę głęboką.",
+      "input": "Podłączony kalendarz, godziny pracy, zasady i priorytety.",
+      "output": "Propozycje bloków czasu, bufory i organizacja planu.",
+      "connect": "Lista zadań i priorytety → Reclaim → kalendarz. Integracje i zachowanie funkcji zależą od używanej wersji oraz ustawień.",
+      "risk": "Sprawdź konfigurację i funkcje danej wersji; nie zakładaj automatycznego blokowania wszystkich zadań.",
+      "url": "https://reclaim.ai/",
+      "source": "https://help.reclaim.ai/en/articles/14846468-how-to-get-started-with-reclaim"
+    },
+    {
+      "id": "calendar",
+      "name": "Google Calendar",
+      "category": "organizacja",
+      "type": "Kalendarz / miejsce wykonania planu",
+      "beginner": true,
+      "summary": "Konkretny termin, blok skupienia, spotkanie lub przypomnienie w kalendarzu.",
+      "best": "Gdy plan trzeba przełożyć na realne miejsce w tygodniu.",
+      "input": "Termin, długość, uczestnicy (jeśli potrzebni) i ewentualny bufor.",
+      "output": "Rzeczywisty blok lub wydarzenie po zapisaniu.",
+      "connect": "AI przygotowuje propozycję → człowiek zapisuje ją ręcznie lub zatwierdza akcję w obsługiwanej integracji.",
+      "risk": "Odpowiedź AI typu „zaplanowane” nie dowodzi zapisu; sprawdź wydarzenie w kalendarzu.",
+      "url": "https://calendar.google.com/",
+      "source": "https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/google-workspace-with-gemini"
+    },
+    {
+      "id": "canva",
+      "name": "Canva AI",
+      "category": "tworzenie",
+      "type": "Tworzenie materiałów",
+      "beginner": true,
+      "summary": "Szybki szkic prezentacji, grafiki, materiałów warsztatowych i formatowanie treści.",
+      "best": "Gdy masz gotowy przekaz, ale potrzebujesz czytelnej formy wizualnej.",
+      "input": "Temat, odbiorca, treść, format i przykłady stylu.",
+      "output": "Projekt graficzny lub prezentacja wymagająca przeglądu.",
+      "connect": "NotebookLM → ChatGPT (scenariusz) → Canva (slajdy) → Notion (zatwierdzony materiał).",
+      "risk": "Sprawdź teksty, dane na slajdach i prawa do użytych materiałów.",
+      "url": "https://www.canva.com/",
+      "source": "https://www.canva.com/help/using-magic-presentations/"
+    },
+    {
+      "id": "googleworkspace",
+      "name": "Google Workspace",
+      "category": "tworzenie",
+      "type": "Poczta, pliki, arkusze i źródło danych",
+      "beginner": true,
+      "summary": "Gmail, Dysk, Dokumenty i Arkusze jako miejsce przechowywania oraz realizacji pracy.",
+      "best": "Gdy potrzebujesz wspólnego miejsca na dokumenty, dane i decyzje.",
+      "input": "Wiadomości, pliki, tabele, zadania.",
+      "output": "Zapisane dokumenty, dane i efekty pracy.",
+      "connect": "Make/n8n/Zapier łączą zdarzenia Workspace z AI i miejscem docelowym; ustaw uprawnienia i kontrolę zapisu.",
+      "risk": "Każdy dostęp do danych i akcję zapisu weryfikuj osobno; nie przesyłaj treści poufnych do niezatwierdzonych modeli.",
+      "url": "https://workspace.google.com/",
+      "source": "https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/google-workspace-with-gemini"
+    },
+    {
+      "id": "make",
+      "name": "Make",
+      "category": "automatyzacja",
+      "type": "Automatyzacja no-code",
+      "beginner": false,
+      "summary": "Wizualne scenariusze: wyzwalacz → analiza → zapis → powiadomienie.",
+      "best": "Gdy te same czynności powtarzają się co tydzień i można je opisać krok po kroku.",
+      "input": "Zdarzenie z aplikacji, reguły, dane i decyzja, co wolno wykonać.",
+      "output": "Akcje między aplikacjami i historia przebiegu scenariusza.",
+      "connect": "Np. formularz → Make → model AI → Notion/Sheets → zatwierdzenie człowieka.",
+      "risk": "Pilnuj limitów, kosztów operacji, błędów i zatwierdzania działań nieodwracalnych.",
+      "url": "https://www.make.com/",
+      "source": "https://help.make.com/create-your-first-ai-agent"
+    },
+    {
+      "id": "zapier",
+      "name": "Zapier",
+      "category": "automatyzacja",
+      "type": "Automatyzacja aplikacji",
+      "beginner": false,
+      "summary": "Łączenie aplikacji, wyzwalaczy i działań w zautomatyzowane przepływy.",
+      "best": "Gdy prosta automatyzacja wymaga połączenia popularnych usług.",
+      "input": "Trigger, dane, reguła, docelowa akcja.",
+      "output": "Nowy wpis, przypomnienie, szkic lub wykonana akcja.",
+      "connect": "Np. formularz → Zapier → krok AI → zadanie Todoist → zatwierdzenie wiadomości.",
+      "risk": "Włącz przegląd działań wysokiego ryzyka; nie publikuj i nie wysyłaj bez nadzoru.",
+      "url": "https://zapier.com/",
+      "source": "https://help.zapier.com/hc/en-us/articles/45863491098893-Add-tools-to-your-AI-by-Zapier-step"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "automatyzacja",
+      "type": "Automatyzacja techniczna",
+      "beginner": false,
+      "summary": "Elastyczne workflowy, API, agenci i weryfikacja działań przez człowieka.",
+      "best": "Gdy potrzebujesz większej kontroli nad logiką i złożonym procesem.",
+      "input": "Webhook, harmonogram lub zdarzenie, dane z systemów, modele AI.",
+      "output": "Powtarzalny przepływ pracy z logami i warunkami.",
+      "connect": "Gmail / Sheets → n8n → AI do klasyfikacji → Notion → krok zatwierdzenia → akcja końcowa.",
+      "risk": "Bezpieczne poświadczenia, logi, dostęp do danych, błędy i kontrola wysyłki są obowiązkowe.",
+      "url": "https://n8n.io/",
+      "source": "https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "priorytety",
+      "title": "Od chaosu do realnego dnia",
+      "audience": "Każdy",
+      "level": "Start",
+      "mode": "Ręcznie; opcjonalny konektor",
+      "need": "Masz zbyt wiele spraw i nie wiesz, co zrobić najpierw.",
+      "tools": [
+        "chatgpt",
+        "todoist",
+        "calendar"
+      ],
+      "steps": [
+        {
+          "tool": "ChatGPT",
+          "action": "Zbierz listę zadań, ograniczenia, czas i energię. Poproś o 1 priorytet i to, co odłożyć."
+        },
+        {
+          "tool": "Todoist",
+          "action": "Zapisz zatwierdzony priorytet i 2–3 konkretne kroki jako zadania."
+        },
+        {
+          "tool": "Google Calendar",
+          "action": "Umieść pierwszy blok pracy w prawdziwym kalendarzu i potwierdź zapis."
+        }
+      ],
+      "outcome": "Jedno zadanie priorytetowe, następny krok i rzeczywisty blok czasu.",
+      "check": "Sprawdź, czy termin istnieje w kalendarzu. AI nie powinna deklarować dokonania zapisu bez potwierdzenia.",
+      "prompt": "Mam następujące sprawy: [lista]. Dzisiaj mam [czas], energię [niska/średnia/wysoka]. Wybierz maksymalnie 3 kandydatów do priorytetu, wskaż ryzyka odłożenia i zaproponuj pierwszy krok do 5 minut. Ostateczny wybór zostaw mnie."
+    },
+    {
+      "id": "poczta",
+      "title": "Ze skrzynki pocztowej do wykonanych zadań",
+      "audience": "Biuro / przedsiębiorca",
+      "level": "Start",
+      "mode": "Ręcznie lub po autoryzacji konektora",
+      "need": "Wiadomości mieszają informacje, terminy i prośby o wykonanie zadań.",
+      "tools": [
+        "gemini",
+        "copilot",
+        "chatgpt",
+        "todoist",
+        "calendar"
+      ],
+      "steps": [
+        {
+          "tool": "Gmail/Outlook",
+          "action": "Wybierz wiadomości bez danych poufnych albo skorzystaj z zatwierdzonej integracji."
+        },
+        {
+          "tool": "Gemini / Copilot / ChatGPT",
+          "action": "Wyodrębnij zadania, terminy, niejasności i szkice odpowiedzi. Nie wymyślaj dat."
+        },
+        {
+          "tool": "Todoist",
+          "action": "Zatwierdź i zapisz zadania z realnymi terminami."
+        },
+        {
+          "tool": "Kalendarz",
+          "action": "Zapisz wymagające czasu wydarzenia po sprawdzeniu dostępności."
+        }
+      ],
+      "outcome": "Lista zadań, ewentualne szkice odpowiedzi i potwierdzone terminy.",
+      "check": "Człowiek zatwierdza adresata, treść, zobowiązania i wysyłkę. Kopiowanie wiadomości do zewnętrznej AI wymaga zgody na przetwarzanie danych.",
+      "prompt": "Na podstawie poniższych zanonimizowanych wiadomości utwórz tabelę: sprawa / kto powinien działać / termin podany w źródle / brakujące informacje / proponowany następny krok. Niczego nie wysyłaj."
+    },
+    {
+      "id": "spotkania",
+      "title": "Spotkanie, po którym zadania nie giną",
+      "audience": "Zespół / manager",
+      "level": "Średni",
+      "mode": "Ręcznie, z opcjonalną integracją",
+      "need": "Po spotkaniu nikt nie wie, co zostało ustalone.",
+      "tools": [
+        "notion",
+        "gemini",
+        "todoist",
+        "calendar"
+      ],
+      "steps": [
+        {
+          "tool": "Notion AI / Google Meet z Gemini",
+          "action": "Zdobądź notatki lub zatwierdzone podsumowanie ze spotkania, zgodnie z zgodą uczestników."
+        },
+        {
+          "tool": "Notion",
+          "action": "Oddziel decyzje od pomysłów i zachowaj podsumowanie."
+        },
+        {
+          "tool": "Todoist",
+          "action": "Utwórz zadania wyłącznie z potwierdzonymi właścicielami i terminami."
+        },
+        {
+          "tool": "Google Calendar",
+          "action": "Dodaj terminy kolejnych spotkań lub kontroli postępu po zatwierdzeniu."
+        }
+      ],
+      "outcome": "Jedna notatka, lista decyzji i przypisane działania.",
+      "check": "Weryfikuj nazwiska, terminy i decyzje w notatkach; bez zgody nie nagrywaj spotkań.",
+      "prompt": "Na podstawie załączonych notatek wskaż: potwierdzone decyzje, działania z właścicielem i terminem, pytania otwarte. Nie traktuj propozycji jako zatwierdzenia."
+    },
+    {
+      "id": "research",
+      "title": "Research z cytatami → decyzja → dokument",
+      "audience": "Każdy / wiedza",
+      "level": "Start",
+      "mode": "Przekazanie źródeł ręcznie",
+      "need": "Masz dużo informacji, ale trudno je zamienić w wiarygodny wniosek.",
+      "tools": [
+        "perplexity",
+        "notebooklm",
+        "claude",
+        "googleworkspace"
+      ],
+      "steps": [
+        {
+          "tool": "Perplexity",
+          "action": "Znajdź aktualne materiały i odfiltruj źródła o niejasnym autorstwie."
+        },
+        {
+          "tool": "NotebookLM",
+          "action": "Dodaj sprawdzone dokumenty i zadawaj pytania wyłącznie do zawartych w nich informacji."
+        },
+        {
+          "tool": "Claude / ChatGPT",
+          "action": "Na podstawie notatek opracuj rekomendację i wskaż luki w dowodach."
+        },
+        {
+          "tool": "Google Docs",
+          "action": "Zapisz sprawdzone wnioski, linki i decyzję."
+        }
+      ],
+      "outcome": "Dokument z rekomendacją i źródłami, a nie tylko odpowiedź z czatu.",
+      "check": "Sprawdź daty publikacji, autorów, treść źródeł i miejsce, gdzie kończą się dane, a zaczyna interpretacja.",
+      "prompt": "Przeanalizuj załączone, zweryfikowane źródła. Podaj: fakty poparte źródłami, sprzeczności, niewiadome, 3 warianty decyzji i rekomendację warunkową. Nie uzupełniaj braków domysłami."
+    },
+    {
+      "id": "szkolenie",
+      "title": "Z dokumentów do lekcji i prezentacji",
+      "audience": "Trener / edukator",
+      "level": "Start",
+      "mode": "Ręcznie; opcjonalne integracje",
+      "need": "Materiały szkoleniowe są rozproszone i trudno z nich stworzyć jedną lekcję.",
+      "tools": [
+        "notebooklm",
+        "chatgpt",
+        "canva",
+        "notion"
+      ],
+      "steps": [
+        {
+          "tool": "NotebookLM",
+          "action": "Wczytaj wybrane źródła i wypisz najważniejsze tezy z odniesieniami."
+        },
+        {
+          "tool": "ChatGPT",
+          "action": "Zaprojektuj cel edukacyjny, ćwiczenie i scenariusz demonstracji."
+        },
+        {
+          "tool": "Canva AI",
+          "action": "Zamień zatwierdzoną treść w czytelne slajdy i materiały."
+        },
+        {
+          "tool": "Notion",
+          "action": "Zapisz finalny scenariusz, prompt i checklistę do użycia przez trenera."
+        }
+      ],
+      "outcome": "Gotowa lekcja z ćwiczeniem i materiałami zamiast zbioru inspiracji.",
+      "check": "Weryfikuj poprawność merytoryczną, czytelność slajdów i czas trwania ćwiczeń.",
+      "prompt": "Z tych materiałów przygotuj konspekt jednej lekcji dla początkujących: cel, problem, demonstracja, ćwiczenie, sprawdzenie wyniku i 3 najczęstsze nieporozumienia. Zachowaj odniesienia do źródeł."
+    },
+    {
+      "id": "kalendarz",
+      "title": "Ochrona skupienia bez idealnego harmonogramu",
+      "audience": "Praca umysłowa",
+      "level": "Średni",
+      "mode": "Konfiguracja i zgoda w integracji",
+      "need": "Dzień wypełniają spotkania, a na najważniejszą pracę nie zostaje czas.",
+      "tools": [
+        "todoist",
+        "reclaim",
+        "calendar",
+        "chatgpt"
+      ],
+      "steps": [
+        {
+          "tool": "Todoist",
+          "action": "Wybierz zadania z realnymi terminami i znaczeniem."
+        },
+        {
+          "tool": "ChatGPT",
+          "action": "Nazwij nieprzesuwalne ograniczenia i zaproponuj blok głębokiej pracy."
+        },
+        {
+          "tool": "Reclaim.ai",
+          "action": "Po połączeniu kalendarza skonfiguruj zasady bloków skupienia, przerw i dostępności."
+        },
+        {
+          "tool": "Google / Outlook Calendar",
+          "action": "Sprawdź rzeczywisty kalendarz i popraw konflikty."
+        }
+      ],
+      "outcome": "Realne miejsce w tygodniu na wybrany priorytet.",
+      "check": "Reclaim 2.0 różni się od starszych instrukcji: nie zakładaj automatycznego planowania wszystkich zadań z listy.",
+      "prompt": "Zaproponuj realistyczny tygodniowy plan: [obowiązki], [praca], [spotkania], [energia]. Zaplanuj maksymalnie dwa bloki skupienia i pokaż, co zostawiamy bez terminu."
+    },
+    {
+      "id": "powtarzalne",
+      "title": "Powtarzalny proces: dane → AI → człowiek → zapis",
+      "audience": "Mała firma / COO",
+      "level": "Zaawansowany",
+      "mode": "Wymaga aktywnej automatyzacji",
+      "need": "Co tydzień ktoś przepisuje informacje z formularzy i przygotowuje podobne odpowiedzi.",
+      "tools": [
+        "googleworkspace",
+        "make",
+        "n8n",
+        "zapier",
+        "notion"
+      ],
+      "steps": [
+        {
+          "tool": "Formularz / e-mail",
+          "action": "Zdarzenie rozpoczyna workflow po uzyskaniu zgód i ustaleniu zakresu danych."
+        },
+        {
+          "tool": "Make / n8n / Zapier",
+          "action": "Scenariusz pobiera tylko niezbędne pola i przekazuje je do wybranego kroku AI."
+        },
+        {
+          "tool": "AI w scenariuszu",
+          "action": "Klasyfikuje sprawę i przygotowuje propozycję zadania lub odpowiedzi."
+        },
+        {
+          "tool": "Człowiek",
+          "action": "Zatwierdza wszelkie komunikaty, zobowiązania lub nieodwracalne działania."
+        },
+        {
+          "tool": "Notion / Arkusz",
+          "action": "Zapisuje wynik i status operacji; błędy kieruje do obsługi."
+        }
+      ],
+      "outcome": "Powtarzalny proces, który zmniejsza ręczne przepisywanie informacji.",
+      "check": "Testuj na danych fikcyjnych, kontroluj koszty i uprawnienia; bez akceptacji nie wysyłaj ani nie usuwaj danych.",
+      "prompt": "Zaprojektuj workflow na poziomie kroków: wyzwalacz, dane wejściowe, walidacja, krok AI, zatwierdzenie człowieka, zapis, raport błędów. Nie zakładaj, że istnieje integracja bez sprawdzenia."
+    },
+    {
+      "id": "tydzien",
+      "title": "Cotygodniowy przegląd bez przeciążenia",
+      "audience": "Każdy",
+      "level": "Start",
+      "mode": "Ręcznie",
+      "need": "Kolejny tydzień zaczyna się od tej samej listy i tych samych zaległości.",
+      "tools": [
+        "todoist",
+        "chatgpt",
+        "notion",
+        "calendar"
+      ],
+      "steps": [
+        {
+          "tool": "Todoist",
+          "action": "Odczytaj, co wykonano, co jest zaległe i co wraca od dawna."
+        },
+        {
+          "tool": "ChatGPT",
+          "action": "Przejrzyj przyczyny zaległości, usuń nieważne zadania i wybierz trzy priorytety."
+        },
+        {
+          "tool": "Notion",
+          "action": "Zapisz najważniejsze wnioski i decyzje tygodnia."
+        },
+        {
+          "tool": "Kalendarz",
+          "action": "Dodaj maksymalnie kilka realnych bloków wykonania."
+        }
+      ],
+      "outcome": "Trzy priorytety, jedna decyzja o ograniczeniu pracy i prosty plan.",
+      "check": "Nie traktuj zaległości jako oceny człowieka; sprawdź, czy plan jest możliwy do wykonania.",
+      "prompt": "Oto mój przegląd tygodnia: [zrobione], [niezrobione], [ograniczenia]. Pomóż wybrać trzy priorytety, jedną rzecz do odpuszczenia, jeden eksperyment na 7 dni i wskaż brakujące dane."
+    }
+  ]
+}

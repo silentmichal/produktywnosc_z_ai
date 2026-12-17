@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f6">
+  <meta name="description" content="Zweryfikowana biblioteka badań naukowych do warsztatu Produktywność 2027 z AI. Liczby, ograniczenia, źródła i ćwiczenia.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/evidence.css">
+  <script defer src="/evidence.js"></script>
+  <title>Badania i dowody · Produktywność 2027 z AI</title>
+  <link rel="stylesheet" href="/navi.css">
+</head>
+<body>
+  <a href="#studies" class="skip">Przejdź do badań</a>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">N</span> NAVI / PRODUKTYWNOŚĆ 2027</a>
+    <nav aria-label="Nawigacja po materiałach">
+      <a href="/system.html">Mój system</a>
+      <a href="/ai-tools.html">Narzędzia AI</a>
+      <a href="/">Warsztat</a>
+    </nav>
+  </header>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">Źródła naukowe · materiały dla prowadzącego i uczestnika</p>
+      <h1>Nie wierz na słowo. <em>Sprawdź badania.</em></h1>
+      <p class="lead">Co naprawdę wiemy o AI, koncentracji, przerwach i realizacji celów? Każda karta pokazuje wynik, zakres jego obowiązywania i jedno ćwiczenie, które możesz wykorzystać.</p>
+      <p class="disclaimer"><strong>To nie są obietnice rezultatów szkolenia.</strong> Wyniki odnoszą się do określonych grup, technologii i sytuacji. Nasza aplikacja, Partner Postępu jako DOT oraz reset 60 sekund nie zostały przebadane w tych publikacjach.</p>
+      <div class="summary-pills"><span>11 źródeł</span><span>Źródła pierwotne</span><span>Ograniczenia badań</span><span>Ćwiczenia praktyczne</span></div>
+    </section>
+    <section class="reading-guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Jak czytać dowody?</h2>
+      <div class="rules">
+        <p><strong>1. Wynik:</strong> jaka zmiana wystąpiła w badaniu i u kogo?</p>
+        <p><strong>2. Ograniczenia:</strong> czego nie możemy uogólniać?</p>
+        <p><strong>3. Praktyka:</strong> jak własnym, małym testem ocenić przydatność dla siebie?</p>
+      </div>
+    </section>
+    <section id="studies" class="library" aria-labelledby="studies-title">
+      <div class="heading-row">
+        <div>
+          <p class="eyebrow">Biblioteka wiedzy</p>
+          <h2 id="studies-title">Badania przypisane do etapów</h2>
+        </div>
+        <span class="counter" id="counter" role="status" aria-live="polite">11 źródeł</span>
+      </div>
+      <div class="filters">
+        <label for="search">Szukaj po temacie, autorze lub ćwiczeniu
+          <input type="search" id="search" placeholder="Np. przerwy, krytyczne myślenie, postęp…">
+        </label>
+        <label for="group">Obszar
+          <select id="group">
+            <option value="all">Wszystkie obszary</option>
+            <option value="AI i efektywność">AI i efektywność</option>
+            <option value="AI i odpowiedzialność">AI i odpowiedzialność</option>
+            <option value="Mental i regeneracja">Mental i regeneracja</option>
+            <option value="Cele i nawyki">Cele i nawyki</option>
+          </select>
+        </label>
+      </div>
+      <div class="study-list" id="study-list" aria-live="off"></div>
+      <p class="empty" id="empty" hidden>Nie znaleziono badań. Zmień filtr lub wyszukiwaną frazę.</p>
+      <p class="error" id="load-error" role="alert" hidden>Nie udało się wczytać biblioteki. Sprawdź połączenie i spróbuj ponownie.</p>
+    </section>
+    <section class="ethics" aria-labelledby="limitations-title">
+      <h2 id="limitations-title">Czego nie powinniśmy mówić podczas warsztatu</h2>
+      <p>Nie mówimy: „AI zaoszczędzi Ci 40% czasu”, „60 sekund przerwy zwiększy Twoją wydajność” ani „DOT naukowo poprawia realizację celów”. Nie zamieniamy wielkości efektu <em>d</em> na procenty. Nie podajemy wyników z wcześniejszego working paper, gdy istnieje nowsza publikacja.</p>
+      <p>Zamiast tego: „W tym konkretnym badaniu uzyskano taki wynik. Sprawdźmy, czy podobne rozwiązanie pomaga w Twoich warunkach”.</p>
+    </section>
+  </main>
+  <footer class="footer">NAVI · Najpierw rzetelność, potem efekt WOW. <a href="/system.html">Wróć do systemu produktywności</a></footer>
+</body>
+</html>

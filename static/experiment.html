@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <meta name="description" content="Praktyczny eksperyment produktywności z AI: wybierz zadanie, zmierz czas i jakość, sprawdź wynik oraz zaplanuj test na siedem dni.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/experiment.css">
+  <script src="/experiment.js" defer></script>
+  <title>Eksperyment AI — Produktywność 2027</title>
+  <link rel="stylesheet" href="/navi.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do eksperymentu</a>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon">N</span> NAVI / PRODUKTYWNOŚĆ 2027</a>
+    <nav aria-label="Materiały warsztatu">
+      <a href="/">Warsztat</a>
+      <a href="/system.html">Mój system</a>
+      <a href="/ai-tools.html">Narzędzia AI</a>
+      <a href="/evidence.html">Badania</a>
+    </nav>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero">
+      <p class="eyebrow">Praktyczne laboratorium · 20–25 minut</p>
+      <h1>Sprawdź, czy AI <em>naprawdę pomaga.</em></h1>
+      <p class="lead">Wybierz jedno rzeczywiste zadanie. Zmierz, jak wykonujesz je dziś, użyj AI, sprawdź rezultat i porównaj czas oraz jakość. Nie musisz wierzyć obietnicom — zbierz własne dane.</p>
+      <div class="hero-meta"><span>6 krótkich kroków</span><span>Bez konta</span><span>Zapis lokalny w przeglądarce</span></div>
+      <div class="notice"><strong>Ważne:</strong> ta strona nie uruchamia modelu AI. Przygotujesz tu polecenie, skopiujesz je do ChatGPT, Claude, Gemini lub innego zatwierdzonego narzędzia, a następnie wkleisz odpowiedź do oceny. Nie umieszczaj tu haseł, danych klientów ani informacji poufnych.</div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <p class="sidebar-title">Twój eksperyment</p>
+        <nav class="steps" aria-label="Etapy eksperymentu">
+          <button type="button" class="step active" data-go="1"><span>01</span><span>Wybierz zadanie<small>Co chcesz usprawnić?</small></span></button>
+          <button type="button" class="step" data-go="2" disabled><span>02</span><span>Punkt wyjścia<small>Jak jest dzisiaj?</small></span></button>
+          <button type="button" class="step" data-go="3" disabled><span>03</span><span>Użyj AI<small>Przygotuj polecenie</small></span></button>
+          <button type="button" class="step" data-go="4" disabled><span>04</span><span>Sprawdź wynik<small>Nie ufaj na ślepo</small></span></button>
+          <button type="button" class="step" data-go="5" disabled><span>05</span><span>Zmierz efekt<small>Czas i jakość</small></span></button>
+          <button type="button" class="step" data-go="6" disabled><span>06</span><span>Plan na 7 dni<small>Co wdrożysz?</small></span></button>
+        </nav>
+        <div class="progress-block">
+          <div class="progress-label"><span>Postęp</span><strong id="progress-label">1 / 6</strong></div>
+          <div class="progress-track"><div id="progress-bar"></div></div>
+        </div>
+        <button type="button" class="text-button danger" id="clear-data">Wyczyść mój eksperyment</button>
+      </aside>
+
+      <div class="workspace">
+        <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+        <section class="stage active" data-stage="1">
+          <p class="kicker">Krok 01 · Wybór</p>
+          <h2>Nie testuj AI na wszystkim. Wybierz jedno zadanie.</h2>
+          <p class="stage-lead">Najlepszy pierwszy test jest powtarzalny, ma jasny rezultat i nie wymaga przekazywania wrażliwych danych.</p>
+          <div class="sample-callout">
+            <div><strong>Nie wiesz, od czego zacząć?</strong><p>Załaduj neutralny przykład odpowiedzi na pytanie klienta. Możesz go zmienić lub użyć własnego zadania.</p></div>
+            <button type="button" class="button secondary" id="load-sample">Wczytaj przykład</button>
+          </div>
+          <div class="field-grid">
+            <label>Nazwa zadania<input id="task-name" maxlength="140" placeholder="Np. przygotowanie odpowiedzi na typowe pytanie klienta"></label>
+            <label>Jaki rezultat ma powstać?<textarea id="task-goal" rows="3" placeholder="Np. krótka, poprawna odpowiedź gotowa do sprawdzenia i wysłania."></textarea></label>
+            <label>Częstotliwość<select id="task-frequency"><option value="">Wybierz</option><option>Codziennie</option><option>2–3 razy w tygodniu</option><option>Raz w tygodniu</option><option>Rzadziej / jednorazowo</option></select></label>
+            <label>Poziom ryzyka<select id="risk-level"><option value="">Najpierw oceń ryzyko</option><option value="green">Zielone — niskie ryzyko</option><option value="yellow">Żółte — wymaga kontroli</option><option value="red">Czerwone — dane lub decyzja wysokiego ryzyka</option></select></label>
+          </div>
+          <div id="risk-guide" class="risk-guide" aria-live="polite">Wybierz poziom ryzyka, aby zobaczyć wskazówki.</div>
+          <label id="risk-confirm-wrap" class="check-line" hidden><input type="checkbox" id="risk-confirm"><span>Usunąłem dane wrażliwe / używam danych testowych albo zatwierdzonego środowiska i wiem, kto odpowiada za decyzję.</span></label>
+          <div class="risk-key">
+            <article class="risk green"><strong>Zielone</strong><p>Formatowanie, burza mózgów, streszczenie publicznego materiału.</p></article>
+            <article class="risk yellow"><strong>Żółte</strong><p>Projekt maila, analiza dokumentu, raport — człowiek sprawdza i zatwierdza.</p></article>
+            <article class="risk red"><strong>Czerwone</strong><p>Hasła, dane wrażliwe, decyzje prawne, medyczne, kadrowe lub finansowe o dużych skutkach.</p></article>
+          </div>
+          <p class="fine-print">Kolory to praktyczna heurystyka warsztatowa, nie formalna klasyfikacja prawna. Czerwone nie oznacza „nigdy nie używaj AI”; oznacza „nie przekazuj takich danych do niezatwierdzonego narzędzia i nie oddawaj modelowi decyzji”.</p>
+          <div class="actions"><span></span><button type="button" class="button primary" data-next="2">Dalej: zmierz punkt wyjścia</button></div>
+        </section>
+
+        <section class="stage" data-stage="2" hidden>
+          <p class="kicker">Krok 02 · AS-IS</p>
+          <h2>Ustal punkt odniesienia, zanim użyjesz AI.</h2>
+          <p class="stage-lead">Oszacowanie „chyba zajmuje mi godzinę” nie wystarczy. Zapisz realny czas dla porównywalnego zadania i określ, po czym poznasz dobrą pracę.</p>
+          <div class="field-grid">
+            <label>Ile minut zajmuje zadanie bez AI?<input id="baseline-minutes" type="number" min="1" max="1440" step="1" placeholder="Np. 20"></label>
+            <label>Jakość obecnego rezultatu<select id="baseline-quality"><option value="">Oceń od 1 do 5</option><option value="1">1 — nie spełnia wymagań</option><option value="2">2 — wymaga dużych poprawek</option><option value="3">3 — akceptowalny</option><option value="4">4 — dobry</option><option value="5">5 — bardzo dobry</option></select></label>
+          </div>
+          <label>Po czym poznasz, że zadanie jest wykonane dobrze?<textarea id="done-criteria" rows="4" placeholder="Np. odpowiedź zawiera wszystkie potwierdzone fakty, nie dopowiada nieznanych warunków, ma uprzejmy ton i mieści się w 120 słowach."></textarea></label>
+          <div class="tip"><strong>Wskazówka:</strong> użyj tych samych kryteriów do oceny wersji bez AI i z AI. Inaczej porównujesz różne rzeczy.</div>
+          <div class="actions"><button type="button" class="button ghost" data-prev="1">Wstecz</button><button type="button" class="button primary" data-next="3">Dalej: przygotuj polecenie</button></div>
+        </section>
+
+        <section class="stage" data-stage="3" hidden>
+          <p class="kicker">Krok 03 · TO-BE</p>
+          <h2>Przygotuj kontekst. Dopiero potem poproś AI.</h2>
+          <p class="stage-lead">Dobry prompt nie polega na magicznym zdaniu. Dostarcz zadanie, fakty, ograniczenia i kryteria jakości. Nie każ modelowi zgadywać.</p>
+          <label>Materiały i fakty, na których AI ma pracować<textarea id="source-context" rows="6" placeholder="Wklej niepoufny opis zadania, fakty lub zanonimizowane informacje."></textarea></label>
+          <div class="field-grid">
+            <label>Ograniczenia i rzeczy, których AI nie może robić<textarea id="task-constraints" rows="3" placeholder="Np. nie wymyślaj warunków zwrotu; jeśli brakuje informacji, wskaż to."></textarea></label>
+            <label>Oczekiwany format<select id="output-format"><option value="Krótka odpowiedź z nagłówkiem i punktami">Krótka odpowiedź / punkty</option><option value="E-mail z tematem, treścią i zakończeniem">E-mail</option><option value="Tabela z wnioskami i źródłami">Tabela</option><option value="Lista kroków do wykonania">Lista kroków</option><option value="Podsumowanie z ryzykami i niewiadomymi">Podsumowanie</option></select></label>
+          </div>
+          <div class="actions inline-actions"><button type="button" class="button secondary" id="build-prompt">Zbuduj prompt</button><button type="button" class="button ghost" id="copy-prompt">Kopiuj prompt</button></div>
+          <label>Gotowe polecenie do Twojego narzędzia AI<textarea id="prompt-output" rows="11" readonly placeholder="Kliknij „Zbuduj prompt”."></textarea></label>
+          <div class="tip"><strong>Teraz przejdź do swojego AI:</strong> wklej polecenie, wygeneruj odpowiedź i wróć tutaj. Jeśli AI pyta o brakujące dane, nie dopowiadaj ich na siłę.</div>
+          <div class="toolchain-note">
+            <strong>Jak łączyć narzędzia bez dokładania chaosu?</strong>
+            <p><b>Źródło wiedzy</b> (np. Notion lub Drive) → <b>model AI</b> (np. ChatGPT, Claude, Gemini) → <b>Twoja weryfikacja</b> → <b>miejsce zapisu</b>. Automatyzację Make lub n8n dodaj dopiero wtedy, gdy ręczny proces jest powtarzalny i ma jasne reguły. Nie musisz łączyć wszystkiego od razu.</p>
+            <a href="/ai-tools.html">Zobacz katalog narzędzi i gotowe połączenia →</a>
+          </div>
+          <div class="actions"><button type="button" class="button ghost" data-prev="2">Wstecz</button><button type="button" class="button primary" data-next="4">Mam odpowiedź AI</button></div>
+        </section>
+
+        <section class="stage" data-stage="4" hidden>
+          <p class="kicker">Krok 04 · Weryfikacja</p>
+          <h2>Ładny tekst to nie dowód poprawności.</h2>
+          <p class="stage-lead">Wklej odpowiedź AI. Następnie sprawdź ją względem materiału źródłowego i swoich kryteriów. Czas weryfikacji też jest częścią kosztu pracy z AI.</p>
+          <label>Odpowiedź wygenerowana przez AI<textarea id="ai-output" rows="8" placeholder="Wklej tutaj odpowiedź z ChatGPT, Claude, Gemini lub innego narzędzia."></textarea></label>
+          <div class="field-grid four">
+            <label>Przygotowanie kontekstu i promptu (min)<input id="ai-prep-minutes" type="number" min="0" max="1440" placeholder="Wpisz minuty"></label>
+            <label>Generowanie (min)<input id="ai-generation-minutes" type="number" min="0" max="1440" placeholder="Wpisz minuty"></label>
+            <label>Czytanie i weryfikacja (min)<input id="ai-review-minutes" type="number" min="0" max="1440" placeholder="Wpisz minuty"></label>
+            <label>Poprawki (min)<input id="ai-fix-minutes" type="number" min="0" max="1440" placeholder="Wpisz minuty"></label>
+          </div>
+          <div class="check-panel">
+            <h3>Lista kontroli — zaznacz po faktycznym sprawdzeniu</h3>
+            <label class="check-line"><input type="checkbox" data-review="facts"><span>Fakty, nazwy, daty i liczby zgadzają się ze źródłem.</span></label>
+            <label class="check-line"><input type="checkbox" data-review="unknowns"><span>AI nie dopisało informacji, których nie było w materiale.</span></label>
+            <label class="check-line"><input type="checkbox" data-review="completeness"><span>Odpowiedź realizuje cel i nie pomija ważnych elementów.</span></label>
+            <label class="check-line"><input type="checkbox" data-review="format"><span>Format, język i ton są odpowiednie dla odbiorcy.</span></label>
+            <label class="check-line"><input type="checkbox" data-review="privacy"><span>Nie ujawniam danych, których nie wolno przekazywać temu narzędziu.</span></label>
+            <p class="fine-print">Jeśli punkt nie ma zastosowania, świadomie uzasadnij to przed zatwierdzeniem wyniku.</p>
+          </div>
+
+          <details class="error-exercise">
+            <summary>Ćwiczenie WOW: znajdź trzy błędy w gładkiej odpowiedzi AI</summary>
+            <div class="error-content">
+              <p><strong>Źródło — fikcyjne dane zamówienia:</strong> model Luma 7; cena 1 899 PLN; dostawa do 5 dni roboczych; gwarancja 24 miesiące.</p>
+              <blockquote>„Potwierdzamy zamówienie roweru Luma 7. Cena wynosi 1 799 PLN. Dostawa powinna dotrzeć w ciągu 3 dni roboczych. Produkt jest objęty 12-miesięczną gwarancją. Dziękujemy za zakup!”</blockquote>
+              <p><strong>Zaznacz wszystkie fragmenty, które nie zgadzają się ze źródłem:</strong></p>
+              <label class="check-line"><input type="checkbox" data-error="price"><span>Cena 1 799 PLN</span></label>
+              <label class="check-line"><input type="checkbox" data-error="delivery"><span>Dostawa w 3 dni robocze</span></label>
+              <label class="check-line"><input type="checkbox" data-error="warranty"><span>Gwarancja 12 miesięcy</span></label>
+              <button type="button" class="button secondary" id="check-errors">Sprawdź odpowiedź</button>
+              <p id="error-feedback" class="feedback" aria-live="polite"></p>
+            </div>
+          </details>
+          <div class="actions"><button type="button" class="button ghost" data-prev="3">Wstecz</button><button type="button" class="button primary" data-next="5">Dalej: porównaj efekt</button></div>
+        </section>
+
+        <section class="stage" data-stage="5" hidden>
+          <p class="kicker">Krok 05 · Pomiar</p>
+          <h2>Policz cały koszt pracy z AI, nie tylko czas generowania.</h2>
+          <p class="stage-lead">Zsumuj przygotowanie kontekstu i promptu, generowanie, czytanie, weryfikację i poprawki. Oceń końcowy rezultat według tych samych kryteriów co wersję bez AI.</p>
+          <div class="field-grid">
+            <label>Jakość końcowego wyniku AI<select id="ai-quality"><option value="">Oceń od 1 do 5</option><option value="1">1 — nie spełnia wymagań</option><option value="2">2 — wymaga dużych poprawek</option><option value="3">3 — akceptowalny</option><option value="4">4 — dobry</option><option value="5">5 — bardzo dobry</option></select></label>
+            <label>Czy wynik jest gotowy do użycia?<select id="ai-ready"><option value="">Wybierz</option><option value="yes">Tak, po mojej weryfikacji</option><option value="no">Nie, wymaga dalszej pracy</option></select></label>
+          </div>
+          <button type="button" class="button primary" id="calculate-result">Porównaj mój eksperyment</button>
+          <div id="result-card" class="result-card" aria-live="polite">
+            <p class="result-placeholder">Po uzupełnieniu oceny pokażę porównanie czasu, jakości i rekomendację.</p>
+          </div>
+          <p class="fine-print">Wynik dotyczy tylko tego zadania i tej próby. To nie jest prognoza oszczędności dla całej pracy ani dowód, że AI zawsze będzie szybsze.</p>
+          <div class="actions"><button type="button" class="button ghost" data-prev="4">Wstecz</button><button type="button" class="button primary" data-next="6">Dalej: zaplanuj test na 7 dni</button></div>
+        </section>
+
+        <section class="stage" data-stage="6" hidden>
+          <p class="kicker">Krok 06 · Wdrożenie</p>
+          <h2>Nie wdrażaj wszystkiego. Zaplanuj mały test.</h2>
+          <p class="stage-lead">Wybierz, kiedy powtórzysz zadanie, co będziesz mierzyć i co nadal pozostaje pod Twoją kontrolą.</p>
+          <div class="field-grid">
+            <label>Pierwszy konkretny krok<input id="next-step" maxlength="220" placeholder="Np. użyję promptu przy najbliższej odpowiedzi na podobne pytanie"></label>
+            <label>Jak często sprawdzisz rozwiązanie?<select id="test-frequency"><option value="">Wybierz</option><option>Przy każdym podobnym zadaniu przez 7 dni</option><option>Trzy razy w tym tygodniu</option><option>Raz w tygodniu</option><option>Inna częstotliwość</option></select></label>
+            <label>Po czym poznasz, że test się udał?<textarea id="success-criteria" rows="3" placeholder="Np. średni czas całego zadania krótszy o 5 minut, jakość co najmniej 4/5, bez błędów merytorycznych."></textarea></label>
+            <label>Data przeglądu<input id="review-date" type="date"></label>
+          </div>
+          <label>Co nadal musi pozostać pod Twoją kontrolą?<textarea id="human-boundary" rows="3" placeholder="Np. zatwierdzenie faktów, ceny i wysłanie wiadomości do klienta."></textarea></label>
+          <section class="partner-panel">
+            <p class="kicker">Opcjonalnie · Partner Postępu</p>
+            <h3>Nie musisz pilnować postępu samodzielnie.</h3>
+            <p>Przygotuj instrukcję dla asystenta AI, który pomoże Ci podsumować próby i zauważyć przeszkody. To prompt do skopiowania — nie tworzy automatycznie DOT-a, harmonogramu ani monitorowania.</p>
+            <div class="actions inline-actions">
+              <button type="button" class="button secondary" id="build-partner-prompt">Przygotuj instrukcję</button>
+              <button type="button" class="button ghost" id="copy-partner-prompt">Kopiuj instrukcję</button>
+            </div>
+            <label>Instrukcja dla Partnera Postępu<textarea id="partner-prompt" rows="8" readonly placeholder="Wygeneruj instrukcję na podstawie swojego eksperymentu."></textarea></label>
+          </section>
+          <div class="actions inline-actions"><button type="button" class="button primary" id="download-report">Pobierz kompletną kartę (.md)</button><button type="button" class="button secondary" id="copy-report">Kopiuj podsumowanie</button></div>
+          <div id="final-report" class="final-report" aria-live="polite"></div>
+          <div class="actions"><button type="button" class="button ghost" data-prev="5">Wstecz</button><a class="button secondary" href="/">Wróć do warsztatu</a></div>
+        </section>
+      </div>
+    </div>
+    <footer class="footer">NAVI · Jeden problem. Jeden eksperyment. Własne dane.</footer>
+  </main>
+</body>
+</html>

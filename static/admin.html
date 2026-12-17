@@ -13,6 +13,21 @@
     <div id="admin-status" class="status-banner" role="status" aria-live="polite"></div>
     <section id="login-panel" class="card login-card" hidden><p class="eyebrow">Dostęp administratora</p><h2>Zaloguj się, aby edytować treści</h2><form id="login-form"><label for="admin-password">Hasło administratora</label><input id="admin-password" type="password" autocomplete="current-password" required><button class="button button-primary" type="submit">Otwórz panel</button></form><p class="form-error" id="login-error"></p></section>
     <section id="editor-panel" hidden>
+      <details class="editor-group" id="facilitator-guide">
+        <summary>Materiały dla prowadzącego — problemy i narzędzia AI</summary>
+        <div class="editor-fields">
+          <h2>Od problemu do konkretnego rezultatu</h2>
+          <ol>
+            <li>Na początku poproś uczestników, aby wybrali jeden rzeczywisty problem z ostatniego tygodnia w Laboratorium. Niech opiszą przykład bez danych poufnych.</li>
+            <li>Pomóż przełożyć problem na jedno zadanie i wybrać rezultat, który da się sprawdzić podczas warsztatu.</li>
+            <li>W katalogu „Najczęstsze problemy z AI” pokaż odpowiednią wskazówkę. Dobierz maksymalnie 2–3 narzędzia i jeden proces.</li>
+            <li>Zademonstruj jeden proces na fikcyjnych danych: asystent przygotowuje propozycję, człowiek ją sprawdza, a następnie zapisuje wynik w wybranym miejscu. Nazwij kroki ręczne i ewentualne integracje.</li>
+            <li>Na koniec wróć do problemu: co udało się przygotować lub faktycznie wykonać? Co uczestnik sprawdzi w ciągu 7 dni?</li>
+          </ol>
+          <p>Nie przedstawiaj skopiowanego promptu ani propozycji AI jako wykonanej akcji. Nie obiecuj oszczędności czasu bez pomiaru. Uczestnik sam podejmuje decyzje i sprawdza wyniki.</p>
+          <p>Materiały są częścią aplikacji i nie są edytowane przyciskiem „Zapisz zmiany”.</p>
+        </div>
+      </details>
       <div class="editor-toolbar"><div><strong id="dirty-label">Treść aktualna</strong><span id="storage-label"></span></div><div class="button-row"><button class="button button-outline" id="import-content">Wczytaj kopię JSON</button><input type="file" id="import-file" accept="application/json,.json" hidden><button class="button button-outline" id="export-content">Pobierz kopię JSON</button></div></div>
       <div id="content-editor" class="content-editor"></div>
       <div class="admin-savebar"><button class="button button-quiet" id="reset-poll">Wyzeruj głosy</button><button class="button button-quiet" id="reset-defaults">Przywróć treść początkową</button><button class="button button-primary" id="save-content">Zapisz zmiany</button></div>

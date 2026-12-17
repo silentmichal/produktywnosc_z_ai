@@ -1,0 +1,56 @@
+@font-face {font-family:Manrope; src:url(/navi/f1.ttf); font-weight:400; font-display:swap}
+@font-face {font-family:Manrope; src:url(/navi/f3.ttf); font-weight:600; font-display:swap}
+@font-face {font-family:Manrope; src:url(/navi/f5.ttf); font-weight:800; font-display:swap}
+:root {
+  --pine:#103e36; --lime:#d9fb82; --ink:#102e29; --muted:#47615b;
+  --font:Manrope,system-ui,sans-serif; --display:var(--font);
+}
+body,button,input,select,textarea,h1,h2,h3,.brand,.logo {font-family:var(--font)}
+body {background:#fafbf6}
+.topbar,.site-header {background:white; border-bottom:1px solid #cfddd5}
+.brand,.logo,.wordmark {color:var(--pine);font-weight:800}
+.topbar .brand-icon,.topbar .brand-mark,.topbar .logo>span:first-child,.wordmark-mark {
+  background:var(--lime);color:var(--pine);border-radius:8px
+}
+.app-shell {padding-top:24px}
+.main-nav {overflow:visible;flex-wrap:wrap}
+.main-nav .nav-primary,.nav-tab.active {background:#e5f3eb;color:var(--pine);border-color:#c4e2d3}
+.main-nav .nav-primary:hover,.extras-panel .nav-tab:hover {background:#d4ede1;color:#103e36}
+.extras-panel {background:white;border-color:#cfddd5;box-shadow:0 10px 30px #103e3620}
+.extras-panel .nav-tab {color:var(--pine)}
+.button-primary {background:var(--pine);color:white}
+.button-primary:hover {background:#006451}
+.hero-grid {
+  background:linear-gradient(90deg,#062d27fa,#073d34df 47%,#073d34b0 67%,#06392f24 100%),url('/navi/p9.jpg') center 56%/cover;
+  padding:clamp(30px,5vw,66px);border-radius:20px;text-align:left;margin-bottom:24px
+}
+.hero-grid .hero-copy {margin:0;max-width:730px}
+.hero-copy .eyebrow,.system-start .eyebrow {font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.hero-copy .eyebrow,.hero-copy h1 mark {color:var(--lime);background:none;padding:0}
+.hero-copy h1 {font-size:clamp(38px,5vw,66px);font-weight:800;line-height:1.08;color:white;margin:20px 0}
+.hero-copy h1 mark {display:inline}
+.hero-subtitle {color:white;margin-left:0;max-width:550px;font-weight:600}
+.hero-actions {justify-content:flex-start;gap:12px;flex-wrap:wrap}
+.hero-actions .button {text-decoration:none;white-space:normal;text-align:center;padding:15px 18px;font-weight:800}
+.hero-actions .button-primary {background:var(--lime);color:var(--pine)}
+.hero-actions .button-primary:hover {background:#efffc5}
+.hero-actions .button-outline {color:white;background:#103e3699;border:1px solid white}
+.hero-actions .button-outline:hover {background:var(--pine)}
+.hero-actions .duration {color:white;flex-basis:100%;margin:6px 0 0;white-space:normal;display:block}
+.duration-dot {display:inline-block;background:var(--lime);margin-right:7px}
+.system-start {background:#e7f2ea;border-color:#d1e4d8}
+.system-start .eyebrow {color:#006451}
+.system-start p:last-child {font-size:15px}
+@media(max-width:900px){
+  .site-header {position:relative}
+  .extras-nav {position:static}
+  .extras-panel {position:absolute;top:100%;left:4%;right:4%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-grid {background-image:linear-gradient(90deg,#062d27f5,#06392fc0),url('/navi/p9.jpg')}
+}
+@media(max-width:600px){
+  .main-nav {justify-content:space-between;gap:2px}
+  .main-nav .nav-tab,.extras-nav>summary {padding:8px;font-size:13px}
+  .hero-grid {padding:28px 20px}
+  .hero-actions .button {width:100%;font-size:14px;padding:14px 6px}
+  .hero-copy .eyebrow {font-size:11px}
+}
