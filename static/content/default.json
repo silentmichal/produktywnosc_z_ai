@@ -57,6 +57,31 @@
         "text": "Użycie AI tak, żeby ten sam lub lepszy wynik kosztował mniej czasu i wysiłku. Mierzymy to i sprawdzamy sami, a nie opieramy się na wrażeniu, że poszło szybciej."
       }
     ],
+    "levelsTitle": "Cztery poziomy patrzenia na produktywność",
+    "levelsIntro": "Można być bardzo szybkim w zadaniach i nadal nie robić tego, co ważne. Dlatego warto patrzeć na cztery poziomy.",
+    "levels": [
+      {
+        "id": "dzis",
+        "title": "1. Dziś",
+        "text": "Zadania i rytuały. Co robię w tym tygodniu? Tu AI najłatwiej przyspiesza pracę."
+      },
+      {
+        "id": "przeglad",
+        "title": "2. Przegląd",
+        "text": "Raz na jakiś czas patrzę z góry i koryguję kurs. Czy nie wpadłem w tunel zadań?"
+      },
+      {
+        "id": "kierunek",
+        "title": "3. Kierunek",
+        "text": "Projekty i cele na rok lub dwa. Tu AI pomaga zadawać pytania i porównywać opcje."
+      },
+      {
+        "id": "po-co",
+        "title": "4. Po co",
+        "text": "Wartości i styl życia. Czy to, co robię szybciej z AI, jest tym, co naprawdę chcę robić?"
+      }
+    ],
+    "levelsNote": "Układ inspirowany Horyzontami uwagi Davida Allena z metody GTD (książka „Getting Things Done\"), uproszczony na potrzeby warsztatu. Decyzje na każdym poziomie zostają po Twojej stronie.",
     "questionsTitle": "Pięć pytań przy każdym zadaniu",
     "questionsIntro": "Najpierw porządkujemy problem. Dopiero potem dobieramy rozwiązanie i narzędzia.",
     "questions": [
