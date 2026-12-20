@@ -112,7 +112,7 @@
       {
         "id": "prosciej",
         "title": "Prościej = lepiej",
-        "text": "Prostszy cel i prostszy proces są bardziej zrozumiałe dla nas i łatwiejsze do sprawdzenia."
+        "text": "Prostszy cel i prostszy proces są bardziej zrozumiałe dla nas i łatwiejsze do sprawdzenia. Wybierz mniej zadań, niż myślisz, że zrobisz, i zostaw miejsce na to, co ważne."
       },
       {
         "id": "kontekst",
@@ -127,7 +127,7 @@
       {
         "id": "poprawki",
         "title": "Pierwsze podejście = słaby efekt",
-        "text": "To normalne. Zakładaj od początku co najmniej jedną rundę poprawek."
+        "text": "To normalne. Zakładaj od początku co najmniej jedną rundę poprawek. Technikę sprawdzaj krótko, przez 1–7 dni, zanim uznasz, że działa."
       }
     ],
     "problemsTitle": "Najczęstsze problemy na starcie",
@@ -142,6 +142,11 @@
         "id": "nie-umiem-napisac",
         "title": "Wiemy, ale nie umiemy tego prosto napisać",
         "text": "Test kartki: zmieść cel, oczekiwany wynik i ograniczenia w trzech zdaniach. Jeśli się nie mieszczą, to jeszcze nie jest jasne. Dopiero wtedy poproś AI, żeby zadało Ci pytania doprecyzowujące."
+      },
+      {
+        "id": "idealne-historie",
+        "title": "Porównujemy się z idealnymi historiami",
+        "text": "Piękny obraz produktywności w sieci to wycinek, często wyidealizowany. Zanim się porównasz, zapytaj: co tu jest pokazane, a co pominięte? O głowie też trzeba mówić, nie tylko o narzędziach."
       }
     ],
     "firstStepTitle": "Od czego zacząć teraz",
@@ -679,6 +684,47 @@
               "objective": "Planować tydzień krócej i z większą szansą na wykonanie ważnych zadań.",
               "results": "Skrócić planowanie z 45 do 20 minut.\nUkończyć co najmniej 2 z 3 tygodniowych priorytetów.\nZostawić jeden blok rezerwowy w każdym tygodniu.",
               "review": "Po dwóch tygodniach, w piątek po południu."
+            }
+          },
+          {
+            "id": "przeglad3",
+            "label": "Przegląd w 3 krokach",
+            "description": "Zbierz, policz, odsiej: krótki przegląd tygodnia, kwartału albo roku.",
+            "summary": "Trzy kroki, które zamieniają garść notatek w 3–5 realnych priorytetów.",
+            "when": "Gdy masz za dużo pomysłów i celów albo chcesz sprawdzić, dokąd naprawdę poszedł czas.",
+            "steps": [
+              "Zbierz: wypisz, co się działo, co się udało, a co irytowało.",
+              "Policz: dołóż fakty (czas, liczby) zamiast wrażeń. Dane najpierw zanonimizuj.",
+              "Odsiej: poproś AI, żeby podważyło listę celów, i zostaw 3–5 najważniejszych."
+            ],
+            "example": "Mam 15 pomysłów na kolejny kwartał. Zbieram, co mi się udało, sprawdzam, na co faktycznie szedł czas, a AI pomaga mi zostawić trzy cele, które da się zrobić.",
+            "fields": [
+              {
+                "id": "collected",
+                "label": "Co się działo?",
+                "placeholder": "Co się udało, a co irytowało w tym okresie"
+              },
+              {
+                "id": "facts",
+                "label": "Jakie są fakty?",
+                "placeholder": "Czas, liczby, terminy, bez danych identyfikujących"
+              },
+              {
+                "id": "list",
+                "label": "Jakie cele i pomysły widzisz?",
+                "placeholder": "Wypisz wszystko, co przyszło do głowy"
+              },
+              {
+                "id": "keep",
+                "label": "Które 3–5 zostaje i dlaczego?",
+                "placeholder": "Po tym, jak AI podważy listę"
+              }
+            ],
+            "sampleData": {
+              "collected": "Udało się skończyć dwa projekty. Irytowały mnie spotkania bez decyzji.",
+              "facts": "Około 30% tygodnia na spotkania, 2 projekty zamknięte, 1 przeterminowany.",
+              "list": "Nowy kurs, porządek w dokumentach, dwa nowe projekty, regularne przeglądy, wolny weekend w miesiącu.",
+              "keep": "Dokumenty, regularne przeglądy i jeden nowy projekt. Reszta czeka na następny kwartał."
             }
           }
         ]

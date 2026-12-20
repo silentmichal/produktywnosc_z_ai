@@ -126,6 +126,7 @@ const NaviCases = (() => {
       premortem:['Po tygodniu zespół zrezygnował z nowej procedury.',c.problem+'\n'+c.obstacle,c.stop,c.reaction],
       cynefin:[c.task,m?'Jasna dla zatwierdzonych informacji produktowych':'Skomplikowana, wymaga oceny programisty',c.source,m?'Stosuję kartę produktu. Nietypowe pytanie przekazuję do magazynu.':'Odtwarzam błąd, piszę test i proszę o przegląd zmiany.'],
       dilts:[m?'Praca w otwartej skrzynce':'Praca w edytorze z asystentem',c.before,'Ocena wyniku na podstawie źródła',c.obstacle,person+' odpowiada za jakość własnej pracy.',c.goal],
+      przeglad3:[c.result,c.problem+' '+c.obstacle,c.goal,c.first],
       okr:[c.goal,c.target,'Po siedmiu dniach porównam czas i błędy. Po miesiącu sprawdzę trwałość wyniku.'],
       declutter:[c.place,c.item,m?'Używany przed zmianą ceny':'Kolejny test w piątek',m?'Może wprowadzić w błąd':'Pozwala sprawdzić formularz na telefonie',m?'Na biurku obok aktualnego cennika':'W szufladzie przy stanowisku pracy',c.decision,m?'Dziś ustalę zasady archiwizacji.':'Dziś naładuję telefon.']
     };
