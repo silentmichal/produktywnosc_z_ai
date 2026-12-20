@@ -43,6 +43,20 @@
     "eyebrow": "Filozofia pracy",
     "title": "Zacznijmy od działania, które daje nam dowód",
     "intro": "Na początku rozpoznajemy chaos, upraszczamy sposób działania i odzyskujemy sprawczość. Zdarza się, że dalsze planowanie i uczenie się dają poczucie pewności, ale odsuwają działanie. To hipoteza do sprawdzenia, nie założenie o każdej osobie. Dlatego szukamy kroku, który pokaże nam efekt w praktyce.",
+    "definitionsTitle": "Dwie definicje na start",
+    "definitionsIntro": "Zanim zaczniemy mierzyć efekt, ustalmy, o czym mówimy.",
+    "definitions": [
+      {
+        "id": "produktywnosc",
+        "title": "Produktywność",
+        "text": "Miara tego, jak dobrze zamieniamy zasoby (czas, pracę, pieniądze) w wartościowy wynik. Im więcej wartościowych rezultatów przy mniejszym nakładzie, tym wyższa produktywność."
+      },
+      {
+        "id": "produktywnosc-ai",
+        "title": "Produktywność z AI",
+        "text": "Użycie AI tak, żeby ten sam lub lepszy wynik kosztował mniej czasu i wysiłku. Mierzymy to i sprawdzamy sami, a nie opieramy się na wrażeniu, że poszło szybciej."
+      }
+    ],
     "questionsTitle": "Pięć pytań przy każdym zadaniu",
     "questionsIntro": "Najpierw porządkujemy problem. Dopiero potem dobieramy rozwiązanie i narzędzia.",
     "questions": [
@@ -65,6 +79,44 @@
       {
         "id": "krok",
         "text": "Jaki najmniejszy krok sprawdzi nasze założenia w praktyce?"
+      }
+    ],
+    "rulesTitle": "Cztery zasady pracy z AI",
+    "rulesIntro": "Krótkie reguły, które oszczędzają najwięcej czasu.",
+    "rules": [
+      {
+        "id": "prosciej",
+        "title": "Prościej = lepiej",
+        "text": "Prostszy cel i prostszy proces są bardziej zrozumiałe dla nas i łatwiejsze do sprawdzenia."
+      },
+      {
+        "id": "kontekst",
+        "title": "Odpowiednie środowisko = minimalny kontekst",
+        "text": "Daj AI tyle kontekstu, ile potrzebuje do dobrego wyniku. Za mało daje ogólniki, za dużo zaśmieca."
+      },
+      {
+        "id": "przygotowanie",
+        "title": "Przygotowane środowisko = większa efektywność",
+        "text": "Zbierz materiały, przykłady i ograniczenia przed pierwszym promptem."
+      },
+      {
+        "id": "poprawki",
+        "title": "Pierwsze podejście = słaby efekt",
+        "text": "To normalne. Zakładaj od początku co najmniej jedną rundę poprawek."
+      }
+    ],
+    "problemsTitle": "Najczęstsze problemy na starcie",
+    "problemsIntro": "Zanim wybierzemy narzędzie, sprawdźmy, czy nie utknęliśmy w jednym z tych dwóch miejsc.",
+    "problems": [
+      {
+        "id": "nie-wiem",
+        "title": "Nie wiemy, czego chcemy",
+        "text": "Zacznij od pytania: co ma być łatwiejsze, szybsze albo spokojniejsze po tej pracy? Wybierz jeden konkretny przypadek zamiast całego obszaru."
+      },
+      {
+        "id": "nie-umiem-napisac",
+        "title": "Wiemy, ale nie umiemy tego prosto napisać",
+        "text": "Test kartki: zmieść cel, oczekiwany wynik i ograniczenia w trzech zdaniach. Jeśli się nie mieszczą, to jeszcze nie jest jasne. Dopiero wtedy poproś AI, żeby zadało Ci pytania doprecyzowujące."
       }
     ],
     "firstStepTitle": "Od czego zacząć teraz",

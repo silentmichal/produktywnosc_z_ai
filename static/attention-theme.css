@@ -113,6 +113,12 @@ h1, h2, h3, h4, .wordmark, .visual-core strong, .challenge-question,
 .foundation-question-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
 .foundation-question-list li { display: grid; grid-template-columns: 34px 1fr; align-items: start; gap: 12px; padding: 16px; border: 1px solid #dedddb; border-radius: 10px; background: #f7f6f5; color: #000; font-size: 16px; }
 .foundation-question-number, .foundation-section-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: #edfc47; color: #000; font-weight: 600; }
+.foundation-definitions, .foundation-rules, .foundation-problems { padding: 30px; }
+.foundation-definitions .section-heading, .foundation-rules .section-heading, .foundation-problems .section-heading { margin-bottom: 20px; }
+.foundation-card-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.foundation-card-list li { display: grid; gap: 6px; align-content: start; padding: 16px; border: 1px solid #dedddb; border-radius: 10px; background: #f7f6f5; color: #000; font-size: 16px; }
+.foundation-card-list strong { font-size: 17px; }
+.foundation-card-list span { color: #4d4d4d; }
 .foundation-first-step { display: grid; grid-template-columns: 34px 1fr; align-items: start; gap: 14px; }
 .foundation-first-step p:last-child { margin-bottom: 0; color: #4d4d4d; }
 .foundation-opening { border: 0; border-left: 4px solid #edfc47; }
@@ -259,7 +265,8 @@ pre { color: #4d4d4d; }
   .poll-count { grid-column: 4; grid-row: 1; }
   .poll-actions { align-items: flex-start; flex-direction: column; }
   .foundation-question-list { grid-template-columns: 1fr; }
-  .foundation-questions { padding: 20px; }
+  .foundation-questions, .foundation-definitions, .foundation-rules, .foundation-problems { padding: 20px; }
+  .foundation-card-list { grid-template-columns: 1fr; }
   .toolbox-tool-grid, .tool-guide-columns, .toolbox-field-grid { grid-template-columns: 1fr; }
   .toolbox-group { padding: 16px; }
   .toolbox-tool-tile { grid-template-columns: 32px 1fr; }

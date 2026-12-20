@@ -101,6 +101,12 @@
     setText('foundation-intro', content.foundation.intro);
     setText('foundation-questions-title', content.foundation.questionsTitle);
     setText('foundation-questions-intro', content.foundation.questionsIntro);
+    setText('foundation-definitions-title', content.foundation.definitionsTitle);
+    setText('foundation-definitions-intro', content.foundation.definitionsIntro);
+    setText('foundation-rules-title', content.foundation.rulesTitle);
+    setText('foundation-rules-intro', content.foundation.rulesIntro);
+    setText('foundation-problems-title', content.foundation.problemsTitle);
+    setText('foundation-problems-intro', content.foundation.problemsIntro);
     setText('foundation-first-step-label', content.foundation.firstStepTitle);
     setText('foundation-first-step', content.foundation.firstStep);
     setText('foundation-opening-title', content.foundation.openingTitle);
@@ -144,6 +150,10 @@
   }
 
   function renderFoundationQuestions() {
+    const cards = items => items.map(item => `<li><strong>${esc(item.title)}</strong><span>${esc(item.text)}</span></li>`).join('');
+    $('#foundation-definition-list').innerHTML = cards(content.foundation.definitions);
+    $('#foundation-rule-list').innerHTML = cards(content.foundation.rules);
+    $('#foundation-problem-list').innerHTML = cards(content.foundation.problems);
     $('#foundation-question-list').innerHTML = content.foundation.questions.map((item, index) => `<li><span class="foundation-question-number">0${index + 1}</span><span>${esc(item.text)}</span></li>`).join('');
   }
 
