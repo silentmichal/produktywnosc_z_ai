@@ -153,7 +153,7 @@
   }
 
   function renderFoundationQuestions() {
-    const cards = items => items.map(item => `<li><strong>${esc(item.title)}</strong><span>${esc(item.text)}</span></li>`).join('');
+    const cards = items => items.map(item => `<li><strong>${esc(item.title)}</strong><span>${esc(item.text)}</span>${item.prompt ? `<button type="button" class="button button-outline" data-foundation-prompt="${esc(item.id)}">Skopiuj prompt do AI</button>` : ''}</li>`).join('');
     $('#foundation-definition-list').innerHTML = cards(content.foundation.definitions);
     $('#foundation-level-list').innerHTML = cards(content.foundation.levels);
     $('#foundation-rule-list').innerHTML = cards(content.foundation.rules);
@@ -190,7 +190,7 @@
     panel.innerHTML = `<div class="card-heading"><div><p class="eyebrow">${entry ? 'Edytujesz zapisany wpis' : esc(tool.groupLabel)}</p><h2>${entry ? 'Edytuj wpis' : `${esc(content.toolbox.newEntryTitle)}: ${esc(tool.label)}`}</h2></div><button type="button" class="copy-button" data-tool-cancel>zamknij</button></div>
       <p class="tool-guide-summary">${esc(tool.summary)}</p><p class="tool-guide-when"><strong>Kiedy użyć:</strong> ${esc(tool.when)}</p>
       <div class="tool-guide-columns"><div><h3>Jak przejść przez narzędzie</h3><ol>${tool.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div><div><div class="tool-example-heading"><h3>Przykład</h3><div class="tool-example-actions"><button type="button" class="button button-outline" data-tool-example>Pokaż przykład</button><button type="button" class="button button-quiet" data-tool-clear>Wyczyść</button></div></div><p>${esc(tool.example)}</p></div></div>
-      <form id="toolbox-entry-form" data-case-tool="${esc(tool.id)}">${NaviCases.toolButton}<label class="toolbox-entry-title-label" for="toolbox-entry-title">${esc(content.toolbox.entryTitleLabel)}</label><input id="toolbox-entry-title" name="entryTitle" required maxlength="120" value="${esc(entry?.title || '')}" placeholder="${esc(content.toolbox.entryTitlePlaceholder)}"><div class="toolbox-field-grid">${tool.fields.map(field => `<label for="tool-field-${esc(field.id)}">${esc(field.label)}<textarea id="tool-field-${esc(field.id)}" name="${esc(field.id)}" rows="3" placeholder="${esc(field.placeholder)}">${esc(data[field.id] || '')}</textarea></label>`).join('')}</div><div class="toolbox-form-actions"><button type="button" class="button button-quiet" data-tool-cancel>${esc(content.toolbox.cancelButton)}</button><button type="submit" class="button button-primary">${esc(entry ? content.toolbox.updateButton : content.toolbox.saveButton)}</button></div></form>`;
+      <form id="toolbox-entry-form" data-case-tool="${esc(tool.id)}">${NaviCases.toolButton}<label class="toolbox-entry-title-label" for="toolbox-entry-title">${esc(content.toolbox.entryTitleLabel)}</label><input id="toolbox-entry-title" name="entryTitle" required maxlength="120" value="${esc(entry?.title || '')}" placeholder="${esc(content.toolbox.entryTitlePlaceholder)}"><div class="toolbox-field-grid">${tool.fields.map(field => `<label for="tool-field-${esc(field.id)}">${esc(field.label)}<textarea id="tool-field-${esc(field.id)}" name="${esc(field.id)}" rows="3" placeholder="${esc(field.placeholder)}">${esc(data[field.id] || '')}</textarea></label>`).join('')}</div><div class="toolbox-form-actions"><button type="button" class="button button-outline" data-tool-prompt>Skopiuj prompt do AI</button><button type="button" class="button button-quiet" data-tool-cancel>${esc(content.toolbox.cancelButton)}</button><button type="submit" class="button button-primary">${esc(entry ? content.toolbox.updateButton : content.toolbox.saveButton)}</button></div></form>`;
     if (!entry) NaviCases.seedTool($("#toolbox-entry-form"));
   }
 
@@ -425,6 +425,16 @@
     setText('final-sentence', content.finale.sentence.replace('{delegate}', values.delegate).replace('{verify}', values.verify).replace('{time}', values.time));
   }
 
+  function buildToolPrompt(tool, form) {
+    const answers = tool.fields.map(field => {
+      const input = form && form.elements.namedItem(field.id);
+      const value = input && input.value.trim();
+      return `- ${field.label} ${value || '(jeszcze puste, zapytaj mnie o to)'}`;
+    }).join('\n');
+    const steps = tool.steps.map((step, index) => `${index + 1}. ${step}`).join('\n');
+    return `Pomóż mi przejść przez narzędzie „${tool.label}”. ${tool.summary}\nKiedy się sprawdza: ${tool.when}\n\nProwadź mnie krok po kroku, jedno pytanie naraz:\n${steps}\n\nMoje dotychczasowe odpowiedzi:\n${answers}\n\nNie proś o dane osobowe ani poufne. Jeśli czegoś nie wiem, zaproponuj prosty sposób, żeby się dowiedzieć. Na końcu podsumuj całość w kilku zdaniach i wskaż jeden pierwszy krok na dziś.`;
+  }
+
   async function copyText(text) {
     try {
       await navigator.clipboard.writeText(text);
@@ -444,6 +454,10 @@
     });
     $('#toolbox-workspace').addEventListener('click', event => {
       if (event.target.closest('[data-tool-cancel]')) { activeToolId = ''; editingToolEntryId = ''; renderToolWorkspace(); }
+      if (event.target.closest('[data-tool-prompt]')) {
+        const tool = findTool(activeToolId);
+        if (tool) copyText(buildToolPrompt(tool, $('#toolbox-entry-form')));
+      }
       if (event.target.closest('[data-tool-example]')) {
         const tool = findTool(activeToolId);
         if (!tool?.sampleData) return;
@@ -509,6 +523,11 @@
       if (exerciseButton) {
         const item = content.exercises.items.find(row => row.id === exerciseButton.dataset.exercisePrompt);
         if (item) copyText(item.prompt);
+      }
+      const foundationButton = event.target.closest('[data-foundation-prompt]');
+      if (foundationButton) {
+        const item = content.foundation.problems.find(row => row.id === foundationButton.dataset.foundationPrompt);
+        if (item && item.prompt) copyText(item.prompt);
       }
       const delegationButton = event.target.closest('[data-delegation-prompt]');
       if (delegationButton) copyText(content.delegation[delegationButton.dataset.delegationPrompt].prompt);

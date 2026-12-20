@@ -131,22 +131,25 @@
       }
     ],
     "problemsTitle": "Najczęstsze problemy na starcie",
-    "problemsIntro": "Zanim wybierzemy narzędzie, sprawdźmy, czy nie utknęliśmy w jednym z tych dwóch miejsc.",
+    "problemsIntro": "Zanim wybierzemy narzędzie, sprawdźmy, czy nie utknęliśmy w jednym z tych miejsc.",
     "problems": [
       {
         "id": "nie-wiem",
         "title": "Nie wiemy, czego chcemy",
-        "text": "Zacznij od pytania: co ma być łatwiejsze, szybsze albo spokojniejsze po tej pracy? Wybierz jeden konkretny przypadek zamiast całego obszaru."
+        "text": "Zacznij od pytania: co ma być łatwiejsze, szybsze albo spokojniejsze po tej pracy? Wybierz jeden konkretny przypadek zamiast całego obszaru.",
+        "prompt": "Nie wiem jeszcze, czego dokładnie chcę w tym obszarze: [wpisz obszar]. Nie układaj planu. Zadawaj mi pojedyncze pytania, po jednym naraz: co ma być łatwiejsze, szybsze albo spokojniejsze po tej pracy? Pomóż mi wybrać jeden konkretny przypadek. Na końcu zapisz go w jednym zdaniu, a ja je potwierdzę lub poprawię. Nie proś o dane osobowe ani poufne."
       },
       {
         "id": "nie-umiem-napisac",
         "title": "Wiemy, ale nie umiemy tego prosto napisać",
-        "text": "Test kartki: zmieść cel, oczekiwany wynik i ograniczenia w trzech zdaniach. Jeśli się nie mieszczą, to jeszcze nie jest jasne. Dopiero wtedy poproś AI, żeby zadało Ci pytania doprecyzowujące."
+        "text": "Test kartki: zmieść cel, oczekiwany wynik i ograniczenia w trzech zdaniach. Jeśli się nie mieszczą, to jeszcze nie jest jasne. Dopiero wtedy poproś AI, żeby zadało Ci pytania doprecyzowujące.",
+        "prompt": "Wiem mniej więcej, czego chcę, ale nie umiem tego prosto napisać. Oto moje luźne myśli: [wklej ogólny opis, bez danych poufnych]. Pomóż mi zmieścić to w trzech zdaniach: cel, oczekiwany wynik, ograniczenia. Zadaj najwyżej trzy pytania doprecyzowujące, a potem pokaż wersję, którą mogę przepisać na kartkę."
       },
       {
         "id": "idealne-historie",
         "title": "Porównujemy się z idealnymi historiami",
-        "text": "Piękny obraz produktywności w sieci to wycinek, często wyidealizowany. Zanim się porównasz, zapytaj: co tu jest pokazane, a co pominięte? O głowie też trzeba mówić, nie tylko o narzędziach."
+        "text": "Piękny obraz produktywności w sieci to wycinek, często wyidealizowany. Zanim się porównasz, zapytaj: co tu jest pokazane, a co pominięte? O głowie też trzeba mówić, nie tylko o narzędziach.",
+        "prompt": "Porównuję się z historią produktywności, którą widziałem w sieci: [opisz krótko, bez nazwisk]. Zapytaj mnie, co w niej jest pokazane, a co pominięte, i co z tego realnie pasuje do mojej sytuacji. Nie oceniaj mnie. Na końcu wskaż jedną rzecz, którą mogę wypróbować w tym tygodniu."
       }
     ],
     "firstStepTitle": "Od czego zacząć teraz",

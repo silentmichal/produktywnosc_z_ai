@@ -277,3 +277,11 @@ pre { color: #4d4d4d; }
   .entry-card { padding: 22px; }
   .admin-savebar { background: rgba(247,246,245,.98); }
 }
+.start-here { padding: 30px; border-left: 4px solid #edfc47; }
+.start-here .section-heading { margin-bottom: 16px; }
+.start-here-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.start-here-list li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #dedddb; border-radius: 10px; background: #f7f6f5; }
+.start-here-list p { margin: 2px 0 0; color: #4d4d4d; font-size: 14px; }
+.start-here-number { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: #edfc47; color: #000; font-weight: 600; }
+.foundation-card-list .button { justify-self: start; margin-top: 6px; }
+@media (max-width: 700px) { .start-here { padding: 20px; } .start-here-list li { grid-template-columns: 34px 1fr; } .start-here-list li .button { grid-column: 2; justify-self: start; } }
