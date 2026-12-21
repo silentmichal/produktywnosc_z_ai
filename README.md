@@ -51,7 +51,7 @@ Obsługiwane są też `KV_REST_API_URL` + `KV_REST_API_TOKEN` oraz `UPSTASH_REDI
 ## Prywatność i granice działania
 
 - Notatki z ćwiczeń i wpisy z Narzędziownika są zapisywane w `localStorage` przeglądarki. Zbiorcze głosy ankiety trafiają do Redis; przechowywany jest losowy identyfikator przeglądarki, bez nazwiska, adresu e-mail ani tekstowych odpowiedzi.
-- Warsztat nie łączy się automatycznie z usługą AI. Kopiuje prompty, które uczestnik może wkleić do wybranego asystenta.
+- Warsztat nie łączy się automatycznie z usługą AI. Kopiuje prompty, które uczestnik może wkleić do wybranego asystenta. Wyjątek: zakładka „Zapytaj asystenta” przekazuje pytania do modelu AI przez n8n (patrz sekcja „Asystent warsztatu”).
 - Uczestnik nie powinien wklejać prywatnego kalendarza, danych klientów ani informacji poufnych.
 - Statystyki 43, 40 i po 30 wskazań są treścią przekazaną przez autora warsztatu.
 
@@ -184,7 +184,7 @@ Uczestnik przechodzi przez jeden kompletny eksperyment:
 5. porównuje cały czas pracy: generowanie + weryfikacja + poprawki oraz jakość końcową;
 6. planuje mały test na 7 dni i pobiera kompletną kartę w Markdown.
 
-Aplikacja **nie wywołuje modelu AI**. Prompt jest kopiowany do wybranego narzędzia, a wynik wklejany z powrotem. Odpowiedzi są przechowywane lokalnie w przeglądarce; nie należy wklejać danych poufnych. Pojedyncza próba nie dowodzi stałego wzrostu produktywności — powtarzaj pomiar na podobnych zadaniach.
+Ćwiczenia **nie wywołują modelu AI**. Prompt jest kopiowany do wybranego narzędzia, a wynik wklejany z powrotem. Odpowiedzi są przechowywane lokalnie w przeglądarce; nie należy wklejać danych poufnych. Pojedyncza próba nie dowodzi stałego wzrostu produktywności — powtarzaj pomiar na podobnych zadaniach.
 
 **Narzędziownik:** w głównym widoku eksponowane są trzy ramy: Eisenhower, PDCA i Pre-mortem. Pozostałe metody są dostępne w zwijanej bibliotece dodatkowej.
 
@@ -196,6 +196,15 @@ Aplikacja **nie wywołuje modelu AI**. Prompt jest kopiowany do wybranego narzę
 
 
 Scenariusz prowadzącego: [docs/SCENARIUSZ_WARSZTATU_60_MIN.md](docs/SCENARIUSZ_WARSZTATU_60_MIN.md).
+
+
+## Asystent warsztatu — zakładka „Zapytaj asystenta”
+
+- Strona `/ask.html` to czat, który odpowiada na pytania o warsztat na podstawie `knowledge/baza-wiedzy-asystenta.md`.
+- Przepływ: przeglądarka → `POST /api/ask` (Flask) → webhook n8n → model AI → odpowiedź. Adres i sekret webhooka są w zmiennych środowiskowych, nie we froncie.
+- Zabezpieczenia: włącznik czatu w `/admin`, limit pytań na przeglądarkę (domyślnie 8 na 5 minut), dzienny limit całej grupy (domyślnie 400), ograniczona długość pytania i historii, zapis udanych wykonań w n8n wyłączony.
+- Import workflow, zmienne i aktualizacja bazy wiedzy: `n8n/README.md`. Po zmianie bazy uruchom `python3 scripts/build_n8n_workflow.py`.
+- Pytania trafiają do modelu AI. W aplikacji jest o tym komunikat, a uczestnicy nie powinni wpisywać danych osobowych ani poufnych.
 
 
 ## Wersjonowanie treści i synchronizacja Redis

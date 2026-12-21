@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf8">
+  <meta name="description" content="Zadaj pytanie o warsztat Produktywność z AI. Asystent odpowiada na podstawie materiałów warsztatu.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/ask.css">
+  <script src="/ask.js" defer></script>
+  <title>Zapytaj asystenta — warsztat NAVI</title>
+  <link rel="stylesheet" href="/navi.css">
+</head>
+<body>
+  <a href="#chat" class="skip-link">Przejdź do czatu</a>
+  <header class="topbar">
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">N</span><span>NAVI / WARSZTAT</span></a>
+    <nav class="top-links" aria-label="Nawigacja">
+      <a href="/">Warsztat</a>
+      <a href="/experiment.html">Eksperyment AI</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="ask-head" aria-labelledby="ask-title">
+      <p class="eyebrow">Pytania o warsztat</p>
+      <h1 id="ask-title">Zapytaj asystenta</h1>
+      <p class="lead">Odpowiada na pytania o przebieg warsztatu, ćwiczenia, narzędzia i badania. Korzysta tylko z materiałów warsztatu.</p>
+      <p class="privacy" id="privacy-note"><strong>Zanim zapytasz:</strong> pytania trafiają do modelu AI. Nie wpisuj danych osobowych, poufnych ani informacji o klientach. Asystent może się mylić: ważne sprawy sprawdź w materiałach albo u organizatora.</p>
+    </section>
+
+    <div class="ask-banner" id="ask-banner" role="status" hidden></div>
+
+    <section class="chat" id="chat" aria-label="Rozmowa z asystentem">
+      <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="msg msg-bot" id="welcome"><div class="bubble">Cześć! Zadaj pytanie o warsztat albo wybierz jedno z poniższych.</div></div>
+      </div>
+
+      <div class="chips" id="chips" aria-label="Przykładowe pytania"></div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <label class="visually-hidden" for="question">Twoje pytanie</label>
+        <textarea id="question" rows="2" maxlength="600" placeholder="Np. jak policzyć, czy AI naprawdę oszczędza mi czas?" required></textarea>
+        <div class="composer-row">
+          <span class="counter" id="counter" aria-hidden="true">0 / 600</span>
+          <button type="button" class="button quiet" id="new-chat">Nowa rozmowa</button>
+          <button type="submit" class="button primary" id="send">Wyślij</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

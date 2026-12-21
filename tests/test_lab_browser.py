@@ -681,7 +681,7 @@ class ProductivityLabBrowserTests(unittest.TestCase):
         self.assertEqual(self.page.locator(".toolbox-core .toolbox-tool-tile").count(), 3)
         self.assertFalse(self.page.locator(".toolbox-extra").evaluate("(node) => node.open"))
         self.page.locator(".toolbox-extra summary").click()
-        self.assertEqual(self.page.locator(".toolbox-extra .toolbox-tool-tile").count(), 9)
+        self.assertEqual(self.page.locator(".toolbox-extra .toolbox-tool-tile").count(), 10)
 
     def test_workshop_export_includes_auction_first_step_and_toolbox_entries(self):
         self.page.goto(f"{self.base}/")

@@ -6,7 +6,7 @@ import re
 import threading
 import urllib.parse
 import urllib.request
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from flask import Flask, abort, jsonify, request, send_file, session
@@ -20,7 +20,13 @@ LOCAL_POLL_PATH = ROOT / "data" / "poll.local.json"
 CONTENT_KEY = "produktywnosc-ai:workshop:content:v1"
 POLL_COUNTS_KEY = "produktywnosc-ai:workshop:poll:counts:v1"
 POLL_VOTERS_KEY = "produktywnosc-ai:workshop:poll:voters:v1"
+ASK_ENABLED_KEY = "produktywnosc-ai:workshop:ask:enabled:v1"
+ASK_DAILY_KEY = "produktywnosc-ai:workshop:ask:daily:{day}:v1"
+ASK_VOTER_KEY = "produktywnosc-ai:workshop:ask:voter:{voter}:{slot}:v1"
 MAX_CONTENT_BYTES = 300_000
+ASK_MAX_QUESTION = 600
+ASK_MAX_HISTORY = 6
+ASK_MAX_HISTORY_CHARS = 1200
 
 app = Flask(__name__, static_folder=str(STATIC), static_url_path="")
 app.config["MAX_CONTENT_LENGTH"] = MAX_CONTENT_BYTES
@@ -36,6 +42,8 @@ ADMIN_ENABLED = bool(ADMIN_PASSWORD) and (bool(SESSION_SECRET) or not IS_VERCEL)
 app.secret_key = SESSION_SECRET or hashlib.sha256(b"navi-workshop-local-development-only").hexdigest()
 _REDIS_CLIENT = None
 _LOCAL_POLL_LOCK = threading.Lock()
+_ASK_LOCK = threading.Lock()
+_ASK_MEMORY = {"enabled": True, "counters": {}}
 
 
 def _read_default():
@@ -426,6 +434,163 @@ def reset_poll():
         else:
             raise RuntimeError("Głosowanie wymaga podłączonej bazy Redis.")
         return jsonify({"status": "success"})
+    except Exception as exc:
+        return jsonify({"message": str(exc)}), 503
+
+
+def _int_env(name, default):
+    try:
+        return max(1, int(os.environ.get(name, default)))
+    except ValueError:
+        return default
+
+
+def ask_configured():
+    url = os.environ.get("N8N_ASK_WEBHOOK_URL", "")
+    return url.startswith(("https://", "http://localhost", "http://127.0.0.1"))
+
+
+def ask_enabled():
+    if _redis_config():
+        return _redis_command("GET", ASK_ENABLED_KEY) != "0"
+    return _ASK_MEMORY["enabled"]
+
+
+def set_ask_enabled(value):
+    if _redis_config():
+        _redis_command("SET", ASK_ENABLED_KEY, "1" if value else "0")
+    else:
+        _ASK_MEMORY["enabled"] = bool(value)
+
+
+def _ask_count(key, ttl):
+    """Increment a counter and return the new value. Redis when available, memory otherwise."""
+    if _redis_config():
+        value = int(_redis_command("INCR", key) or 0)
+        if value == 1:
+            _redis_command("EXPIRE", key, ttl)
+        return value
+    with _ASK_LOCK:
+        counters = _ASK_MEMORY["counters"]
+        if len(counters) > 5000:
+            counters.clear()
+        counters[key] = counters.get(key, 0) + 1
+        return counters[key]
+
+
+def _ask_peek(key):
+    if _redis_config():
+        return int(_redis_command("GET", key) or 0)
+    return int(_ASK_MEMORY["counters"].get(key, 0))
+
+
+def _ask_today():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def _clean_history(raw):
+    history = []
+    if not isinstance(raw, list):
+        return history
+    for item in raw[-ASK_MAX_HISTORY:]:
+        if not isinstance(item, dict):
+            continue
+        role = item.get("role")
+        content = item.get("content")
+        if role in ("user", "assistant") and isinstance(content, str) and content.strip():
+            history.append({"role": role, "content": content.strip()[:ASK_MAX_HISTORY_CHARS]})
+    # The model API needs the conversation to start with a user turn.
+    while history and history[0]["role"] != "user":
+        history.pop(0)
+    return history
+
+
+def call_n8n_ask(question, history):
+    url = os.environ["N8N_ASK_WEBHOOK_URL"]
+    body = json.dumps({"question": question, "history": history}).encode("utf-8")
+    headers = {"Content-Type": "application/json"}
+    secret = os.environ.get("N8N_ASK_SECRET", "")
+    if secret:
+        headers["X-Navi-Secret"] = secret
+    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=_int_env("ASK_TIMEOUT_SECONDS", 25)) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    answer = payload.get("answer") if isinstance(payload, dict) else None
+    if not isinstance(answer, str) or not answer.strip():
+        raise RuntimeError("Asystent nie zwrócił odpowiedzi.")
+    return answer.strip()[:4000]
+
+
+@app.get("/api/ask/status")
+def ask_status():
+    try:
+        enabled = ask_configured() and ask_enabled()
+    except Exception:
+        enabled = ask_configured()
+    response = jsonify({"enabled": enabled, "configured": ask_configured(), "maxQuestion": ASK_MAX_QUESTION})
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.post("/api/ask")
+def ask_assistant():
+    if not same_origin_request():
+        abort(403)
+    if not ask_configured():
+        return jsonify({"message": "Asystent nie jest jeszcze podłączony."}), 503
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"message": "Oczekiwano obiektu JSON."}), 400
+    question = payload.get("question")
+    if not isinstance(question, str) or not question.strip():
+        return jsonify({"message": "Wpisz pytanie."}), 400
+    question = question.strip()
+    if len(question) > ASK_MAX_QUESTION:
+        return jsonify({"message": f"Pytanie jest za długie (maksymalnie {ASK_MAX_QUESTION} znaków)."}), 400
+    voter_id = str(payload.get("voter", ""))
+    if not re.fullmatch(r"[a-f0-9-]{20,50}", voter_id):
+        return jsonify({"message": "Nieprawidłowy identyfikator przeglądarki."}), 400
+    try:
+        if not ask_enabled():
+            return jsonify({"message": "Czat jest teraz wyłączony. Włącza go prowadzący na czas warsztatu."}), 503
+        slot = int(datetime.now(timezone.utc).timestamp() // 300)
+        if _ask_count(ASK_VOTER_KEY.format(voter=voter_id, slot=slot), 600) > _int_env("ASK_VOTER_LIMIT", 8):
+            return jsonify({"message": "Za dużo pytań w krótkim czasie. Odczekaj chwilę i spróbuj ponownie."}), 429
+        if _ask_count(ASK_DAILY_KEY.format(day=_ask_today()), 172800) > _int_env("ASK_DAILY_LIMIT", 400):
+            return jsonify({"message": "Dzienny limit pytań do asystenta został wykorzystany. Wróć jutro lub skorzystaj z materiałów."}), 429
+        answer = call_n8n_ask(question, _clean_history(payload.get("history")))
+        return jsonify({"answer": answer})
+    except Exception:
+        app.logger.exception("Asystent warsztatu nie odpowiedział")
+        return jsonify({"message": "Asystent chwilowo nie odpowiada. Spróbuj za chwilę."}), 502
+
+
+@app.get("/api/admin/ask")
+def admin_ask_get():
+    if not is_admin():
+        abort(403)
+    try:
+        return jsonify({
+            "configured": ask_configured(),
+            "enabled": ask_enabled(),
+            "today": _ask_peek(ASK_DAILY_KEY.format(day=_ask_today())),
+            "dailyLimit": _int_env("ASK_DAILY_LIMIT", 400),
+            "persistent": bool(_redis_config())
+        })
+    except Exception as exc:
+        return jsonify({"message": str(exc)}), 503
+
+
+@app.put("/api/admin/ask")
+def admin_ask_set():
+    if not is_admin() or not same_origin_request():
+        abort(403)
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict) or not isinstance(payload.get("enabled"), bool):
+        return jsonify({"message": "Oczekiwano pola enabled (true lub false)."}), 400
+    try:
+        set_ask_enabled(payload["enabled"])
+        return jsonify({"status": "success", "enabled": ask_enabled()})
     except Exception as exc:
         return jsonify({"message": str(exc)}), 503
 

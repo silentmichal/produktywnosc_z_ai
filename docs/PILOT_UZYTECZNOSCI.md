@@ -21,7 +21,7 @@ Sprawdzić, czy osoba nietechniczna samodzielnie przejdzie pięć etapów: diagn
 | 3. Operator (3 min) | Ustaw szacowany czas zadania wyższy niż dostępny blok. Powiedz, co sugeruje aplikacja. | Czy zauważy bufor i fakt, że plan trzeba ograniczyć? |
 | 4. Mikrostart (3 min) | Wymyśl najmniejszy krok. Uruchom 90 sekund, zatrzymaj timer, oceń wykonanie. | Czy umie odróżnić intencję od faktycznie wykonanego działania? |
 | 5. Eksperyment (4 min) | Zapisz termin, przeszkodę, odpowiedź „to” oraz miernik; pobierz kartę. | Czy wie, co zrobi jutro, skąd wiadomo, czy plan jest szkicem, gdzie zapisano plik? |
-| 6. Prywatność (2 min) | Wskaż, gdzie dane są przechowywane i co stanie się po „Kopiuj prompt”. | Czy rozumie, że aplikacja nie wysyła danych do zewnętrznej AI i nie ustawia wydarzeń w kalendarzu? |
+| 6. Prywatność (2 min) | Wskaż, gdzie dane są przechowywane i co stanie się po „Kopiuj prompt”. | Czy rozumie, że ćwiczenia nie wysyłają danych do zewnętrznej AI (wyjątek: pytania w zakładce „Zapytaj asystenta”) i nie ustawia wydarzeń w kalendarzu? |
 
 **Po teście (2 min):** ocena 1–5 dla zrozumiałości, poczucia kontroli i przydatności. Pytania: „Co było najbardziej niejasne?”, „Na którym kroku utknąłeś/aś?”, „Czy potrafiłbyś/potrafiłabyś samodzielnie użyć planu jutro?” i „Który ekran warto uprościć?”.
 

@@ -66,7 +66,18 @@
     } else {
       setStatus('Treść jest zgodna z wersją repozytorium. Możesz edytować teksty, instrukcje i prompty.', 'ok');
     }
+    loadAsk();
     setDirty(false);
+  }
+  async function loadAsk() {
+    const box = $('#ask-toggle'), info = $('#ask-info');
+    try {
+      const state = await api('/api/admin/ask');
+      box.checked = state.enabled; box.disabled = !state.configured;
+      info.textContent = state.configured
+        ? 'Dzisiaj pytań: ' + state.today + ' / ' + state.dailyLimit + (state.persistent ? '' : ' · bez Redis przełącznik działa tylko do restartu serwera')
+        : 'Brak zmiennej N8N_ASK_WEBHOOK_URL. Czat jest wyłączony, dopóki nie podłączysz n8n.';
+    } catch (error) { info.textContent = error.message; }
   }
   async function init() {
     try {
@@ -97,6 +108,12 @@
       showEditor(payload.content, payload.storage, payload); setStatus('Zmiany zapisane. Publiczny warsztat korzysta już z nowej treści.', 'ok');
     } catch (error) { setStatus(error.message, 'error'); }
     finally { button.disabled = contentStale || !dirty; }
+  });
+  $('#ask-toggle').addEventListener('change', async event => {
+    const wanted = event.target.checked;
+    try { await api('/api/admin/ask', {method:'PUT', body:JSON.stringify({enabled:wanted})}); setStatus(wanted ? 'Czat włączony. Uczestnicy mogą zadawać pytania.' : 'Czat wyłączony.', 'ok'); }
+    catch (error) { event.target.checked = !wanted; setStatus(error.message, 'error'); }
+    loadAsk();
   });
   $('#reset-poll').addEventListener('click', async () => {
     if (!confirm('Wyzerować wszystkie głosy? Tego działania nie można cofnąć.')) return;
