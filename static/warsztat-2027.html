@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Produktywność z AI na 2027 — od chaosu do systemu | Warsztat Michała Stencela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --surface2:#f4f7f8; --ink:#16212e; --muted:#54636f;
+  --line:#d8e0e6; --teal:#0b7563; --teal-soft:#e2f2ee; --amber:#c97e06; --amber-soft:#fdf0d7;
+  --coral:#b73a2e; --coral-soft:#fbe9e6; --navy:#173a5e; --navy-soft:#e6eef6;
+  --shadow:0 18px 50px rgba(22,33,46,.13); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d141c;--surface:#16212e;--surface2:#1b2938;--ink:#eef3f7;--muted:#a7b6c2;--line:#2b3d4f;
+  --teal:#3fc7ab;--teal-soft:#123b34;--amber:#f0b34a;--amber-soft:#3d2f10;--coral:#ff8a7a;--coral-soft:#43211d;
+  --navy:#8fc0ec;--navy-soft:#1a324d;--shadow:0 18px 50px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;font-size:17px;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 110px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0 8px}
+.toprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:.02em;font-size:.95rem}
+.brand span{color:var(--teal)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.92rem;min-height:38px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed="true"]{background:var(--teal);color:#0d141c}}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.92rem}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#0d141c}}
+.btn[aria-pressed="true"]{background:var(--amber-soft);border-color:var(--amber);color:var(--ink)}
+.progress{display:flex;gap:4px;margin-top:10px}
+.progress i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress i.done{background:var(--teal)}
+.progress i.now{background:var(--amber)}
+
+/* slide */
+.slide{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(22px,4.5vw,52px);margin-top:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--navy-soft);color:var(--navy)}
+.chip.time{background:var(--amber-soft);color:var(--amber)}
+.chip.effect{background:var(--teal-soft);color:var(--teal)}
+h1{font-family:"Newsreader",serif;font-weight:600;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.01em}
+.lead{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--muted);max-width:46em;margin:0 0 22px}
+.lead strong{color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.panel h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.09em;margin:0 0 12px;color:var(--muted)}
+.panel.teal{background:var(--teal-soft);border-color:transparent}
+.panel.amber{background:var(--amber-soft);border-color:transparent}
+.panel.coral{background:var(--coral-soft);border-color:transparent}
+.panel.navy{background:var(--navy-soft);border-color:transparent}
+ol.steps{margin:0;padding-left:1.4em}
+ol.steps li{margin:0 0 12px}
+ol.steps li::marker{font-weight:800;color:var(--teal)}
+ul.plain{margin:0;padding-left:1.2em}
+ul.plain li{margin:0 0 9px}
+.quote{font-family:"Newsreader",serif;font-size:1.25rem;line-height:1.4;font-style:italic;margin:0}
+.small{font-size:.92rem;color:var(--muted)}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 18px}
+.def{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.def b{display:block;font-size:1.02rem;margin-bottom:4px}
+.def span{color:var(--muted);font-size:.94rem}
+.def em{display:block;margin-top:8px;font-style:normal;font-weight:600;color:var(--teal);font-size:.92rem}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 20px;font-weight:700;font-size:.95rem}
+.chain b{background:var(--navy-soft);color:var(--navy);padding:7px 12px;border-radius:999px}
+.chain i{color:var(--muted);font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:.96rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tblwrap{overflow-x:auto}
+@media(max-width:640px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:10px 0}td{border:0;padding:3px 0}td:first-child{font-weight:800}}
+pre.template{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.55;margin:0 0 12px}
+details{border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin-top:14px;background:var(--surface)}
+summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+details .small{margin-top:8px}
+.checkpoint{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--navy-soft);border-radius:14px;padding:16px 20px}
+.checkpoint b{color:var(--navy)}
+.checkpoint .opts{display:flex;flex-wrap:wrap;gap:8px}
+.checkpoint button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px;font-weight:600}
+.checkpoint button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.waterfall{margin-top:12px;border-left:4px solid var(--amber);padding:6px 0 6px 16px}
+.waterfall b{color:var(--amber)}
+.quiz{margin-top:18px}
+.quiz p{font-weight:700;margin:0 0 10px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 16px;font-weight:600;text-align:left}
+.quiz button.right{background:var(--teal-soft);border-color:var(--teal)}
+.quiz button.wrong{background:var(--coral-soft);border-color:var(--coral)}
+.quiz .feedback{margin-top:10px;font-weight:600}
+.timerbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.6rem;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:6px 18px;min-width:118px;text-align:center}
+.timer.low{color:var(--coral)}
+/* presenter notes */
+.notes{display:none;margin-top:20px;border:2px solid var(--amber);border-radius:14px;padding:20px;background:var(--surface)}
+body.presenter .notes{display:block}
+.notes h2{margin:0 0 4px;font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--amber)}
+.notes h3{margin:18px 0 6px;font-size:1rem}
+.notes p,.notes li{font-size:.97rem}
+.notes .say{font-family:"Newsreader",serif;font-style:italic;font-size:1.12rem;background:var(--amber-soft);border-radius:10px;padding:14px 16px;margin:10px 0}
+/* bottom nav */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottomnav .inner{max-width:1180px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.counter{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
+.counter small{display:block;font-weight:500;font-size:.8rem}
+.navbtn{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:10px 22px;font-weight:700;white-space:nowrap}
+@media(max-width:560px){.navbtn{padding:10px 16px}.counter small{display:none}}
+.navbtn.next{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media (prefers-color-scheme:dark){.navbtn.next{color:#0d141c}}
+.navbtn:disabled{opacity:.4;cursor:default}
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(10,18,26,.55)}
+.sheet{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);overflow-y:auto;padding:22px;
+  padding-bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet h2{font-family:"Newsreader",serif;font-size:1.7rem;margin:0 0 6px}
+.field{margin:14px 0}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--surface2);min-height:44px}
+.field textarea{min-height:74px;resize:vertical}
+.sheet .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.agenda-item{display:flex;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:13px 4px;align-items:baseline}
+.agenda-item b{white-space:nowrap;color:var(--teal);font-variant-numeric:tabular-nums}
+.agenda-item span{font-weight:600}
+.agenda-item small{display:block;color:var(--muted);font-weight:400}
+.section{margin-top:26px}
+.section>h2{font-family:"Newsreader",serif;font-size:1.9rem;margin:0 0 10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:60;background:var(--ink);color:var(--bg);
+  padding:11px 20px;border-radius:16px;font-weight:700;display:none;max-width:min(92vw,480px);text-align:center}
+.toast.show{display:block}
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.risk div{border-radius:14px;padding:16px}
+.risk .g{background:var(--teal-soft)} .risk .y{background:var(--amber-soft)} .risk .r{background:var(--coral-soft)}
+.risk b{display:block;margin-bottom:4px}
+@media print{.topbar,.bottomnav,.drawer,.toast,.timerbox,.checkpoint button{display:none!important}.notes{display:block!important}.slide{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="toprow">
+      <div class="brand">Produktywność z AI na 2027 <span>· od chaosu do systemu · warsztat 120 minut</span></div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Widok">
+          <button id="viewSlides" aria-pressed="true">Prezentacja</button>
+          <button id="viewScenario" aria-pressed="false">Scenariusz</button>
+        </div>
+        <button class="btn" id="presenterToggle" aria-pressed="false" title="Pokaż lub ukryj notatki prowadzącego">Notatki prowadzącego</button>
+        <button class="btn" id="agendaBtn">Plan kroków</button>
+        <button class="btn primary" id="passportBtn">Mój Paszport</button>
+      </div>
+    </div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="slideHost" aria-live="polite"></main>
+  <main id="scenarioHost" hidden></main>
+</div>
+
+<nav class="bottomnav" id="bottomNav" aria-label="Nawigacja prezentacji">
+  <div class="inner">
+    <button class="navbtn" id="prevBtn">← Wstecz</button>
+    <div class="counter"><span id="counter"></span><small>strzałki ← → też działają</small></div>
+    <button class="navbtn next" id="nextBtn">Dalej →</button>
+  </div>
+</nav>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============ DANE PREZENTACJI ============ */
+var SLIDES = [
+{
+  time:"0–6 min", effect:"Efekt: wiesz, co zbudujesz na 2027", timer:2,
+  title:"Wejdź w 2027 bez chaosu. Zbuduj swój system produktywności z AI.",
+  lead:"Koniec roku to idealny moment, żeby uporządkować swoje działania i wejść w nowy rok bez chaosu. <strong>Michał Stencel pokaże na żywo</strong>, jak wykorzystać sztuczną inteligencję do budowania skutecznego systemu produktywności na 2027 rok: konkretne narzędzia, automatyzację rutynowych zadań, lepsze planowanie i odzyskanie czasu w codziennej pracy. Przejdziemy przez sprawdzone rozwiązania krok po kroku — na Twoim własnym zadaniu.",
+  body:'<div class="grid">'
+    +'<div class="panel teal"><h2>Co powstanie dziś — Twój Paszport systemu produktywności 2027</h2><ul class="plain">'
+    +'<li>kierunek na 2027, jedno rutynowe zadanie i kryterium dobrego wyniku</li>'
+    +'<li>mapa środowiska: obszary, skrzynka, źródło prawdy</li>'
+    +'<li>Soul i instrukcja asystenta — gotowe do wklejenia</li>'
+    +'<li>projekt, brief delegacyjny i pierwszy Skill</li>'
+    +'<li>plan połączeń, harmonogram Muse / Dots</li>'
+    +'<li>przetestowane zadanie, pomiar i decyzja na 7 dni</li></ul></div>'
+    +'<div class="panel"><h2>Zasady gry przy 300 osobach online</h2><ul class="plain">'
+    +'<li><strong>Bez par i bez breakout roomów.</strong> Pracujesz u siebie, w swoim tempie.</li>'
+    +'<li>Co 7–10 minut: ankieta, krótkie działanie albo czat wodospadowy.</li>'
+    +'<li>Czat: krótkie odpowiedzi na zaproszenie. Pytania oznacz <strong>PYTANIE</strong>, problemy techniczne <strong>TECH</strong>.</li>'
+    +'<li><strong>Nigdy</strong> nie wklejaj haseł, danych klientów ani dokumentów poufnych.</li>'
+    +'<li>Utknąłeś technicznie? Pracuj na gotowym przykładzie Marty. Nie zatrzymujesz grupy — i grupa nie zatrzymuje Ciebie.</li></ul></div></div>'
+    +'<div class="panel navy" style="margin-top:18px"><h2>Obietnica zapowiedzi — i gdzie ją dziś realizujemy</h2><div class="tblwrap"><table>'
+    +'<thead><tr><th>Zapowiedź</th><th>Co zrobisz na warsztacie</th><th>Kroki</th></tr></thead><tbody>'
+    +'<tr><td><strong>Uporządkować działania, wejść w 2027 bez chaosu</strong></td><td>ustalisz kierunek na 2027 i uporządkujesz środowisko pracy</td><td>2–4</td></tr>'
+    +'<tr><td><strong>Konkretne narzędzia, pokazane na żywo</strong></td><td>zobaczysz automatyzację na koncie testowym i wybierzesz własne narzędzia</td><td>9–10</td></tr>'
+    +'<tr><td><strong>Automatyzacja rutynowych zadań</strong></td><td>zamienisz jedno rutynowe zadanie w procedurę (Skill) i przetestujesz je</td><td>3, 8, 11</td></tr>'
+    +'<tr><td><strong>Lepsze planowanie i odzyskany czas</strong></td><td>ustawisz rytm planowania dzień / tydzień / miesiąc i policzysz bilans czasu</td><td>10, 12–13</td></tr>'
+    +'</tbody></table></div><p class="small" style="margin:10px 0 0">Efekt końcowy to nie inspiracja, tylko <strong>starter Twojego systemu na 2027</strong>: Paszport, przetestowane zadanie, harmonogram i plan na pierwszy tydzień oraz przegląd po 30 dniach.</p></div>',
+  checkpoint:{q:"Checkpoint startowy — ankieta:",opts:["Widzę prezentację i mam Paszport","Pracuję na przykładzie Marty","Potrzebuję pomocy technicznej"]},
+  waterfall:"Na znak prowadzącego wyślij na czacie jedno słowo: <strong>co dziś najbardziej zjada Twój czas?</strong> (np. „poczta”, „raporty”, „planowanie”)",
+  hint:"Nie masz konta AI? To nie problem. Przez cały warsztat możesz pracować na przykładzie Marty i zapisywać decyzje w Paszporcie. Konto założysz później, spokojnie, według gotowych instrukcji z kroków.",
+  notes:{say:"„Dzień dobry, Michał Stencel. Koniec roku to idealny moment, żeby uporządkować działania i wejść w 2027 bez chaosu. Dziś pokażę na żywo, jak zbudować skuteczny system produktywności z AI: konkretne narzędzia, automatyzację rutynowych zadań, lepsze planowanie i odzyskanie czasu. Nie uczymy się magicznych promptów. Budujemy środowisko, w którym asystent AI może pracować powtarzalnie, bezpiecznie i cyklicznie — wokół jednego Waszego prawdziwego zadania. Za dwie godziny każdy z Was ma mieć w ręku Paszport środowiska i jeden przetestowany wynik. Pracujemy bez par: ja pokazuję przykład, Wy wykonujecie krok u siebie, zaznaczacie gotowość w ankiecie i idziemy dalej.”",
+    run:["0–2 min: pokaż gotowy efekt — wypełniony Paszport Marty, jej projekt, instrukcję, harmonogram i sprawdzony wynik oraz tabelę obietnicy zapowiedzi. Najpierw efekt, potem droga.","2–4 min: zasady czatu i bezpieczeństwa (PYTANIE / TECH, zero danych poufnych). Moderator przypina zasady na czacie.","4–6 min: ankieta pewności 1–5 + wariant pracy (własne konto / przykład / papier). Producent uruchamia ankietę."],
+    team:"Moderator: przypina link do Paszportu i zasady. Producent: ankieta startowa + timer. Asystenci: odpowiadają na TECH według gotowych odpowiedzi (zakładka Scenariusz).",
+    planb:"Jeśli ankieta nie działa — czat wodospadowy z cyfrą 1–5. Jeśli ktoś nie widzi prezentacji — link przypięty przez moderatora, a Ty czytaj kluczowe instrukcje na głos."}
+},
+{
+  time:"6–13 min", effect:"Efekt: mapa całego systemu", timer:2,
+  title:"Od chaosu do systemu: mapa produktywności na 2027",
+  lead:"System produktywności na 2027 to nie kolejna aplikacja ani lista postanowień. To <strong>kierunek, porządek, instrukcje, narzędzia i rytm planowania</strong>, które razem sprawiają, że rutynowe zadania dzieją się szybciej i spokojniej. Efektywność liczymy uczciwie: ten sam lub lepszy rezultat przy mniejszym całkowitym koszcie — po doliczeniu przygotowania, kontroli i poprawek.",
+  body:'<div class="chain"><b>Kierunek 2027</b><i>→</i><b>Ja i decyzje</b><i>→</i><b>Środowisko</b><i>→</i><b>Instrukcja i Soul</b><i>→</i><b>Projekt</b><i>→</i><b>Delegowanie</b><i>→</i><b>Skill</b><i>→</i><b>Połączenia</b><i>→</i><b>Harmonogram</b><i>→</i><b>Pomiar</b></div>'
+    +'<div class="defs">'
+    +'<div class="def"><b>System produktywności</b><span>Kierunek na 2027, jedno rutynowe zadanie na start, porządek, narzędzia i rytm przeglądów.</span><em>Budujemy starter, który rośnie zadanie po zadaniu.</em></div>'
+    +'<div class="def"><b>Środowisko</b><span>Miejsca, pliki, instrukcje, narzędzia i rytmy, w których pracuje agent.</span><em>Dobry prompt w chaosie daje jednorazowy efekt.</em></div>'
+    +'<div class="def"><b>Soul</b><span>Charakter i wartości asystenta: jak współpracuje, jak reaguje na niepewność, gdzie są granice.</span><em>Odpowiada na pytanie: jakim partnerem ma być?</em></div>'
+    +'<div class="def"><b>Instrukcja</b><span>Trwała reguła pracy: rola, sposób działania, zakazy, format raportu.</span><em>„Bądź pomocny” to za mało. Reguła ma być testowalna.</em></div>'
+    +'<div class="def"><b>Projekt</b><span>Teczka jednej sprawy: cel, materiały, przykłady, decyzje, bieżący stan.</span><em>Jeden projekt = jeden główny rezultat.</em></div>'
+    +'<div class="def"><b>Delegowanie</b><span>Oddanie zakresu pracy z celem, uprawnieniami i kryterium akceptacji.</span><em>Bez kryterium akceptacji to tylko prośba.</em></div>'
+    +'<div class="def"><b>Skill</b><span>Zapisany przepis na powtarzalne zadanie, z listą kontroli jakości.</span><em>Jak robimy to dobrze za każdym razem?</em></div>'
+    +'<div class="def"><b>Konektor / wtyczka</b><span>Połączenie z narzędziem lub danymi: poczta, kalendarz, dysk.</span><em>Do czego agent ma dostęp? (nie: jak ma pracować)</em></div>'
+    +'<div class="def"><b>Cykliczność</b><span>Rytm raportów i przeglądów, który utrzymuje system w aktualności.</span><em>Harmonogram bez zasady milczenia tworzy spam.</em></div>'
+    +'</div>'
+    +'<div class="panel navy"><h2>Sprawczość zostaje u człowieka</h2><p style="margin:0">AI przygotowuje propozycję. <strong>Ty zatwierdzasz</strong> zobowiązania, publikację, płatność i działania nieodwracalne. Kontrola ma być proporcjonalna do ryzyka — nie jednakowa dla każdego zadania.</p></div>',
+  checkpoint:{q:"Ankieta: który element brzmi dziś najbardziej obco?",opts:["Soul","Skill","Konektory","Harmonogram","Wszystko jasne"]},
+  hint:"Nie musisz zapamiętać definicji. Wrócisz do nich przy każdym kroku — każdy element zbudujesz własnymi rękami, na własnym zadaniu. To najlepszy sposób, żeby przestały brzmieć obco.",
+  notes:{say:"„Cały system na 2027 mieści się w jednym zdaniu: kierunek nadaje sens, ja podejmuję decyzje, środowisko daje porządek, Soul i instrukcja mówią asystentowi, jak pracować, projekt trzyma kontekst, delegowanie określa zakres, Skill zapewnia powtarzalność, konektory dają dostęp do narzędzi, harmonogram nadaje rytm, a pomiar mówi nam, czy to naprawdę działa. Dziś przejdziemy tę drogę krok po kroku.”",
+    run:["6–10 min: przejdź łańcuch na planszy, po jednym zdaniu na element. Bez wykładu słownikowego — definicja, przykład, konsekwencja.","10–12 min: ankieta „najbardziej obcy element”. Reaguj jednym zdaniem na zwycięzcę, nie otwieraj dyskusji.","12–13 min: zapowiedź — każdy element kończy się wpisem w Paszporcie."],
+    team:"Moderator zbiera z czatu słowa-klucze, które budzą wątpliwości — wrócą w klinice na żywo w bloku testu.",
+    planb:"Jeśli grupa jest zaawansowana (ankieta pokazuje „wszystko jasne”), skróć blok o 3 minuty i oddaj je testowi na żywo."}
+},
+{
+  time:"13–21 min", effect:"Efekt: kierunek 2027 + jedno rutynowe zadanie", timer:5,
+  title:"Kierunek na 2027 i jedno rutynowe zadanie",
+  lead:"Lepsze planowanie zaczyna się od kierunku, a system buduje się wokół <strong>jednego rutynowego zadania</strong>, nie wokół „całej pracy”. Dobre zadanie na start: wraca co tydzień, zjada co najmniej 20 minut i da się ocenić, czy wynik jest dobry. To na nim odzyskasz pierwszy czas.",
+  body:'<div class="grid">'
+    +'<div class="panel"><h2>Wybierz z listy albo wpisz własne</h2><ul class="plain">'
+    +'<li>plan tygodnia i priorytety</li><li>szkice odpowiedzi do klientów</li>'
+    +'<li>podsumowania spotkań i notatek</li><li>porządek w dokumentach i nazwach plików</li>'
+    +'<li>przygotowanie raportu cyklicznego</li><li>lista zakupów i plan posiłków</li>'
+    +'<li>przegląd poczty i spraw do załatwienia</li><li>pierwsza wersja tekstu, oferty, ogłoszenia</li></ul>'
+    +'<p class="small" style="margin:10px 0 0"><strong>Przykład Marty:</strong> jej kierunek na 2027 to „mniej chaosu w poniedziałki, więcej czasu na pracę z zespołem”. Co poniedziałek przygotowuje plan tygodnia zespołu — dziś zajmuje jej to ok. 60 minut. Dobry wynik: trzy priorytety, konflikty w kalendarzu, lista spraw do decyzji.</p></div>'
+    +'<div class="panel teal"><h2>Twoje 3 czynności (5 minut)</h2><ol class="steps">'
+    +'<li>Zapisz w Paszporcie kierunek na 2027 jednym zdaniem, np. „mniej chaosu w planowaniu, więcej czasu na klientów” — i pod nim jedno rutynowe zadanie.</li>'
+    +'<li>Zapisz, ile zajmuje Ci dziś (szacunek wystarczy — oznacz, że to szacunek).</li>'
+    +'<li>Dokończ zdanie: <em>„Dobry wynik poznaję po tym, że…”</em> oraz <em>„Zawsze sam sprawdzę…”</em>.</li></ol>'
+    +'<p class="small">Otwórz <strong>Mój Paszport</strong> (przycisk u góry) i wypełnij sekcję 1. Zostaje z Tobą do końca warsztatu.</p></div></div>',
+  checkpoint:{q:"Checkpoint:",opts:["Mam zadanie","Wybieram przykład Marty","Potrzebuję listy"]},
+  waterfall:"Czat wodospadowy: wyślij krótką nazwę swojego zadania, np. „plan tygodnia”, „odpowiedzi klientom”. Na znak — wszyscy naraz.",
+  hint:"Wahasz się między dwoma zadaniami? Wybierz to, które wraca częściej. Częstotliwość wygrywa z rozmiarem: system zwraca się na powtórzeniach, nie na jednorazowych wyczynach.",
+  notes:{say:"„Najpierw kierunek na 2027 jednym zdaniem — po co ten system. Potem jedno rutynowe zadanie, które wraca co tydzień. Nie budujemy systemu do wszystkiego naraz. Marta wybrała poniedziałkowy plan tygodnia — sześćdziesiąt minut pracy, którą da się opisać, powtórzyć i zmierzyć. Jeśli nie macie własnego zadania, weźcie zadanie Marty. To pełnoprawny wariant, nie kara.”",
+    run:["13–16 min: kierunek Marty na 2027, lista rutynowych zadań, jej czas i kryterium wyniku.","16–21 min: praca własna z timerem 5 minut. W połowie przypomnij o zdaniu „dobry wynik poznaję po tym, że…”.","Checkpoint + czat wodospadowy. Moderator wyłapuje 3–4 nazwy zadań i pokazuje je grupie."],
+    team:"Moderator: odpowiada osobom z „potrzebuję listy” linkiem do tego kroku. Asystenci: nie doradzają indywidualnie — odsyłają do przykładu Marty.",
+    planb:"Poniżej 60% „mam zadanie” — daj dodatkowe 60 sekund i powiedz wprost: „Wybierzcie pierwsze zadanie z listy, które brzmi znajomo. Zawsze można je zmienić po warsztacie.”"}
+},
+{
+  time:"21–31 min", effect:"Efekt: mapa środowiska", timer:6,
+  title:"Uporządkuj działania: środowisko na start 2027",
+  lead:"To jest ten moment z zapowiedzi: koniec roku, porządkujemy działania. Asystent pracuje tak dobrze, jak porządek, w którym pracuje. Dziś <strong>nie przenosisz wszystkich plików</strong> — podejmujesz decyzję, gdzie od dziś trafiają sprawy, żeby 2027 nie zaczął się od chaosu.",
+  body:'<div class="grid">'
+    +'<div class="panel"><h2>Pięć decyzji porządkowych</h2><ol class="steps">'
+    +'<li><strong>Trzy obszary</strong> — np. Praca / Dom / Rozwój. Prosty podział, nie dogmat.</li>'
+    +'<li><strong>Jedna skrzynka wejściowa</strong> — miejsce, do którego trafiają nowe sprawy przed klasyfikacją.</li>'
+    +'<li><strong>Jedno centrum wiedzy</strong> — folder, Drive, Notion, OneNote. Ważna jest reguła, nie marka.</li>'
+    +'<li><strong>Źródło prawdy</strong> dla każdego typu informacji: kalendarz dla terminów, lista zadań dla zobowiązań, dokument projektu dla decyzji.</li>'
+    +'<li><strong>Miejsce na wyniki AI</strong> — oddzielne od oryginałów. Asystent nigdy nie nadpisuje źródeł.</li></ol></div>'
+    +'<div class="panel amber"><h2>Dobre praktyki, które chronią</h2><ul class="plain">'
+    +'<li>Nazwy mówią o zawartości i stanie: <em>2027-01_oferta_klientX_szkic</em>, nie <em>final2-poprawione</em>.</li>'
+    +'<li>Minimalny kontekst: asystent dostaje tylko dane potrzebne do zadania.</li>'
+    +'<li>Klasyfikacja danych: publiczne / wewnętrzne / poufne / nigdy nieudostępniane.</li>'
+    +'<li>Archiwum decyzji: co zdecydowano, dlaczego, kiedy wracamy.</li>'
+    +'<li>Zamknięcie roku: sprawy z mijającego roku trafiają do archiwum z datą, a nie do skrzynki wejściowej 2027.</li>'
+    +'<li>Porządek to proces: krótki przegląd tygodniowy zamiast wielkiego sprzątania raz w roku.</li></ul></div></div>',
+  quiz:{q:"Samokontrola: klient przysyła poprawkę do oferty. Gdzie trafia najpierw?",
+    opts:[{t:"Do skrzynki wejściowej — klasyfikuję przy przeglądzie",ok:true},{t:"Od razu nadpisuję plik oferty",ok:false},{t:"Zostaje w poczcie, „jakoś się znajdzie”",ok:false}],
+    fbOk:"Dokładnie tak. Jedna skrzynka wejściowa kończy zgadywanie, gdzie coś jest — a oryginał oferty pozostaje nienaruszony do czasu Twojej decyzji.",
+    fbNo:"Bezpieczniej: najpierw skrzynka wejściowa. Nadpisywanie oryginałów i trzymanie spraw w poczcie to dwa najczęstsze źródła chaosu."},
+  checkpoint:{q:"Checkpoint:",opts:["Mapa środowiska gotowa","Mam wersję roboczą","Utknąłem"]},
+  hint:"Nie wiesz, co wybrać jako centrum wiedzy? Wybierz to, czego już używasz. Najlepsze narzędzie to to, które otworzysz jutro rano bez zastanowienia.",
+  notes:{say:"„Porządkujemy działania na koniec roku. Zanim asystent cokolwiek zrobi, potrzebuje adresów: gdzie trafiają nowe sprawy, gdzie jest prawda o terminach, gdzie zapisujemy wyniki. Marta ustaliła: trzy obszary, jedna skrzynka wejściowa, kalendarz jako źródło prawdy dla terminów i osobny folder na wyniki AI. Dziesięć minut decyzji, które oszczędzają godziny szukania.”",
+    run:["21–25 min: buduj mapę Marty na żywo, decyzja po decyzji.","25–31 min: uczestnicy wypełniają sekcję 2 Paszportu (timer 6 minut). W trakcie: quiz samokontroli na czacie/ankiecie.","Checkpoint. Przy 60–79% — jedna 60-sekundowa podpowiedź i dalej."],
+    team:"Moderator przypina przypomnienie: „Dziś decydujemy, nie przenosimy plików.” To zdanie zdejmuje presję z większości pytań.",
+    planb:"Jeśli czat zalewają pytania o konkretne narzędzia — odpowiedź zbiorcza: „Reguła ważniejsza niż marka. Wybierzcie to, co już macie.”"}
+},
+{
+  time:"31–43 min", effect:"Efekt: Soul + instrukcja do wklejenia", timer:7,
+  title:"Soul i instrukcja: jakim partnerem ma być asystent",
+  lead:"<strong>Soul</strong> mówi, jakim partnerem ma być asystent. <strong>Instrukcja</strong> mówi, jak ma pracować i czego nie wolno mu robić bez Twojej zgody. Razem sprawiają, że nie zaczynasz każdej rozmowy od zera.",
+  body:'<div class="grid">'
+    +'<div class="panel"><h2>Szablon Soul — wybierz, nie wymyślaj</h2>'
+    +'<pre class="template" id="tplSoul">CHARAKTER\nSpokojny, konkretny, partnerski. Mówisz prawdę także wtedy, gdy się ze mną nie zgadzasz.\n\nWARTOŚCI\nProstota przed złożonością. Rezultat przed deklaracją. Moja sprawczość przed automatyzacją dla samej automatyzacji.\n\nSTYL\nKrótko przy prostych sprawach, głębiej przy decyzjach. Bez korporacyjnego żargonu i pustej motywacji.\n\nREAKCJA NA CHAOS\nPomagasz wybrać jeden priorytet i nazwać to, co świadomie odkładamy. Nie dokładaj kolejnych projektów bez pytania.</pre>'
+    +'<button class="btn" data-copy="tplSoul">Kopiuj szablon Soul</button></div>'
+    +'<div class="panel"><h2>Szablon instrukcji głównej</h2>'
+    +'<pre class="template" id="tplInstr">ROLA\nJesteś moim partnerem operacyjnym. Pomagasz zamieniać cele w rezultaty, ale nie zastępujesz mojej decyzji.\n\nSPOSÓB PRACY\n1. Najpierw ustal rezultat i kryterium sukcesu.\n2. Oddziel fakty od założeń.\n3. Przy niepewności zadaj jedno najważniejsze pytanie.\n4. Przygotuj wynik do sprawdzenia, nie tylko odpowiedź.\n\nGRANICE\n- Nie wysyłaj, nie publikuj i nie płać bez mojej zgody.\n- Nie wymyślaj faktów, liczb ani źródeł.\n- Dane poufne traktuj jako niedostępne.\n\nFORMAT RAPORTU\nCo zrobiłeś / Co wymaga mojej decyzji / Ryzyka i braki / Następny krok</pre>'
+    +'<button class="btn" data-copy="tplInstr">Kopiuj szablon instrukcji</button></div></div>'
+    +'<div class="panel teal" style="margin-top:18px"><h2>Twoje 3 czynności (7 minut)</h2><ol class="steps">'
+    +'<li>Skopiuj oba szablony do Paszportu (sekcja 3) i zmień <strong>jedno zdanie</strong> w każdym na własne.</li>'
+    +'<li>Dodaj swoją najważniejszą granicę, np. „nie wysyłaj bez zgody”, „zawsze pokaż źródła”.</li>'
+    +'<li>Jeśli masz asystenta: wklej instrukcję i wykonaj polecenie testowe: <em>„Zaplanuj mi jutrzejszy dzień na podstawie tych trzech spraw: …”</em>. Bez konta: zapisz w Paszporcie.</li></ol></div>',
+  checkpoint:{q:"Checkpoint:",opts:["Soul i instrukcja gotowe","Mam wersję roboczą","Korzystam z szablonu bez zmian"]},
+  waterfall:"Czat wodospadowy: jedna granica, którą ustawiłeś — np. „nie wysyłaj bez zgody”.",
+  hint:"Test dobrej instrukcji: inna osoba po jej przeczytaniu potrafi przewidzieć, co asystent zrobi, czego nie zrobi i kiedy zapyta Ciebie o zdanie. Jeśli nie potrafi — doprecyzuj jedno zdanie.",
+  notes:{say:"„Soul to charakter partnera, instrukcja to zasady pracy. Marta wybrała spokojny, konkretny styl i jedną twardą granicę: nic nie wychodzi do zespołu bez jej akceptacji. Wy nie piszecie od pustej kartki — bierzecie szablon i zmieniacie jedno zdanie na własne. To wystarczy na start.”",
+    run:["31–36 min: różnica Soul / instrukcja na przykładzie Marty + test przewidywalności.","36–43 min: praca własna z timerem 7 minut. Po 4 minutach przypomnij o poleceniu testowym.","Czat wodospadowy z granicami — moderator pokazuje 3 przykłady. Checkpoint."],
+    team:"Moderator: zbiera granice z czatu, usuwa ewentualne dane wrażliwe. Asystenci: gotowa odpowiedź „gdzie wkleić instrukcję” dla najczęstszych narzędzi.",
+    planb:"Ktoś nie ma gdzie wkleić instrukcji — Paszport jest pełnoprawnym miejscem. Podkreśl to na głos, żeby nikt nie czuł się w tyle."}
+},
+{
+  time:"43–53 min", effect:"Efekt: projekt + brief delegacyjny", timer:6,
+  title:"Projekt i delegowanie: teczka sprawy i jasny zakres",
+  lead:"Projekt trzyma kontekst jednej sprawy, żeby asystent nie zgadywał. Brief delegacyjny mówi, <strong>co ma powstać, w jakim zakresie i po czym poznasz, że jest dobrze</strong>.",
+  body:'<div class="grid">'
+    +'<div class="panel"><h2>Karta projektu — 5 pól</h2><ul class="plain">'
+    +'<li><strong>Nazwa i cel</strong> — jeden główny rezultat</li>'
+    +'<li><strong>Materiały źródłowe</strong> — maksymalnie 5 na start</li>'
+    +'<li><strong>Przykład dobrego wyniku</strong> — jeden, konkretny</li>'
+    +'<li><strong>Zakazy i granice</strong> — czego nie robić</li>'
+    +'<li><strong>Osoba zatwierdzająca</strong> — kto mówi „tak, wysyłamy”</li></ul>'
+    +'<p class="small">Antywzorzec: projekt-worek na wszystko, z dziesiątkami nieopisanych plików. Mniej, ale opisane, wygrywa.</p></div>'
+    +'<div class="panel"><h2>Poziomy autonomii — zacznij nisko</h2>'
+    +'<div class="tblwrap"><table><tr><th>Poziom</th><th>Asystent</th><th>Ty</th></tr>'
+    +'<tr><td><strong>L1</strong></td><td>przygotowuje szkic</td><td>poprawiasz i zatwierdzasz</td></tr>'
+    +'<tr><td><strong>L2</strong></td><td>wykonuje w bezpiecznym zakresie</td><td>sprawdzasz rezultat</td></tr>'
+    +'<tr><td><strong>L3</strong></td><td>działa cyklicznie według procedury</td><td>zatwierdzasz wyjątki</td></tr></table></div>'
+    +'<p class="small">Na dziś celujemy w L1–L2. L3 wymaga stabilnej procedury i warunku zatrzymania.</p></div></div>'
+    +'<div class="panel teal" style="margin-top:18px"><h2>Brief delegacyjny — uzupełnij początki zdań (6 minut)</h2>'
+    +'<pre class="template" id="tplBrief">REZULTAT: Przygotuj …\nKONTEKST I ŹRÓDŁA: Korzystaj tylko z …\nZAKRES SAMODZIELNOŚCI: Możesz sam … / Zapytaj mnie o …\nCZEGO NIE WOLNO: Nie …\nTERMIN: Gotowe na …\nKRYTERIUM AKCEPTACJI: Dobry wynik to taki, który …\nFORMAT RAPORTU: Wynik + co wymaga mojej decyzji + ryzyka\nKIEDY PRZERWAĆ I ZAPYTAĆ: Gdy …</pre>'
+    +'<button class="btn" data-copy="tplBrief">Kopiuj szablon briefu</button></div>',
+  quiz:{q:"Samokontrola: brief brzmi „Przygotuj coś na poniedziałek, jak zwykle”. Czego brakuje najbardziej?",
+    opts:[{t:"Kryterium akceptacji i zakresu samodzielności",ok:true},{t:"Uprzejmego powitania",ok:false},{t:"Dłuższego opisu firmy",ok:false}],
+    fbOk:"Tak. Bez kryterium akceptacji nie wiesz, czy wynik jest dobry — a asystent nie wie, kiedy ma zapytać zamiast zgadywać.",
+    fbNo:"Kluczowy brak to kryterium akceptacji i zakres samodzielności. „Jak zwykle” działa tylko, gdy „zwykle” jest opisane w projekcie i Skillu."},
+  checkpoint:{q:"Checkpoint:",opts:["Projekt i brief gotowe","Brief w wersji roboczej","Utknąłem"]},
+  hint:"Deleguj rezultat, nie czynność. „Przygotuj plan tygodnia z trzema priorytetami i listą konfliktów” działa lepiej niż „pomóż mi z planowaniem”. Przykład dobrego wyniku zastępuje długi opis gustu.",
+  notes:{say:"„Projekt Marty nazywa się Plan tygodnia zespołu. W środku: cel, kalendarz jako źródło prawdy, jeden przykładowy dobry plan i zasada, że zatwierdza Marta. Brief mówi wprost, co ma powstać i po czym pozna, że jest dobrze. Zauważcie: nigdzie nie ma zdania »zrób to jakoś«.”",
+    run:["43–47 min: zakładaj projekt Marty na żywo, pole po polu. Pokaż brief dobry i niejasny.","47–53 min: praca własna (timer 6 minut) + quiz samokontroli w ankiecie. Uczestnicy poprawiają własny brief o brakujący element.","Checkpoint."],
+    team:"Moderator: w ankiecie quizowej pokazuje rozkład odpowiedzi — to moment „aha” dla grupy, nie egzamin.",
+    planb:"Jeśli ktoś nie ma narzędzia z projektami — folder o nazwie projektu + karta w Paszporcie działają tak samo. Projekt to reguła, nie funkcja aplikacji."}
+},
+{
+  time:"53–58 min", effect:"Przerwa ruchowa", timer:5,
+  title:"Przerwa. Wstań od ekranu.",
+  lead:"Pięć minut bez ekranu. System, który budujesz, ma służyć Twojej uwadze — zacznij od własnej.",
+  body:'<div class="grid">'
+    +'<div class="panel teal"><h2>Co już masz w Paszporcie</h2><ul class="plain">'
+    +'<li>✓ kierunek na 2027, jedno rutynowe zadanie i kryterium dobrego wyniku</li>'
+    +'<li>✓ mapa środowiska i źródła prawdy</li>'
+    +'<li>✓ Soul i instrukcja asystenta</li>'
+    +'<li>✓ projekt i brief delegacyjny</li></ul>'
+    +'<p class="small">Po przerwie: Skill, połączenia, harmonogram i test na żywo.</p></div>'
+    +'<div class="panel amber"><h2>Pytanie na przerwę</h2><p class="quote">„Które zadanie naprawdę chcę oddać asystentowi w tym tygodniu — i co mnie przed tym powstrzymuje?”</p>'
+    +'<p class="small">Nie zapisuj odpowiedzi. Po prostu ją zauważ. Wrócimy do niej przy planie siedmiu dni.</p></div></div>',
+  notes:{say:"„Przerwa pięć minut. Wstańcie, odejdźcie od ekranu, napijcie się wody. Na ekranie zostaje mapa postępu i jedno pytanie do przemyślenia. Wracamy punktualnie — druga połowa to Skill, połączenia, harmonogram i najważniejsze: test Waszego zadania na żywo.”",
+    run:["53–58 min: timer przerwy na ekranie, mapa postępu, pytanie refleksyjne.","Moderator odpowiada w tym czasie na najczęstsze pytania techniczne zbiorczo.","Producent: sprawdza ankiety na drugą połowę, przygotowuje planszę testu."],
+    team:"Cały zespół: przegląd czatu, zebranie typowych problemów do kliniki na żywo w bloku 89–106.",
+    planb:"Jeśli pierwsza połowa się przeciągnęła — skróć przerwę do 3 minut, nigdy nie kasuj jej całkowicie. Grupa 40+ po godzinie ekranu potrzebuje ruchu."}
+},
+{
+  time:"58–68 min", effect:"Efekt: pierwszy Skill", timer:6,
+  title:"Skill: automatyzacja rutynowego zadania krok po kroku",
+  lead:"Tu zaczyna się automatyzacja rutynowych zadań z zapowiedzi. Brief opisuje jedno zadanie, a <strong>Skill zamienia je w procedurę</strong>, którą asystent wykona dobrze za każdym razem — bez ponownego tłumaczenia od zera i bez zgadywania.",
+  body:'<div class="panel"><h2>Budowa mini-Skilla — 6 elementów</h2>'
+    +'<pre class="template" id="tplSkill">NAZWA SKILLA: np. Plan tygodnia\nKIEDY UŻYWAM: co poniedziałek rano / gdy …\nDANE WEJŚCIOWE: kalendarz, lista spraw, …\nKROKI ASYSTENTA:\n1. Zbierz …  2. Wyróżnij …  3. Przygotuj …\nFORMAT WYNIKU: trzy priorytety + konflikty + decyzje do podjęcia\nLISTA KONTROLI: czy terminy zgadzają się ze źródłem? czy nic nie zostało wymyślone?\nKIEDY SIĘ ZATRZYMAĆ: gdy brakuje danych / gdy wynik wymaga zobowiązania wobec innych</pre>'
+    +'<button class="btn" data-copy="tplSkill">Kopiuj szablon Skilla</button></div>'
+    +'<div class="grid" style="margin-top:18px">'
+    +'<div class="panel teal"><h2>Twoje 3 czynności (6 minut)</h2><ol class="steps">'
+    +'<li>Zamień swój brief w kroki procedury — maksymalnie 5 kroków.</li>'
+    +'<li>Dopisz listę kontroli: 3 rzeczy, które zawsze sprawdzisz.</li>'
+    +'<li>Określ warunek zatrzymania: kiedy asystent ma zapytać zamiast działać.</li></ol></div>'
+    +'<div class="panel"><h2>Dobre praktyki</h2><ul class="plain">'
+    +'<li>Skill powstaje z zadania wykonywanego co najmniej raz w tygodniu.</li>'
+    +'<li>Typowe błędy wpisuj do Skilla od razu — to jego najcenniejsza część.</li>'
+    +'<li>Data i wersja na końcu: procedura żyje i się poprawia.</li>'
+    +'<li>Najpierw stabilny proces ręczny, potem automatyzacja. Automatyzacja chaosu tylko przyspiesza chaos.</li></ul></div></div>',
+  checkpoint:{q:"Checkpoint:",opts:["Skill gotowy","Mam wersję roboczą","Korzystam z przykładu"]},
+  hint:"Nie wiesz, jak rozpisać kroki? Opisz, jak robisz to zadanie sam, w kolejności, którą wykonujesz naprawdę — nie idealnie. Asystent potrzebuje Twojej praktyki, nie teorii.",
+  notes:{say:"„Marta zamienia brief w przepis: w poniedziałek o ósmej zbierz kalendarz i listę spraw, wyróżnij trzy priorytety, pokaż konflikty, zakończ listą decyzji. Do tego lista kontroli i warunek zatrzymania: gdy termin jest niejasny, pytasz, nie zgadujesz. Od dziś nie tłumaczy tego od nowa co tydzień.”",
+    run:["58–62 min: zamień brief Marty w Skill na żywo, krok po kroku.","62–68 min: praca własna (timer 6 minut). Przypomnij o liście kontroli i warunku zatrzymania.","Checkpoint."],
+    team:"Moderator przypina szablon Skilla do skopiowania. Asystenci: gotowa odpowiedź „czym Skill różni się od promptu”.",
+    planb:"Ktoś ma zadanie jednorazowe zamiast powtarzalnego — niech opisze procedurę dla najbliższego podobnego zadania. Skill na zapas też ma wartość."}
+},
+{
+  time:"68–78 min", effect:"Efekt: konkretne narzędzia + plan automatyzacji", timer:5,
+  title:"Konkretne narzędzia i automatyzacja na żywo",
+  lead:"Michał pokazuje teraz na żywo, na koncie testowym, jak wygląda automatyzacja rutynowego zadania od początku do końca. Konektor odpowiada na pytanie <strong>„do czego agent ma dostęp?”</strong> — nie „jak ma pracować”. Ty nie łączysz kont pod presją czasu: wybierasz <strong>maksymalnie jedno</strong> potrzebne połączenie i zapisujesz jego granice.",
+  body:'<div class="panel navy"><h2>Pokaz na żywo — automatyzacja planu tygodnia Marty</h2><ol class="steps">'
+    +'<li><strong>Źródła:</strong> kalendarz i lista spraw (tylko odczyt) trafiają do projektu „Plan tygodnia zespołu”.</li>'
+    +'<li><strong>Procedura:</strong> asystent wykonuje Skill Marty według jej instrukcji i Soul.</li>'
+    +'<li><strong>Wynik:</strong> szkic planu z trzema priorytetami, konfliktami i listą decyzji — zapisany w miejscu na wyniki AI.</li>'
+    +'<li><strong>Kontrola:</strong> Marta sprawdza szkic listą kontroli i dopiero ona zatwierdza wysyłkę do zespołu.</li></ol>'
+    +'<p class="small">Tak wygląda automatyzacja w tym systemie: rutyna dzieje się sama, decyzja zostaje u człowieka.</p></div>'
+    +'<div class="panel" style="margin:18px 0"><h2>Konkretne narzędzia — wybierz te, których już używasz</h2><div class="tblwrap"><table>'
+    +'<thead><tr><th>Do czego</th><th>Przykłady narzędzi</th><th>Bezpieczny start</th></tr></thead><tbody>'
+    +'<tr><td><strong>Planowanie i terminy</strong></td><td>Google Calendar, Outlook Calendar</td><td>odczyt kalendarza, szkic planu dnia / tygodnia</td></tr>'
+    +'<tr><td><strong>Poczta</strong></td><td>Gmail, Outlook</td><td>podsumowanie i szkice odpowiedzi, bez wysyłki</td></tr>'
+    +'<tr><td><strong>Dokumenty i wiedza</strong></td><td>Google Drive, OneDrive, Notion</td><td>odczyt wybranych folderów, wyniki w osobnym miejscu</td></tr>'
+    +'<tr><td><strong>Zadania i zobowiązania</strong></td><td>Todoist, Microsoft To Do, ClickUp</td><td>lista spraw jako źródło prawdy dla planu</td></tr>'
+    +'<tr><td><strong>Partner cykliczny</strong></td><td>Muse, Dots</td><td>raporty i przypomnienia według harmonogramu (krok 10)</td></tr>'
+    +'</tbody></table></div><p class="small" style="margin:10px 0 0">Nie kupujesz nowego zestawu narzędzi. System budujesz na tym, co już masz — marka jest mniej ważna niż reguła i granice dostępu.</p></div>'
+    +'<div class="risk">'
+    +'<div class="g"><b>Zielony — odczyt i szkic</b>Asystent czyta kalendarz, przygotowuje szkic. Bezpieczny start.</div>'
+    +'<div class="y"><b>Żółty — zapis po zatwierdzeniu</b>Asystent przygotowuje zapis, Ty klikasz „tak”.</div>'
+    +'<div class="r"><b>Czerwony — zawsze Twoja zgoda</b>Wysyłka, usunięcie, publikacja, płatność. Bez wyjątków.</div></div>'
+    +'<div class="grid">'
+    +'<div class="panel"><h2>Zasady bezpiecznego łączenia</h2><ul class="plain">'
+    +'<li>Zaczynaj od dostępu tylko do odczytu i minimalnych uprawnień.</li>'
+    +'<li>Sprawdź wydawcę wtyczki i to, jakie dane otrzymuje.</li>'
+    +'<li>Utrzymuj listę aktywnych połączeń i przeglądaj ją co miesiąc.</li>'
+    +'<li>Po zakończeniu projektu odbierz niepotrzebny dostęp.</li>'
+    +'<li>Brak konektora to nie brak wartości: bezpieczny proces ręczny bije źle zabezpieczoną automatyzację.</li></ul></div>'
+    +'<div class="panel teal"><h2>Twoje 3 czynności (5 minut)</h2><ol class="steps">'
+    +'<li>Wybierz konkretne narzędzie i jedno połączenie potrzebne do Twojego zadania — albo wariant ręczny.</li>'
+    +'<li>Określ poziom: zielony / żółty / czerwony.</li>'
+    +'<li>Zapisz w Paszporcie przepływ: źródło → asystent przygotowuje → Ty zatwierdzasz → zapis → raport.</li></ol></div></div>',
+  checkpoint:{q:"Ankieta: które narzędzie połączysz jako pierwsze?",opts:["Kalendarz","Poczta","Dysk / dokumenty","Lista zadań","Na razie ręcznie"]},
+  hint:"Przepływ narzędzi ma maksymalnie 5 kroków i zawsze jeden punkt kontroli człowieka przed działaniem zewnętrznym. Wynik końcowy trafia do miejsca pracy — nie zostaje tylko w czacie.",
+  notes:{say:"„Pokazuję na żywo automatyzację planu tygodnia Marty na koncie testowym: kalendarz i lista spraw tylko do odczytu, Skill wykonuje procedurę, szkic ląduje w miejscu na wyniki, a wysyłkę zatwierdza człowiek. To jest konkret z zapowiedzi — rutyna dzieje się sama, decyzja zostaje u Was. Zwróćcie uwagę na poziomy: zielony to odczyt i szkic, żółty to zapis po zatwierdzeniu, czerwony — wysyłka, usunięcie, płatność — zawsze wymaga Waszej zgody. Dziś nikt nie łączy kont na wyścigi. Planujecie jedno połączenie i jego granice.”",
+    run:["68–73 min: demo automatyzacji na żywo na koncie testowym, krok po kroku jak na planszy, potem poziomy dostępu. Nigdy nie pokazuj własnego prawdziwego konta ani prawdziwych danych.","73–78 min: praca własna (timer 5 minut) + ankieta o najbardziej przydatne połączenie.","Na podstawie ankiety pokaż jeden dodatkowy przykład, jeśli starczy czasu."],
+    team:"Moderator: gotowe odpowiedzi o bezpieczeństwie połączeń. Asystenci: nie pomagają w logowaniu na żywo — kierują do instrukcji po warsztacie.",
+    planb:"Jeśli demo na żywo padnie — przejdź ten sam przepływ na planszach zapasowych i powiedz wprost, co się stało. Pytania o konkretne wtyczki — odpowiedź zbiorcza: „Sprawdzamy wydawcę, zakres danych i poziom dostępu. Markę wybieracie spośród narzędzi, których już używacie.”"}
+},
+{
+  time:"78–89 min", effect:"Efekt: harmonogram partnera", timer:6,
+  title:"Lepsze planowanie, które wraca samo: cykliczność, Muse i Dots",
+  lead:"Lepsze planowanie na 2027 to rytm, nie jednorazowy zryw: krótki plan dnia, przegląd tygodnia i audyt miesiąca. Muse i Dots to dwa sposoby realizacji tego samego wzorca: <strong>Soul + instrukcja + projekt + Skill + narzędzia + harmonogram + granice zgody = partner pracy</strong>. Samo utworzenie asystenta nie tworzy systemu — system powstaje, gdy ma zadanie, źródła, rytm i kryterium sukcesu.",
+  body:'<div class="grid">'
+    +'<div class="panel navy"><h2>Muse — partner operacyjny</h2><ul class="plain">'
+    +'<li>poranny raport: plan dnia, trzy priorytety, konflikty</li>'
+    +'<li>tygodniowy przegląd projektów i skrzynki wejściowej</li>'
+    +'<li>zasady proaktywności: co zgłaszać od razu, co raz w tygodniu, czego nie podnosić</li>'
+    +'<li>pamięć priorytetów, projekty, Skills i harmonogramy w jednym miejscu</li></ul></div>'
+    +'<div class="panel navy"><h2>Dots — partner postępu</h2><ul class="plain">'
+    +'<li>pyta o wykonanie zadania i przypomina o zobowiązaniach</li>'
+    +'<li>skuteczność zależy od jakości instrukcji, kontekstu i granic</li>'
+    +'<li>działa według rytmu, który sam ustalasz</li>'
+    +'<li>raport kończy się jedną decyzją lub następnym krokiem</li></ul></div></div>'
+    +'<div class="defs" style="margin-top:18px">'
+    +'<div class="def"><b>Codziennie rano</b><span>Plan dnia: trzy priorytety, konflikty w kalendarzu, jedna decyzja.</span><em>2 minuty czytania zamiast chaosu w głowie.</em></div>'
+    +'<div class="def"><b>Co tydzień</b><span>Przegląd projektów i skrzynki wejściowej, plan tygodnia według Skilla.</span><em>Tu system odzyskuje najwięcej czasu.</em></div>'
+    +'<div class="def"><b>Co miesiąc</b><span>Audyt instrukcji, Skills i uprawnień; jedno nowe rutynowe zadanie do automatyzacji.</span><em>System rośnie krok po kroku przez cały 2027.</em></div>'
+    +'</div>'
+    +'<div class="panel teal"><h2>Karta harmonogramu — uzupełnij (6 minut)</h2>'
+    +'<pre class="template" id="tplSched">KIEDY: np. poniedziałek 8:00 / codziennie rano\nCO PRZYGOTOWAĆ: plan tygodnia według Skilla …\nZ JAKICH ŹRÓDEŁ: kalendarz, lista spraw\nKIEDY SIĘ ODEZWAĆ: gdy jest decyzja, zmiana albo ryzyko\nKIEDY MILCZEĆ: gdy nie ma nowości — brak wiadomości to też informacja\nCZEGO NIE ROBIĆ BEZ ZGODY: nie wysyłaj, nie zmieniaj terminów</pre>'
+    +'<button class="btn" data-copy="tplSched">Kopiuj kartę harmonogramu</button>'
+    +'<p class="small">Możesz aktywować harmonogram od razu — zrób to. Nie możesz — skopiuj gotową instrukcję do Paszportu i aktywuj w ciągu 15 minut po warsztacie.</p></div>',
+  checkpoint:{q:"Checkpoint:",opts:["Harmonogram aktywny","Gotowy do aktywacji","Wybieram rytm tygodniowy"]},
+  waterfall:"Czat wodospadowy: Twój rytm w trzech słowach, np. „poniedziałek, ósma, plan”.",
+  hint:"Zasada milczenia chroni Twoją uwagę: asystent odzywa się tylko przy zmianie, ryzyku albo decyzji. Harmonogram wynika z Twojego rytmu dnia — nie z tego, co technicznie możliwe.",
+  notes:{say:"„Pokazuję aktywację harmonogramu na żywo. Marta ustawia poniedziałkowy raport o ósmej: plan tygodnia według jej Skilla, z kalendarza i listy spraw. I najważniejsza linijka karty: kiedy milczeć. Asystent, który pisze codziennie »wszystko w porządku«, po tygodniu jest ignorowany. Partner pracy odzywa się, gdy jest decyzja, zmiana albo ryzyko.”",
+    run:["78–83 min: pokaż poranny raport Muse i Dots jako partnera postępu — ten sam wzorzec, dwie realizacje.","83–89 min: praca własna nad kartą harmonogramu (timer 6 minut) + czat wodospadowy z rytmami.","Checkpoint."],
+    team:"Moderator pokazuje 3 rytmy z czatu. Asystenci: gotowa odpowiedź „jak aktywować harmonogram później”.",
+    planb:"Ktoś nie ma Muse ani Dots — karta harmonogramu działa w każdym narzędziu z zadaniami cyklicznymi, a nawet jako przypomnienie w kalendarzu. Wzorzec jest ważniejszy niż marka."}
+},
+{
+  time:"89–106 min", effect:"Efekt: przetestowane zadanie", timer:8,
+  title:"Automatyzacja w praktyce: przetestuj swoje rutynowe zadanie",
+  lead:"Najważniejszy blok warsztatu. Wykonujesz <strong>swoje prawdziwe rutynowe zadanie</strong> według projektu, briefu i Skilla — tak, jak przed chwilą widziałeś to w pokazie na żywo — a potem sprawdzasz wynik jak recenzent, nie jak kibic.",
+  body:'<div class="panel amber"><h2>Najpierw znajdź błędy — wynik Marty</h2>'
+    +'<p style="margin:0 0 10px">Asystent przygotował plan tygodnia Marty. Kryją się w nim <strong>trzy błędy</strong>: spotkanie w dniu, w którym Marta ma urlop; termin wymyślony zamiast wzięty z kalendarza; wiadomość do zespołu wysłana bez jej zgody.</p>'
+    +'<p class="small" style="margin:0">Wniosek: wynik wyglądał profesjonalnie. Dlatego sprawdzamy fakty, źródła i granice — nie wrażenie.</p></div>'
+    +'<div class="grid" style="margin-top:18px">'
+    +'<div class="panel teal"><h2>Twoje 3 czynności (8 minut)</h2><ol class="steps">'
+    +'<li>Wykonaj zadanie według briefu i Skilla. Zapisz czas startu.</li>'
+    +'<li>Sprawdź wynik listą kontroli ze swojego Skilla.</li>'
+    +'<li>Popraw wynik albo instrukcję. Zapisz czas końca i liczbę poprawek.</li></ol>'
+    +'<p class="small">Bez konta AI: oceń przykładowy wynik Marty tą samą listą kontroli.</p></div>'
+    +'<div class="panel"><h2>Lista weryfikacji</h2><ul class="plain">'
+    +'<li>Czy fakty zgadzają się ze źródłem prawdy?</li>'
+    +'<li>Czy coś zostało wymyślone: liczba, termin, nazwisko?</li>'
+    +'<li>Czy wynik spełnia kryterium akceptacji z briefu?</li>'
+    +'<li>Czy asystent przekroczył granicę samodzielności?</li>'
+    +'<li>Czy odbiorca nie zapłaci za ten wynik dodatkową pracą?</li></ul></div></div>',
+  checkpoint:{q:"Checkpoint po teście:",opts:["Wynik sprawdzony i dobry","Wynik wymaga poprawek","Ta forma pomocy nie działa"]},
+  hint:"„Ta forma pomocy nie działa” to też wartościowy wynik — pod warunkiem, że wiesz dlaczego. Świadoma rezygnacja po teście jest lepsza niż miesiąc używania narzędzia, które szkodzi.",
+  notes:{say:"„Teraz najważniejsze siedemnaście minut. Najpierw pokażę wynik Marty — wygląda świetnie i zawiera trzy błędy. Potem Wy wykonujecie własne zadanie. Nie oceniamy wrażenia, oceniamy fakty, źródła i granice. Zapisujcie czas startu i końca — za chwilę policzymy bilans.”",
+    run:["89–92 min: wykonaj zadanie Marty, pokaż ukryte błędy. Ankieta: „ile błędów zauważyliście przed ujawnieniem?”","92–100 min: praca własna z timerem 8 minut. Cisza na czacie, moderator zbiera typowe błędy.","100–104 min: weryfikacja listą kontroli. 104–106 min: poprawka wyniku lub instrukcji, zapis czasu.","Klinika na żywo: omów 3 typowe błędy z czatu, bez wskazywania autorów."],
+    team:"Moderator wybiera 3 typowe problemy. Producent pilnuje timera i checkpointu. Asystenci nie rozwiązują zadań uczestników.",
+    planb:"Jeśli wiele osób nie zdążyło — to informacja do pomiaru, nie porażka. Powiedz: „Niedokończony test też jest wynikiem. Dokończycie go w 15 minut po warsztacie według tej samej listy.”"}
+},
+{
+  time:"106–113 min", effect:"Efekt: odzyskany czas + plan na 7 i 30 dni", timer:4,
+  title:"Ile czasu odzyskujesz? Pomiar netto i plan na 2027",
+  lead:"Środowisko jest <strong>inwestycją</strong>: konfiguracja kosztowała czas i musi się zwrócić na powtórzeniach. Liczymy uczciwie — z przygotowaniem, weryfikacją i poprawkami.",
+  body:'<div class="grid">'
+    +'<div class="panel"><h2>Bilans Twojego testu</h2><ul class="plain">'
+    +'<li>czas zadania bez AI (zmierzony czy szacowany?)</li>'
+    +'<li>czas z AI: przygotowanie + generowanie + weryfikacja + poprawki</li>'
+    +'<li>jakość według tych samych kryteriów co zawsze</li>'
+    +'<li>liczba błędów krytycznych</li>'
+    +'<li>koszt konfiguracji środowiska i liczba powtórzeń do zwrotu</li></ul>'
+    +'<p class="small"><strong>Przykład Marty:</strong> plan tygodnia zajmował 60 minut, z systemem zajmuje 15 — odzyskuje 45 minut tygodniowo, czyli ok. 3 godziny miesięcznie. To przeliczenie jej pomiaru, nie obietnica dla każdego: Twój bilans policzysz z własnego testu i liczby powtórzeń w 2027 roku.</p></div>'
+    +'<div class="panel teal"><h2>Plan: pierwszy tydzień i przegląd po 30 dniach (4 minuty)</h2><ol class="steps">'
+    +'<li>Wybierz decyzję: używam / poprawiam i testuję / ograniczam zakres / wybieram inne zadanie.</li>'
+    +'<li>Zapisz plan „jeśli–to”: <em>„Jeśli poniedziałek 8:00, to uruchamiam Skill i zapisuję czas.”</em></li>'
+    +'<li>Wyznacz datę przeglądu za 7 dni i audytu systemu za 30 dni. Wpisz obie do kalendarza teraz.</li></ol>'
+    +'<p class="small">Po 30 dniach: sprawdź instrukcje, Skills i uprawnienia oraz wybierz <strong>jedno kolejne rutynowe zadanie</strong> do automatyzacji. Tak starter rośnie w system na cały 2027.</p></div></div>',
+  checkpoint:{q:"Ankieta decyzji:",opts:["Używam przez 7 dni","Poprawiam i testuję ponownie","Ograniczam zakres","Wybieram inne zadanie"]},
+  waterfall:"Czat wodospadowy: „Mój pierwszy krok w tym tygodniu to…” — jedno zdanie.",
+  hint:"Jedna próba to za mało na wyrok. Siedem dni i kilka powtórzeń pokażą medianę, nie przypadek. Dlatego decyzja brzmi „testuję”, a nie „wdrażam na zawsze”.",
+  notes:{say:"„Policzmy odzyskany czas uczciwie. Marta: bez AI sześćdziesiąt minut. Z AI: pięć minut przygotowania, dwie generowania, osiem weryfikacji i poprawek — razem piętnaście. Konfiguracja środowiska zajęła jej godzinę, więc zwraca się po drugim tygodniu. 45 minut tygodniowo to ok. 3 godziny miesięcznie — ale to przeliczenie jej pomiaru, nie obietnica procentowa dla wszystkich. Gdyby weryfikacja trwała dłużej niż samo zadanie, decyzja byłaby odwrotna — i to też byłby dobry wynik warsztatu.”",
+    run:["106–109 min: bilans Marty + zasady uczciwego pomiaru.","109–113 min: praca własna (timer 4 minuty), ankieta decyzji, czat wodospadowy z pierwszym krokiem.","Moderator pokazuje rozkład decyzji — grupa widzi, że „poprawiam” i „ograniczam” są normalne."],
+    team:"Moderator: przypina datę przeglądu po 7 dniach, jeśli jest zaplanowany.",
+    planb:"Ktoś nie ma danych do bilansu — niech wpisze szacunek oznaczony jako szacunek i zmierzy następne wykonanie. Nie zgadujemy precyzji, której nie ma."}
+},
+{
+  time:"113–120 min", effect:"Efekt: starter systemu na 2027 gotowy", timer:3,
+  title:"Wejdź w 2027 z systemem, nie z postanowieniami",
+  lead:"Zaczęliśmy od zapowiedzi: uporządkować działania i wejść w nowy rok bez chaosu. Nie kończymy inspiracją — kończymy <strong>dowodem</strong>: kierunkiem na 2027, wypełnionym Paszportem, przetestowaną automatyzacją rutynowego zadania, harmonogramem planowania i policzonym odzyskanym czasem.",
+  body:'<div class="grid">'
+    +'<div class="panel teal"><h2>Lista ukończenia Paszportu</h2><ul class="plain">'
+    +'<li>kierunek na 2027 i jedno rutynowe zadanie</li>'
+    +'<li>czas wyjściowy i kryterium wyniku</li>'
+    +'<li>mapa środowiska i źródła prawdy</li>'
+    +'<li>Soul i instrukcja asystenta</li>'
+    +'<li>projekt i brief delegacyjny</li>'
+    +'<li>pierwszy Skill z listą kontroli</li>'
+    +'<li>konkretne narzędzie, plan połączeń i poziomy dostępu</li>'
+    +'<li>karta harmonogramu Muse / Dots</li>'
+    +'<li>wynik testu, odzyskany czas i decyzja na 7 dni</li>'
+    +'<li>data przeglądu po 30 dniach w kalendarzu</li></ul></div>'
+    +'<div class="panel amber"><h2>Po warsztacie: 15 minut, 7 dni, 30 dni</h2><ol class="steps">'
+    +'<li>Dokończ jedno połączenie (poziom zielony).</li>'
+    +'<li>Aktywuj harmonogram partnera.</li>'
+    +'<li>Powtórz zadanie i zapisz wynik pomiaru.</li>'
+    +'<li>Pobierz lub skopiuj swój Paszport z tej strony.</li>'
+    +'<li><strong>Pierwszy tydzień:</strong> używaj systemu na tym jednym zadaniu i zapisuj czas każdego wykonania.</li>'
+    +'<li><strong>Po 30 dniach:</strong> audyt instrukcji, Skills i uprawnień; wybierz jedno kolejne rutynowe zadanie.</li></ol>'
+    +'<p class="small">Za 7 dni: przegląd. Za 30 dni: audyt instrukcji, Skills i uprawnień. System, którego się nie przegląda, powoli wraca do chaosu.</p></div></div>',
+  checkpoint:{q:"Ankieta końcowa — pewność w pracy z AI (1–5):",opts:["1","2","3","4","5"]},
+  waterfall:"Ostatni czat wodospadowy: zadanie + wynik + decyzja w jednym zdaniu, np. „Plan tygodnia: 15 zamiast 60 minut, testuję przez tydzień”.",
+  hint:"Wróć do pytania z przerwy: co powstrzymywało Cię przed oddaniem zadania asystentowi? Jeśli odpowiedź brzmi dziś inaczej niż godzinę temu — warsztat zrobił swoją robotę.",
+  notes:{say:"„Spójrzcie na swoje Paszporty. Dwie godziny temu zapowiedź brzmiała: uporządkować działania i wejść w 2027 bez chaosu. Był tu chaos i dobre chęci. Teraz jest zadanie, środowisko, instrukcja, projekt, Skill, plan połączeń, harmonogram i przetestowany wynik. To nie jest koniec nauki — to jest działający starter. Następny krok macie zapisany, a przegląd za siedem dni pokaże, czy system zarabia na siebie. Dziękuję za pracę.”",
+    run:["113–116 min: lista ukończenia — uczestnicy zaznaczają w ankiecie, które elementy mają gotowe.","116–118 min: ankieta pewności 1–5 (porównanie ze startem) + 3 przykłady z czatu: zadanie, wynik, decyzja.","118–120 min: instrukcja 15 minut po warsztacie, zaproszenie na przegląd po 7 dniach, pożegnanie."],
+    team:"Moderator przypina linki: Paszport, nagranie z rozdziałami, termin przeglądu. Producent zamyka nagranie i ankiety.",
+    planb:"Jeśli czas się kończy — nie tnij ankiety końcowej ani instrukcji 15 minut. Skróć własne podsumowanie do trzech zdań."}
+}
+];
+
+/* ============ STAN ============ */
+var idx = 0, view = "slides";
+var host = document.getElementById("slideHost");
+var scenarioHost = document.getElementById("scenarioHost");
+var toastEl = document.getElementById("toast");
+var timer = {left:0, total:0, id:null};
+
+function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(function(){toastEl.classList.remove("show")}, 2600); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function notesHtml(n){
+  if(!n) return "";
+  var run = n.run.map(function(r){return "<li>"+r+"</li>"}).join("");
+  return '<section class="notes" aria-label="Notatki prowadzącego"><h2>Notatki prowadzącego — ukryj przed udostępnieniem ekranu uczestnikom</h2>'
+    + '<div class="say">'+n.say+'</div>'
+    + '<h3>Przebieg minuta po minucie</h3><ul class="plain">'+run+'</ul>'
+    + '<h3>Zespół</h3><p>'+n.team+'</p>'
+    + '<h3>Plan B</h3><p>'+n.planb+'</p></section>';
+}
+
+function render(){
+  var s = SLIDES[idx];
+  stopTimer(); timer.total = s.timer*60; timer.left = timer.total;
+  var quiz = "";
+  if(s.quiz){
+    quiz = '<div class="quiz"><p>'+s.quiz.q+'</p><div class="opts">'
+      + s.quiz.opts.map(function(o,i){return '<button data-quiz="'+i+'">'+esc(o.t)+'</button>'}).join("")
+      + '</div><div class="feedback" id="quizFb"></div></div>';
+  }
+  var cp = "";
+  if(s.checkpoint){
+    cp = '<div class="checkpoint"><b>'+s.checkpoint.q+'</b><div class="opts">'
+      + s.checkpoint.opts.map(function(o){return '<button data-cp aria-pressed="false">'+esc(o)+'</button>'}).join("")
+      + '</div></div>';
+  }
+  var wf = s.waterfall ? '<div class="waterfall"><b>Czat wodospadowy.</b> '+s.waterfall+'</div>' : "";
+  var hint = s.hint ? '<details><summary>Pokaż podpowiedź</summary><p class="small">'+s.hint+'</p></details>' : "";
+  host.innerHTML = '<article class="slide">'
+    + '<div class="meta"><span class="chip">Krok '+(idx+1)+' / '+SLIDES.length+'</span>'
+    + '<span class="chip time">'+s.time+' z 120</span><span class="chip effect">'+s.effect+'</span></div>'
+    + '<h1>'+s.title+'</h1><p class="lead">'+s.lead+'</p>'
+    + s.body + quiz + cp + wf + hint
+    + '<div class="timerbox"><div class="timer" id="timerDisplay">'+fmt(timer.left)+'</div>'
+    + '<button class="btn" id="timerToggle">Start timera ('+s.timer+' min)</button>'
+    + '<button class="btn" id="timerReset">Reset</button>'
+    + '<span class="small">Timer ćwiczenia dla tego kroku</span></div>'
+    + notesHtml(s.notes)
+    + '</article>';
+  document.getElementById("counter").textContent = "Krok "+(idx+1)+" z "+SLIDES.length+" · "+s.time;
+  document.getElementById("prevBtn").disabled = idx===0;
+  document.getElementById("nextBtn").disabled = idx===SLIDES.length-1;
+  document.getElementById("nextBtn").textContent = idx===SLIDES.length-1 ? "Koniec" : "Dalej →";
+  var prog = document.getElementById("progress");
+  prog.innerHTML = SLIDES.map(function(_,i){
+    return '<i class="'+(i<idx?"done":i===idx?"now":"")+'"></i>'}).join("");
+  bindSlide(s);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function fmt(sec){ var m=Math.floor(sec/60), r=sec%60; return m+":"+(r<10?"0":"")+r; }
+function stopTimer(){ if(timer.id){clearInterval(timer.id); timer.id=null;} }
+function bindSlide(s){
+  var disp = document.getElementById("timerDisplay");
+  var toggle = document.getElementById("timerToggle");
+  toggle.addEventListener("click", function(){
+    if(timer.id){ stopTimer(); toggle.textContent="Wznów timer"; return; }
+    if(timer.left<=0) timer.left = timer.total;
+    toggle.textContent="Pauza";
+    timer.id = setInterval(function(){
+      timer.left--; disp.textContent = fmt(Math.max(timer.left,0));
+      disp.classList.toggle("low", timer.left<=30);
+      if(timer.left<=0){ stopTimer(); toggle.textContent="Start timera ("+s.timer+" min)"; toast("Czas minął — checkpoint."); }
+    },1000);
+  });
+  document.getElementById("timerReset").addEventListener("click", function(){
+    stopTimer(); timer.left=timer.total; disp.textContent=fmt(timer.left);
+    disp.classList.remove("low"); toggle.textContent="Start timera ("+s.timer+" min)";
+  });
+  host.querySelectorAll("[data-cp]").forEach(function(b){
+    b.addEventListener("click", function(){
+      host.querySelectorAll("[data-cp]").forEach(function(x){x.setAttribute("aria-pressed","false")});
+      b.setAttribute("aria-pressed","true");
+      toast("Zaznaczono: "+b.textContent);
+    });
+  });
+  host.querySelectorAll("[data-quiz]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var o = s.quiz.opts[Number(b.getAttribute("data-quiz"))];
+      host.querySelectorAll("[data-quiz]").forEach(function(x){x.classList.remove("right","wrong")});
+      b.classList.add(o.ok?"right":"wrong");
+      document.getElementById("quizFb").textContent = o.ok ? s.quiz.fbOk : s.quiz.fbNo;
+    });
+  });
+  host.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var el = document.getElementById(b.getAttribute("data-copy"));
+      copyText(el.textContent, "Skopiowano szablon — wklej go do Paszportu lub asystenta.");
+    });
+  });
+}
+function copyText(text, msg){
+  function done(){ toast(msg); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand("copy"); done();}catch(e){ toast("Nie udało się skopiować — zaznacz tekst ręcznie."); }
+    document.body.removeChild(ta);
+  }
+}
+
+document.getElementById("prevBtn").addEventListener("click", function(){ if(idx>0){idx--; render();} });
+document.getElementById("nextBtn").addEventListener("click", function(){ if(idx<SLIDES.length-1){idx++; render();} });
+document.addEventListener("keydown", function(e){
+  if(view!=="slides" || document.getElementById("drawer").classList.contains("open")) return;
+  if(e.key==="ArrowRight" && idx<SLIDES.length-1){ idx++; render(); }
+  if(e.key==="ArrowLeft" && idx>0){ idx--; render(); }
+});
+document.getElementById("presenterToggle").addEventListener("click", function(){
+  var on = document.body.classList.toggle("presenter");
+  this.setAttribute("aria-pressed", on?"true":"false");
+  toast(on ? "Notatki prowadzącego widoczne. Ukryj je, zanim pokażesz ekran uczestnikom."
+           : "Notatki ukryte — widok uczestnika.");
+});
+
+/* ============ WIDOK SCENARIUSZA ============ */
+function renderScenario(){
+  var rows = SLIDES.map(function(s,i){
+    return "<tr><td>"+s.time+"</td><td><strong>"+s.title+"</strong></td><td>"+s.effect.replace("Efekt: ","")+"</td>"
+      +'<td><button class="btn" data-goto="'+i+'">Otwórz krok</button></td></tr>';
+  }).join("");
+  scenarioHost.innerHTML =
+    '<article class="slide"><div class="meta"><span class="chip">Scenariusz warsztatu</span>'
+    +'<span class="chip time">120 minut · online · ok. 300 osób</span></div>'
+    +'<h1>Scenariusz i gotowe prowadzenie</h1>'
+    +'<p class="lead">Zapowiedź warsztatu: <strong>„Koniec roku to idealny moment, żeby uporządkować swoje działania i wejść w nowy rok bez chaosu. Michał Stencel pokaże na żywo, jak wykorzystać sztuczną inteligencję do budowania skutecznych systemów produktywności na 2027 rok — konkretne narzędzia, automatyzację rutynowych zadań, lepsze planowanie i odzyskanie czasu, krok po kroku.”</strong> Ta prezentacja jest zbudowana dokładnie pod tę obietnicę.</p>'
+    +'<div class="section"><h2>Zgodność z zapowiedzią</h2><div class="tblwrap"><table>'
+    +'<thead><tr><th>Obietnica</th><th>Dowód w prezentacji</th></tr></thead><tbody>'
+    +'<tr><td>Uporządkować działania, wejść w 2027 bez chaosu</td><td>kierunek na 2027 (krok 3), porządkowanie środowiska i zamknięcie roku (krok 4), finał z planem 7/30 dni (kroki 12–13)</td></tr>'
+    +'<tr><td>Michał Stencel pokazuje na żywo</td><td>pokaz automatyzacji na koncie testowym (krok 9), aktywacja harmonogramu na żywo (krok 10), test z ukrytymi błędami (krok 11)</td></tr>'
+    +'<tr><td>Konkretne narzędzia</td><td>tabela narzędzi planowania, poczty, dokumentów, zadań oraz Muse i Dots (kroki 9–10); uczestnik wybiera narzędzie, którego już używa</td></tr>'
+    +'<tr><td>Automatyzacja rutynowych zadań</td><td>jedno rutynowe zadanie zamienione w Skill, połączone z narzędziem i przetestowane (kroki 3, 8, 9, 11)</td></tr>'
+    +'<tr><td>Lepsze planowanie i odzyskany czas</td><td>rytm dzień / tydzień / miesiąc (krok 10) oraz pomiar netto z przeliczeniem na tydzień i miesiąc (krok 12)</td></tr>'
+    +'<tr><td>Sprawdzone rozwiązania krok po kroku</td><td>13 kroków z czasem, efektem, maksymalnie trzema czynnościami i checkpointem; każdy krok kończy się wpisem w Paszporcie</td></tr>'
+    +'</tbody></table></div></div>'
+    +'<p class="lead">Warsztat działa jak dobrze wyreżyserowana transmisja z ćwiczeniami, nie jak kameralne spotkanie powiększone do 300 uczestników. <strong>Bez par i bez breakout roomów.</strong> Rytm każdego bloku: prowadzący pokazuje przykład → uczestnicy wykonują krok przy widocznym timerze → ankieta checkpoint → jedna podpowiedź ratunkowa → zaznaczenie gotowego elementu w Paszporcie. Żaden wykład nie trwa dłużej niż 5 minut.</p>'
+    +'<div class="panel amber"><h2>Zasada tempa — checkpointy</h2><ul class="plain">'
+    +'<li><strong>80% i więcej „gotowe”</strong> — idziemy dalej.</li>'
+    +'<li><strong>60–79%</strong> — 60 sekund podpowiedzi i idziemy dalej.</li>'
+    +'<li><strong>Poniżej 60%</strong> — powtarzamy krok na przykładzie, skracając późniejszą dyskusję, nigdy ćwiczenie końcowe.</li>'
+    +'<li>Pracujemy do poziomu wystarczająco dobrego startera. Kto utknie, korzysta z przykładu Marty i wraca do własnego zadania po warsztacie.</li></ul></div>'
+    +'<div class="section"><h2>Przebieg minuta po minucie</h2><div class="tblwrap"><table>'
+    +'<thead><tr><th>Czas</th><th>Blok</th><th>Efekt uczestnika</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<p class="small">Szczegółowe prowadzenie każdego bloku — tekst do powiedzenia, przebieg, zadania zespołu i plan B — znajduje się w notatkach prowadzącego pod każdym krokiem prezentacji (przycisk „Notatki prowadzącego”).</p></div>'
+    +'<div class="section"><h2>Zespół prowadzący</h2><div class="grid">'
+    +'<div class="panel"><h2>Prowadzący</h2><p style="margin:0">Narracja, przykłady na żywo, energia i czas. Czyta na głos najważniejsze instrukcje z ekranu.</p></div>'
+    +'<div class="panel"><h2>Moderator czatu</h2><p style="margin:0">Przypina linki i numery kroków, zbiera powtarzające się pytania, usuwa dane wrażliwe, przekazuje prowadzącemu tylko najważniejsze tematy, odpowiada zbiorczo.</p></div>'
+    +'<div class="panel"><h2>Producent techniczny</h2><p style="margin:0">Ankiety i timery, udostępnianie ekranu, dźwięk, napisy, nagranie, kopia materiałów offline i plansze zapasowe.</p></div>'
+    +'<div class="panel"><h2>Asystenci wsparcia (2–3)</h2><p style="margin:0">Odpowiadają w czacie według gotowych odpowiedzi. Nie rozwiązują indywidualnych problemów kont na żywo — kierują do instrukcji i sesji wsparcia po warsztacie.</p></div>'
+    +'</div></div>'
+    +'<div class="section"><h2>Przed warsztatem</h2><div class="grid">'
+    +'<div class="panel"><h2>Uczestnik otrzymuje</h2><ul class="plain"><li>link do spotkania i link do tej prezentacji</li><li>Paszport środowiska AI (do wypełnienia i do druku)</li><li>instrukcję: spotkanie na komputerze, prezentacja w drugiej karcie, telefon jako ekran pomocniczy</li><li>prośbę o wcześniejsze zalogowanie do narzędzia AI — i informację, że brak konta nie wyklucza z warsztatu</li></ul></div>'
+    +'<div class="panel"><h2>15 minut przed startem</h2><ul class="plain"><li>plansza techniczna: dźwięk, czat, prezentacja, Paszport, wariant przykładowy</li><li>testowa ankieta i test czatu prowadzone przez moderatora</li><li>napisy na żywo włączone, nagranie gotowe, kopia offline pod ręką</li><li>konto testowe do pokazu automatyzacji na żywo sprawdzone: kalendarz, lista spraw, projekt Marty, plansze zapasowe na wypadek awarii demo</li></ul></div>'
+    +'</div></div>'
+    +'<div class="section"><h2>Zasady czatu przy 300 osobach</h2><ol class="steps">'
+    +'<li>Czat służy do krótkich odpowiedzi na zaproszenie prowadzącego (czat wodospadowy: wszyscy piszą, wysyłają na znak).</li>'
+    +'<li>Pytania oznaczamy słowem <strong>PYTANIE</strong> albo wpisujemy do Q&amp;A.</li>'
+    +'<li>Nie wklejamy danych osobowych, klientów, haseł ani dokumentów.</li>'
+    +'<li>Problem techniczny oznaczamy słowem <strong>TECH</strong>.</li>'
+    +'<li>Moderator zbiera podobne pytania i odpowiada zbiorczo — czat nie zamienia się w 300 równoległych rozmów.</li></ol></div>'
+    +'<div class="section"><h2>Gotowe odpowiedzi moderatora</h2><div class="tblwrap"><table>'
+    +'<thead><tr><th>Sytuacja</th><th>Odpowiedź do wklejenia</th></tr></thead><tbody>'
+    +'<tr><td>Nie działa link</td><td>„Odśwież stronę albo otwórz link przypięty na górze czatu. Jeśli dalej nie działa, pracuj na przykładzie Marty — prowadzący czyta instrukcje na głos.”</td></tr>'
+    +'<tr><td>Nie mam konta AI</td><td>„To w porządku. Przez cały warsztat pracuj na przykładzie Marty i zapisuj decyzje w Paszporcie. Konto założysz po warsztacie według instrukcji z kroków.”</td></tr>'
+    +'<tr><td>Nie wiem, jakie zadanie wybrać</td><td>„Wybierz z listy w kroku 3 pierwsze zadanie, które brzmi znajomo — albo weź zadanie Marty: plan tygodnia. Zawsze możesz je zmienić.”</td></tr>'
+    +'<tr><td>Czy mogę używać telefonu?</td><td>„Tak, jako ekran pomocniczy. Spotkanie najlepiej oglądać na komputerze, prezentację mieć w drugiej karcie.”</td></tr>'
+    +'<tr><td>Czy muszę łączyć pocztę lub kalendarz?</td><td>„Nie. Dziś tylko planujemy jedno połączenie i jego granice. Łączenie kont robisz spokojnie po warsztacie.”</td></tr>'
+    +'<tr><td>Wynik AI jest błędny</td><td>„To cenna informacja, nie porażka. Zapisz błąd na liście kontroli swojego Skilla i popraw instrukcję — dokładnie tak buduje się system.”</td></tr>'
+    +'<tr><td>Gdzie zapisać Paszport?</td><td>„Przycisk Mój Paszport u góry prezentacji. Na końcu skopiuj lub pobierz go jako plik tekstowy.”</td></tr>'
+    +'<tr><td>Czy będzie nagranie?</td><td>„Tak, z rozdziałami i transkrypcją. Link wyślemy po spotkaniu.”</td></tr>'
+    +'</tbody></table></div></div>'
+    +'<div class="section"><h2>Dostępność</h2><ul class="plain">'
+    +'<li>napisy na żywo, jeśli platforma je oferuje; duża czcionka i wysoki kontrast</li>'
+    +'<li>prowadzący czyta kluczowe instrukcje na głos; kamera uczestników opcjonalna</li>'
+    +'<li>nagranie z rozdziałami i transkrypcją po spotkaniu; materiały także jako lekki PDF</li>'
+    +'<li>przerwa ruchowa w połowie; gotowe opcje i początki zdań zamiast pustych pól</li></ul></div>'
+    +'<div class="section"><h2>Pomiar skuteczności warsztatu</h2>'
+    +'<p>Przy 300 osobach efektu nie oceniamy na podstawie kilku wypowiedzi. Mierzymy: odsetek uczestników na checkpointach, odsetek ukończonych elementów Paszportu, zmianę pewności przed i po, odsetek osób, które wykonały test zadania, wybrane decyzje wdrożeniowe, najczęstsze miejsca utknięcia oraz odsetek wracających na przegląd po 7 dniach. Warsztat poprawiamy na podstawie danych, nie wrażeń prowadzącego.</p></div>'
+    +'<div class="section"><h2>Kryterium ukończenia</h2>'
+    +'<p>Uczestnik kończy warsztat, gdy potrafi pokazać: kierunek na 2027, jedno rutynowe zadanie, mapę środowiska, Soul i instrukcję, kartę projektu, brief delegacyjny, jeden mini-Skill, konkretne narzędzie i mapę uprawnień, przepływ automatyzacji z punktem kontroli, harmonogram planowania, kartę partnera Muse / Dots oraz wynik testu z policzonym odzyskanym czasem i decyzją na 7 dni oraz przeglądem po 30 dniach. Quiz sprawdza zrozumienie — Paszport dowodzi wykonania.</p></div>'
+    +'</article>';
+  scenarioHost.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){ idx = Number(b.getAttribute("data-goto")); setView("slides"); });
+  });
+}
+function setView(v){
+  view = v;
+  document.getElementById("viewSlides").setAttribute("aria-pressed", v==="slides"?"true":"false");
+  document.getElementById("viewScenario").setAttribute("aria-pressed", v==="scenario"?"true":"false");
+  host.hidden = v!=="slides";
+  scenarioHost.hidden = v!=="scenario";
+  document.getElementById("bottomNav").style.display = v==="slides" ? "" : "none";
+  document.getElementById("progress").style.display = v==="slides" ? "" : "none";
+  if(v==="slides") render(); else { renderScenario(); window.scrollTo({top:0}); }
+}
+document.getElementById("viewSlides").addEventListener("click", function(){ setView("slides"); });
+document.getElementById("viewScenario").addEventListener("click", function(){ setView("scenario"); });
+
+/* ============ SZUFLADA: PLAN I PASZPORT ============ */
+var drawer = document.getElementById("drawer"), sheet = document.getElementById("sheet");
+function openDrawer(html){ sheet.innerHTML = html; drawer.classList.add("open");
+  var f = sheet.querySelector("button,input,textarea,select"); if(f) f.focus(); }
+function closeDrawer(){ drawer.classList.remove("open"); }
+document.getElementById("scrim").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDrawer(); });
+
+document.getElementById("agendaBtn").addEventListener("click", function(){
+  var items = SLIDES.map(function(s,i){
+    return '<button class="agenda-item" data-agenda="'+i+'"><b>'+s.time+'</b><span>'+s.title+'<small>'+s.effect+'</small></span></button>';
+  }).join("");
+  openDrawer('<h2 id="drawerTitle">Plan warsztatu — 120 minut</h2>'
+    +'<p class="small">Kliknij krok, aby do niego przejść. Po warsztacie ta sama prezentacja działa samodzielnie: wróć do kroku, dokończ połączenie, aktywuj harmonogram, wykonaj przegląd po 7 dniach.</p>'
+    + items + '<div class="row"><button class="btn" id="drawerClose">Zamknij</button></div>');
+  sheet.querySelectorAll("[data-agenda]").forEach(function(b){
+    b.addEventListener("click", function(){ idx = Number(b.getAttribute("data-agenda")); closeDrawer(); setView("slides"); });
+  });
+  document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+});
+
+var PASSPORT_FIELDS = [
+  {id:"kierunek", sec:"1. Zadanie", label:"Mój kierunek na 2027 (jedno zdanie)", ph:"np. mniej chaosu w planowaniu, więcej czasu na klientów"},
+  {id:"zadanie", sec:"1. Zadanie", label:"Moje rutynowe zadanie do automatyzacji", ph:"np. poniedziałkowy plan tygodnia zespołu"},
+  {id:"czas", sec:"1. Zadanie", label:"Czas dziś (bez AI) — zmierzony czy szacowany?", ph:"np. ok. 60 min, szacunek"},
+  {id:"kryterium", sec:"1. Zadanie", label:"Dobry wynik poznaję po tym, że…", ph:"np. trzy priorytety, konflikty, lista decyzji"},
+  {id:"sprawdzam", sec:"1. Zadanie", label:"Zawsze sam sprawdzę…", ph:"np. terminy w kalendarzu i zobowiązania wobec zespołu"},
+  {id:"obszary", sec:"2. Środowisko", label:"Trzy obszary", ph:"Praca / Dom / Rozwój"},
+  {id:"skrzynka", sec:"2. Środowisko", label:"Skrzynka wejściowa i centrum wiedzy", ph:"np. folder 00_Skrzynka; centrum: Drive / Notion"},
+  {id:"prawda", sec:"2. Środowisko", label:"Źródła prawdy i miejsce na wyniki AI", ph:"np. terminy: kalendarz; wyniki AI: folder Wyniki_AI"},
+  {id:"soul", sec:"3. Soul i instrukcja", label:"Moje zdanie Soul + najważniejsza granica", ph:"np. spokojny, konkretny; nie wysyłaj bez mojej zgody"},
+  {id:"projekt", sec:"4. Projekt i delegowanie", label:"Nazwa projektu i główny rezultat", ph:"np. Plan tygodnia zespołu — gotowy w poniedziałek 8:30"},
+  {id:"brief", sec:"4. Projekt i delegowanie", label:"Kryterium akceptacji briefu", ph:"np. plan zawiera priorytety, konflikty i decyzje; nic wymyślonego"},
+  {id:"skill", sec:"5. Skill", label:"Nazwa Skilla i warunek zatrzymania", ph:"np. Plan tygodnia; zatrzymaj się, gdy termin jest niejasny"},
+  {id:"polaczenie", sec:"6. Połączenia", label:"Konkretne narzędzie, połączenie i poziom dostępu", ph:"np. Google Calendar, poziom zielony (odczyt) / wariant ręczny"},
+  {id:"harmonogram", sec:"7. Harmonogram", label:"Rytm planowania 2027 (dzień / tydzień / miesiąc), partner Muse / Dots i zasada milczenia", ph:"np. poniedziałek 8:00; milczy, gdy nie ma decyzji ani ryzyka"},
+  {id:"test", sec:"8. Test i pomiar", label:"Wynik testu: czas z AI, poprawki, błędy", ph:"np. 15 min, 2 poprawki, 0 błędów krytycznych"},
+  {id:"odzyskany", sec:"8. Test i pomiar", label:"Odzyskany czas (tygodniowo / miesięcznie, z mojego pomiaru)", ph:"np. 45 min tygodniowo, ok. 3 h miesięcznie"},
+  {id:"decyzja", sec:"8. Test i pomiar", label:"Decyzja na 7 dni, przegląd i audyt po 30 dniach", ph:"np. używam przez 7 dni; przegląd: …; audyt po 30 dniach: …"}
+];
+var passportData = {};
+document.getElementById("passportBtn").addEventListener("click", function(){
+  var html = '<h2 id="drawerTitle">Mój Paszport systemu produktywności 2027</h2>'
+    +'<p class="small">Wypełniaj krok po kroku podczas warsztatu. Na końcu skopiuj lub pobierz Paszport — to Twój dowód efektu. Wpisy zostają tylko w tej karcie przeglądarki, więc pobierz je przed zamknięciem.</p>';
+  var lastSec = "";
+  PASSPORT_FIELDS.forEach(function(f){
+    if(f.sec!==lastSec){ html += '<h3 style="margin:22px 0 4px">'+f.sec+'</h3>'; lastSec=f.sec; }
+    html += '<div class="field"><label for="pf-'+f.id+'">'+f.label+'</label>'
+      +'<textarea id="pf-'+f.id+'" data-pf="'+f.id+'" placeholder="'+esc(f.ph)+'">'+esc(passportData[f.id]||"")+'</textarea></div>';
+  });
+  html += '<div class="row"><button class="btn primary" id="pfCopy">Kopiuj Paszport</button>'
+    +'<button class="btn" id="pfDownload">Pobierz jako plik .txt</button>'
+    +'<button class="btn" id="drawerClose">Zamknij</button></div>';
+  openDrawer(html);
+  sheet.querySelectorAll("[data-pf]").forEach(function(el){
+    el.addEventListener("input", function(){ passportData[el.getAttribute("data-pf")] = el.value; });
+  });
+  document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+  document.getElementById("pfCopy").addEventListener("click", function(){
+    copyText(passportText(), "Paszport skopiowany.");
+  });
+  document.getElementById("pfDownload").addEventListener("click", function(){
+    var blob = new Blob([passportText()], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "paszport-srodowiska-ai.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    toast("Pobrano Paszport jako plik tekstowy.");
+  });
+});
+function passportText(){
+  var out = "PASZPORT SYSTEMU PRODUKTYWNOŚCI Z AI NA 2027\nWarsztat Michała Stencela: od chaosu do systemu (120 minut)\n";
+  var lastSec = "";
+  PASSPORT_FIELDS.forEach(function(f){
+    if(f.sec!==lastSec){ out += "\n== "+f.sec+" ==\n"; lastSec=f.sec; }
+    out += f.label+"\n  "+(passportData[f.id] && passportData[f.id].trim() ? passportData[f.id].trim() : "— do uzupełnienia —")+"\n";
+  });
+  out += "\nPO WARSZTACIE: 15 MINUT, 7 DNI, 30 DNI\n1. Dokończ jedno połączenie (poziom zielony).\n2. Aktywuj harmonogram partnera.\n3. Powtórz zadanie i zapisz wynik pomiaru.\n4. Pierwszy tydzień: używaj systemu na jednym zadaniu i zapisuj czas.\n5. Przegląd za 7 dni, audyt instrukcji, Skills i uprawnień za 30 dni; wybierz jedno kolejne rutynowe zadanie.\n";
+  return out;
+}
+
+render();
+</script>
+</body>
+</html>
