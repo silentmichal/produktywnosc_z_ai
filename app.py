@@ -9,7 +9,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, request, send_file, session
+from flask import Flask, abort, jsonify, request, session
 
 
 ROOT = Path(__file__).resolve().parent
@@ -298,10 +298,6 @@ def same_origin_request():
 def index():
     return app.send_static_file("index.html")
 
-
-@app.get("/scorm", strict_slashes=False)
-def scorm_course():
-    return send_file(ROOT / "scorm" / "dist" / "NAVI-kurs.html")
 
 
 @app.get("/admin")

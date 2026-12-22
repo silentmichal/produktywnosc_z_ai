@@ -7,6 +7,7 @@ Interaktywny warsztat po polsku o odzyskiwaniu uwagi, bezpiecznym wykorzystaniu 
 ## Co zawiera
 
 - Ekran startowy z celem warsztatu i kontekstem opartym na opiniach uczestników.
+- Biblioteka [„Ciekawostki i anegdoty”](https://produktywnosczai.vercel.app/stories.html): 10 opowieści, źródła, tryb prezentacji, opcjonalny lektor przeglądarki oraz eksperyment z dwoma pomiarami czasu.
 - Osobna zakładka „Jak zaczynamy” z filozofią pracy, pięcioma pytaniami, pierwszym krokiem i pytaniem otwierającym.
 - Zakładka „Narzędzia” z narzędziownikiem w kategoriach, krótkimi instrukcjami, przykładami oraz możliwością tworzenia, edycji, filtrowania i usuwania własnych wpisów.
 - Anonimowe głosowanie grupowe o zadaniu, które uczestnicy chcą oddać AI. Jedna przeglądarka oddaje jeden głos; admin może wyzerować wyniki i rozpocząć kolejną rundę.
@@ -155,7 +156,7 @@ Oficjalne materiały OpenAI:
 Testy: `python -m unittest discover -s tests -v` i `node --check static/system.js`. Nadal wymagany pilotaż na 2–3 osobach nietechnicznych, w tym sprawdzenie, czy odróżniają **kopiowanie instrukcji** od **wykonania operacji w Notion / utworzenia DOT**.
 
 
-[Człowiek i AI](https://produktywnosczai.vercel.app/#human) • ekran 13 kursu SCORM • [ćwiczenie z Martą i Adamem](docs/STUDIA_PRZYPADKOW.md)
+[Człowiek i AI](https://produktywnosczai.vercel.app/#human) • [ćwiczenie z Martą i Adamem](docs/STUDIA_PRZYPADKOW.md)
 
 ## Badania naukowe — rzetelne uzasadnienie ćwiczeń
 
@@ -220,9 +221,9 @@ Treść warsztatu ma jawny numer rewizji `contentVersion`. Jeśli zapis w Redis/
 
 **Dodatki w eksperymencie:** uczestnik dostaje krótką mapę łączenia narzędzi (baza wiedzy → model AI → kontrola człowieka → miejsce zapisu; automatyzacja dopiero po ustabilizowaniu procesu) oraz opcjonalny prompt Partnera Postępu. Prompt nie tworzy DOT-a ani harmonogramu — służy do dobrowolnych check-inów i przeglądu danych po siedmiu dniach.
 
-## Kurs SCORM
+## Kurs SCORM (archiwum odłączone od aplikacji)
 
-Wersja przeglądarkowa działa pod adresem [Kurs NAVI](https://produktywnosczai.vercel.app/scorm).
+Kurs nie jest już publikowany przez aplikację Flask ani Vercel. Poniższe pliki pozostają w repozytorium jako archiwum do samodzielnego pobrania.
 
 
 Rozszerzona wersja warsztatu obejmuje 31 ekranów, 5 studiów przypadku, 12 narzędzi i test z progiem 80%. Działa niezależnie od aplikacji Flask. Do LMS wgraj jedno archiwum ZIP bez rozpakowywania.
